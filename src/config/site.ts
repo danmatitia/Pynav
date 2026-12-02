@@ -6,9 +6,7 @@ export const site = {
   defaultLang: 'fr',
   downloads: {
     appStore: 'https://apps.apple.com/fr/app/pynav/id6779253057',
-    // À REMPLIR quand le lien officiel existe. Tant que c'est vide,
-    // le bouton affiche "Bientôt" et n'est pas cliquable.
-    googlePlay: '',
+    googlePlay: 'https://play.google.com/store/apps/details?id=com.clconsulting.pyNav',
   },
   // À REMPLIR (À VALIDER) : laissez vide pour ne rien afficher.
   supportEmail: '',

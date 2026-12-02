@@ -26,7 +26,7 @@ const structuredData = [
   {
     '@type': 'SoftwareApplication', name: site.name, description: t.meta.description,
     operatingSystem: site.downloads.googlePlay ? 'iOS, iPadOS, Android' : 'iOS, iPadOS',
-    applicationCategory: 'UtilitiesApplication', downloadUrl: site.downloads.appStore,
+    applicationCategory: 'UtilitiesApplication', downloadUrl: [site.downloads.appStore, site.downloads.googlePlay].filter(Boolean),
     publisher: { '@id': organization['@id'] },
   },
 
