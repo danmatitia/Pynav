@@ -23,7 +23,6 @@ const en: typeof fr = {
   features: {
     title: 'What PyNav displays and controls',
     items: [
-      { title: 'NMEA dashboard', text: 'Build a customizable dashboard with the information that matters to you.' },
       { title: 'Wind data', text: 'View the wind data from your installation.' },
       { title: 'Speed and navigation', text: 'Follow your speed and navigation data.' },
       { title: 'Engine and gauges', text: 'Engine instruments and gauges to keep an eye on the machinery.' },

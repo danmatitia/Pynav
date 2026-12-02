@@ -22,7 +22,6 @@ const fr = {
   features: {
     title: 'Ce que PyNav affiche et commande',
     items: [
-      { title: 'Tableau de bord NMEA', text: 'Composez un tableau de bord personnalisable avec les informations qui comptent pour vous.' },
       { title: 'Données de vent', text: 'Consultez les données de vent de votre installation.' },
       { title: 'Vitesse et navigation', text: 'Suivez vos données de vitesse et de navigation.' },
       { title: 'Moteur et jauges', text: 'Des instruments moteur et des jauges pour garder un œil sur la mécanique.' },
