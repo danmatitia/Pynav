@@ -7,7 +7,7 @@ description: "Reliez pypilot, votre passerelle NMEA et PyNav au réseau du bord.
 related: ["instruments-phone", "wifi", "connect"]
 ---
 
-*Par l’équipe PyNav · 2 décembre 2026 · Environ 5 minutes de lecture*
+*Par l’équipe PyNav · 2 décembre 2026*
 
 Le téléphone reçoit les instruments lorsqu’il rejoint le Wi-Fi de la passerelle. Mais pour retrouver pypilot, il faut changer de réseau. Cette gymnastique peut vite compliquer une installation pourtant bien équipée.
 

@@ -7,7 +7,7 @@ description: "Vent, vitesse, profondeur : gardez les données du bord à portée
 related: ["boat-network", "repeater", "wifi", "connect"]
 ---
 
-*Par l’équipe PyNav · 2 décembre 2026 · Environ 5 minutes de lecture*
+*Par l’équipe PyNav · 2 décembre 2026*
 
 Vous êtes installé dans le cockpit. L’écran qui affiche vos données se trouve à la table à cartes, ou à l’autre bout du poste de barre. Pour lire la vitesse, vérifier le vent ou consulter une information moteur, il faut changer de place.
 
