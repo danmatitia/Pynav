@@ -383,3 +383,5 @@ a { color: inherit; }
   border-bottom: 1px solid var(--color-border);
   overflow-wrap: anywhere;
 }
+
+.feature-details { margin-top: 2rem; }

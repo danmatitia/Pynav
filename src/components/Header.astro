@@ -13,8 +13,6 @@ const t = getText(lang);
 const home = pathFor(`${lang}/`);
 
 const links = [
-  { href: pathFor(`${lang}/blog/`), label: 'Blog' },
-  { href: `${home}#usages`, label: t.nav.usages },
   { href: `${home}#fonctionnalites`, label: t.nav.features },
   { href: `${home}#compatibilite`, label: t.nav.compat },
   { href: `${home}#tarifs`, label: t.nav.pricing },
@@ -37,6 +35,7 @@ const links = [
     </nav>
 
     <div class="nav">
+      <a href={pathFor(`${lang}/blog/`)}>Blog</a>
       <LanguageSwitcher {lang} {translations} />
 
       <details class="menu">

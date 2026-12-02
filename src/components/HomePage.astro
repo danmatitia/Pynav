@@ -52,13 +52,14 @@ const structuredData = [
     </div>
   </section>
 
-  <!-- SECTION USAGES : pypilot ET NMEA -->
-  <section class="section section--alt" id="usages">
+  <!-- SECTION FONCTIONNALITÉS : pilote automatique et dashboard -->
+  <section class="section section--alt" id="fonctionnalites">
     <div class="container">
+      <h2>{fr ? 'Fonctionnalités' : 'Features'}</h2>
       <div class="grid grid--2">
         {t.usages.items.map((item, index) => (
           <section class="card">
-            <h2>{item.title}</h2>
+            <h3>{item.title}</h3>
             <p>{item.text}</p>
             <a href={pathFor(index === 0
               ? (fr ? 'fr/guides/telecommande-pypilot/' : 'en/guides/pypilot-remote/')
@@ -70,14 +71,7 @@ const structuredData = [
           </section>
         ))}
       </div>
-    </div>
-  </section>
-
-  <!-- SECTION FONCTIONNALITÉS -->
-  <section class="section" id="fonctionnalites">
-    <div class="container">
-      <h2>{t.features.title}</h2>
-      <div class="grid grid--3">{t.features.items.map((i) => <FeatureCard title={i.title} text={i.text} />)}</div>
+      <div class="grid grid--3 feature-details">{t.features.items.map((i) => <FeatureCard title={i.title} text={i.text} />)}</div>
     </div>
   </section>
 
