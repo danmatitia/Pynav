@@ -2,7 +2,7 @@
 key: "instruments-phone"
 lang: "fr"
 slug: "instruments-bateau-telephone"
-title: "Vos instruments de bateau sur votre téléphone"
+title: "Votre pilote automatique et votre dashboard dans votre poche"
 description: "Vent, vitesse, profondeur : gardez les données du bord à portée de main avec PyNav. Comprenez la connexion Wi-Fi et vérifiez votre installation."
 related: ["repeater", "wifi", "connect"]
 ---
