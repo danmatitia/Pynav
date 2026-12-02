@@ -112,6 +112,18 @@ const structuredData = [
     </ul>
   </nav>
 
+  {fr && <section class="container featured-article" aria-labelledby="featured-article-title">
+    <div>
+      <p class="featured-article__label">À la une du blog</p>
+      <h2 id="featured-article-title">Vos instruments de bateau sur votre téléphone</h2>
+      <p>Gardez les données du bord à portée de main. Découvrez une vraie capture de PyNav et cinq vérifications pour connecter votre installation.</p>
+      <a class="btn" href={pathFor('fr/blog/instruments-bateau-telephone/')}>Lire l’article</a>
+    </div>
+    <Picture src={dashboard} formats={['avif', 'webp']} widths={[240, 360]}
+      sizes="(max-width: 740px) 200px, 240px"
+      alt="Capture réelle du tableau de bord PyNav avec les instruments de navigation" />
+  </section>}
+
   <!-- SECTION GRATUIT / PRO (aucun prix affiché tant qu'il n'est pas vérifié) -->
   <section class="section" id="tarifs">
     <div class="container">

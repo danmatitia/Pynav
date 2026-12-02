@@ -76,7 +76,14 @@ if (entry?.data.steps) structuredData.push({
     {entry?.data.steps && <ol>{entry.data.steps.map(({ name, text }) =>
       <li><strong>{name}</strong><p>{text}</p></li>)}</ol>}
     {entry && <DownloadButtons {lang} />}
-    {links.length > 0 && <section>
+    {links.length > 0 && !entry && section === 'blog' && <div class="blog-articles">
+      {links.map(({ entry, path }) => <a class="resource-card" href={pathFor(path)}>
+        <h2>{entry.data.title}</h2>
+        <p>{entry.data.description}</p>
+        <span>{fr ? 'Lire l’article →' : 'Read article →'}</span>
+      </a>)}
+    </div>}
+    {links.length > 0 && (entry || section !== 'blog') && <section>
       <h2>{fr ? 'À lire ensuite' : 'Read next'}</h2>
       <ul>{links.map(({ entry, path }) => <li><a href={pathFor(path)}>{entry.data.title}</a></li>)}</ul>
     </section>}
