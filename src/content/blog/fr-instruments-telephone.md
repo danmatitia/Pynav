@@ -4,7 +4,7 @@ lang: "fr"
 slug: "instruments-bateau-telephone"
 title: "Votre pilote automatique et votre dashboard dans votre poche"
 description: "Vent, vitesse, profondeur : gardez les données du bord à portée de main avec PyNav. Comprenez la connexion Wi-Fi et vérifiez votre installation."
-related: ["repeater", "wifi", "connect"]
+related: ["boat-network", "repeater", "wifi", "connect"]
 ---
 
 *Par l’équipe PyNav · 2 décembre 2026 · Environ 5 minutes de lecture*

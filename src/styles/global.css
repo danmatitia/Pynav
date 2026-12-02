@@ -347,3 +347,39 @@ a { color: inherit; }
 .editorial-related li + li {
   margin-top: 1rem;
 }
+
+.network-diagram {
+  padding: 1.5rem;
+  margin-block: 2rem;
+  text-align: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+}
+.network-diagram__hub {
+  color: var(--color-accent);
+}
+.network-diagram__devices {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+}
+.network-diagram__devices p {
+  padding: 1rem;
+  background: var(--color-bg);
+  border-radius: .75rem;
+}
+.editorial-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .95rem;
+}
+.editorial-body th,
+.editorial-body td {
+  text-align: left;
+  vertical-align: top;
+  padding: .8rem;
+  border-bottom: 1px solid var(--color-border);
+  overflow-wrap: anywhere;
+}
