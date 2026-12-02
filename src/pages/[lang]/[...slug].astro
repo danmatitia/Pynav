@@ -1,5 +1,6 @@
 ---
 import { render } from 'astro:content';
+import FeaturedArticle from '../../components/FeaturedArticle.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DownloadButtons from '../../components/DownloadButtons.astro';
 import { getEditorial, sections, sectionPath } from '../../config/editorial';
@@ -34,6 +35,7 @@ export async function getStaticPaths() {
 const { section, entry, translations, links } = Astro.props;
 const lang = Astro.params.lang as 'fr' | 'en';
 const fr = lang === 'fr';
+const featuredKey = !entry && section === 'blog' && fr ? 'instruments-phone' : undefined;
 const sectionTitle = sections[lang][section][1];
 const title = entry?.data.title ?? sectionTitle;
 const description = entry?.data.description ?? (fr
@@ -76,8 +78,9 @@ if (entry?.data.steps) structuredData.push({
     {entry?.data.steps && <ol>{entry.data.steps.map(({ name, text }) =>
       <li><strong>{name}</strong><p>{text}</p></li>)}</ol>}
     {entry && <DownloadButtons {lang} />}
+    {featuredKey && <FeaturedArticle />}
     {links.length > 0 && !entry && section === 'blog' && <div class="blog-articles">
-      {links.map(({ entry, path }) => <a class="resource-card" href={pathFor(path)}>
+      {links.filter(({ entry }) => entry.data.key !== featuredKey).map(({ entry, path }) => <a class="resource-card" href={pathFor(path)}>
         <h2>{entry.data.title}</h2>
         <p>{entry.data.description}</p>
         <span>{fr ? 'Lire l’article →' : 'Read article →'}</span>

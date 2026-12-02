@@ -1,0 +1,17 @@
+---
+import { Picture } from 'astro:assets';
+import dashboard from '../assets/app-store/dashboard.webp';
+import { pathFor } from '../config/paths';
+---
+  <section class="featured-article" aria-labelledby="featured-article-title">
+    <div>
+      <p class="featured-article__label">À la une du blog</p>
+      <h2 id="featured-article-title">Votre pilote automatique et votre dashboard dans votre poche</h2>
+      <p>Gardez les données du bord à portée de main. Découvrez une vraie capture de PyNav et cinq vérifications pour connecter votre installation.</p>
+      <a class="btn" href={pathFor('fr/blog/instruments-bateau-telephone/')}>Lire l’article</a>
+    </div>
+    <Picture src={dashboard} formats={['avif', 'webp']} widths={[240, 360]}
+      sizes="(max-width: 740px) 200px, 240px"
+      alt="Capture réelle du tableau de bord PyNav avec les instruments de navigation" />
+  </section>
+
