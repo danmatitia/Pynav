@@ -4,7 +4,7 @@ const fr = {
   htmlLang: 'fr',
   meta: {
     title: 'PyNav – Application marine : tableau de bord NMEA et télécommande pypilot',
-    description: 'PyNav affiche vos instruments de bord NMEA sur iPhone, iPad et Android et commande votre pypilot. Application gratuite, version Pro sans abonnement.',
+    description: 'PyNav affiche vos instruments de bord NMEA sur iPhone, iPad et Android et commande votre pypilot. Application gratuite, version Pro à 8,99 € par mois.',
   },
   nav: { usages: 'Usages', features: 'Fonctionnalités', compat: 'Compatibilité', pricing: 'Gratuit et Pro', faq: 'FAQ', menu: 'Menu', main: 'Navigation principale', skip: 'Aller au contenu', langLabel: 'Langue' },
   buttons: { appStore: 'Télécharger sur l’App Store', googlePlay: 'Télécharger sur Google Play', googlePlaySoon: 'Bientôt sur Google Play' },
@@ -40,13 +40,13 @@ const fr = {
   pricing: {
     title: 'Gratuit pour commencer, Pro quand vous voulez',
     free: {"title": "Version gratuite", "text": "Télécommande pypilot", "items": ["Activation et désactivation du pilote", "Modes compas, vent, GPS et navigation", "Lecture du cap et saisie du cap cible", "Angle de barre et données IMU", "Réglage des gains PID et profils pilote", "Calibration du compas et de la barre", "Paramètres de virement et statistiques du servomoteur", "Connexion Wi-Fi à pypilot"], "detail": "Installation pypilot requise. Données pypilot uniquement."},
-    pro: {"title": "Version Pro", "text": "Toutes les fonctions gratuites, plus les instruments NMEA", "items": ["Lecture des instruments NMEA externes", "Tableau de bord personnalisable", "Vent apparent et réel avec historique", "Navigation GPS et waypoints", "Profondeur et pression atmosphérique", "Instruments moteur et jauges de réservoirs", "Graphiques personnalisés", "Alarmes avec son, vibration et bannière"], "detail": "Passerelle NMEA réseau compatible requise. Utilisable avec ou sans pypilot. Achat intégré unique, sans abonnement."},
+    pro: {"title": "Version Pro — 8,99 € / mois", "text": "Toutes les fonctions gratuites, plus les instruments NMEA", "items": ["Lecture des instruments NMEA externes", "Tableau de bord personnalisable", "Vent apparent et réel avec historique", "Navigation GPS et waypoints", "Profondeur et pression atmosphérique", "Instruments moteur et jauges de réservoirs", "Graphiques personnalisés", "Alarmes avec son, vibration et bannière"], "detail": "Passerelle NMEA réseau compatible requise. Utilisable avec ou sans pypilot. Abonnement Pro à 8,99 € par mois via achat intégré."},
     note: 'Conditions et prix affichés par chaque store.',
   },
   faq: {
     title: 'Questions fréquentes',
     items: [
-      { q: 'PyNav est-il gratuit ?', a: 'Oui, l’application se télécharge gratuitement. Une version Pro est disponible par achat intégré, sans abonnement.' },
+      { q: 'PyNav est-il gratuit ?', a: 'Oui, l’application se télécharge gratuitement. La version Pro est proposée par abonnement à 8,99 € par mois via achat intégré.' },
       { q: 'Faut-il pypilot pour utiliser PyNav ?', a: 'Non. Vous pouvez utiliser PyNav comme tableau de bord NMEA sans pypilot, ou comme télécommande pypilot.' },
       { q: 'Sur quels appareils fonctionne PyNav ?', a: 'PyNav est disponible sur iPhone, iPad et Android via l’App Store et Google Play.' },
       { q: 'PyNav remplace-t-il mes instruments de navigation ?', a: 'Non. PyNav ne remplace pas les équipements réglementaires de navigation. Le navigateur reste responsable de la sécurité du bateau et de la veille.' },
