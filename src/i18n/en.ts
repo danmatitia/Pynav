@@ -23,7 +23,6 @@ const en: typeof fr = {
   features: {
     title: 'What PyNav displays and controls',
     items: [
-      { title: 'pypilot control', text: 'The controls and settings of your pypilot autopilot, right at your fingertips.' },
       { title: 'NMEA dashboard', text: 'Build a customizable dashboard with the information that matters to you.' },
       { title: 'Wind data', text: 'View the wind data from your installation.' },
       { title: 'Speed and navigation', text: 'Follow your speed and navigation data.' },

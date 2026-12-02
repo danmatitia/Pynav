@@ -22,7 +22,6 @@ const fr = {
   features: {
     title: 'Ce que PyNav affiche et commande',
     items: [
-      { title: 'Commande pypilot', text: 'Les commandes et les réglages de votre pilote automatique pypilot, à portée de main.' },
       { title: 'Tableau de bord NMEA', text: 'Composez un tableau de bord personnalisable avec les informations qui comptent pour vous.' },
       { title: 'Données de vent', text: 'Consultez les données de vent de votre installation.' },
       { title: 'Vitesse et navigation', text: 'Suivez vos données de vitesse et de navigation.' },
