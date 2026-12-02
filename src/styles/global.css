@@ -314,3 +314,36 @@ a { color: inherit; }
     justify-self: center;
   }
 }
+
+.editorial-downloads,
+.editorial-related {
+  max-width: 46rem;
+  margin-inline: auto;
+}
+
+.editorial-downloads {
+  padding-block: 1.5rem 2.5rem;
+}
+
+.editorial-downloads .buttons {
+  margin: 0;
+  gap: 1rem;
+}
+
+.editorial-related {
+  padding-top: 2rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.editorial-related h2 {
+  margin-bottom: 1.5rem;
+}
+
+.editorial-related ul {
+  padding-left: 1.25rem;
+  margin-block: 0;
+}
+
+.editorial-related li + li {
+  margin-top: 1rem;
+}

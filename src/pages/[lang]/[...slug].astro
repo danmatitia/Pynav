@@ -77,7 +77,7 @@ if (entry?.data.steps) structuredData.push({
     {Content && <div class="editorial-body"><Content /></div>}
     {entry?.data.steps && <ol>{entry.data.steps.map(({ name, text }) =>
       <li><strong>{name}</strong><p>{text}</p></li>)}</ol>}
-    {entry && <DownloadButtons {lang} />}
+    {entry && <div class="editorial-downloads"><DownloadButtons {lang} /></div>}
     {featuredKey && <FeaturedArticle />}
     {links.length > 0 && !entry && section === 'blog' && <div class="blog-articles">
       {links.filter(({ entry }) => entry.data.key !== featuredKey).map(({ entry, path }) => <a class="resource-card" href={pathFor(path)}>
@@ -86,7 +86,7 @@ if (entry?.data.steps) structuredData.push({
         <span>{fr ? 'Lire l’article →' : 'Read article →'}</span>
       </a>)}
     </div>}
-    {links.length > 0 && (entry || section !== 'blog') && <section>
+    {links.length > 0 && (entry || section !== 'blog') && <section class="editorial-related">
       <h2>{fr ? 'À lire ensuite' : 'Read next'}</h2>
       <ul>{links.map(({ entry, path }) => <li><a href={pathFor(path)}>{entry.data.title}</a></li>)}</ul>
     </section>}
