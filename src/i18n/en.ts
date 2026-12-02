@@ -5,7 +5,7 @@ const en: typeof fr = {
   htmlLang: 'en',
   meta: {
     title: 'PyNav – Marine navigation app: NMEA dashboard and pypilot remote',
-    description: 'PyNav shows your NMEA boat instruments on iPhone, iPad and Android and controls your pypilot. Free app, Pro subscription at €8.99 per month.',
+    description: 'PyNav shows your NMEA boat instruments on iPhone, iPad and Android and controls your pypilot. Free app, Pro lifetime access for a one-time €8.99 purchase, with no subscription.',
   },
   nav: { usages: 'Use cases', features: 'Features', compat: 'Compatibility', pricing: 'Free and Pro', faq: 'FAQ', menu: 'Menu', main: 'Main navigation', skip: 'Skip to content', langLabel: 'Language' },
   buttons: { appStore: 'Download on the App Store', googlePlay: 'Get it on Google Play', googlePlaySoon: 'Coming soon on Google Play' },
@@ -41,13 +41,13 @@ const en: typeof fr = {
   pricing: {
     title: 'Free to start, Pro when you want it',
     free: {"title": "Free version", "text": "pypilot remote control", "items": ["Engage and disengage the pilot", "Compass, wind, GPS and navigation modes", "Heading display and target heading entry", "Rudder angle and IMU data", "PID gains and pilot profiles", "Compass and rudder calibration", "Tack settings and servo statistics", "Wi-Fi connection to pypilot"], "detail": "Requires pypilot. pypilot data only."},
-    pro: {"title": "Pro version — €8.99 / month", "text": "All free features, plus NMEA instruments", "items": ["External NMEA instrument data", "Customizable dashboard", "Apparent and true wind with history", "GPS and waypoint navigation", "Depth and atmospheric pressure", "Engine instruments and tank gauges", "Custom charts", "Sound, vibration and banner alarms"], "detail": "Requires a compatible network NMEA gateway. Works with or without pypilot. Pro subscription at €8.99 per month via in-app purchase."},
+    pro: {"title": "Pro version — €8.99 lifetime", "text": "All free features, plus NMEA instruments", "items": ["External NMEA instrument data", "Customizable dashboard", "Apparent and true wind with history", "GPS and waypoint navigation", "Depth and atmospheric pressure", "Engine instruments and tank gauges", "Custom charts", "Sound, vibration and banner alarms"], "detail": "Requires a compatible network NMEA gateway. Works with or without pypilot. One-time €8.99 in-app purchase for lifetime Pro access, with no subscription."},
     note: 'Terms and prices are shown by each store.',
   },
   faq: {
     title: 'Frequently asked questions',
     items: [
-      { q: 'Is PyNav free?', a: 'Yes, the app is free to download. Pro is available as a subscription at €8.99 per month via in-app purchase.' },
+      { q: 'Is PyNav free?', a: 'Yes, the app is free to download. Pro costs €8.99 as a one-time in-app purchase for lifetime access, with no subscription.' },
       { q: 'Do I need pypilot to use PyNav?', a: 'No. You can use PyNav as an NMEA dashboard without pypilot, or as a pypilot remote.' },
       { q: 'Which devices does PyNav run on?', a: 'PyNav is available for iPhone, iPad and Android on the App Store and Google Play.' },
       { q: 'Does PyNav replace my navigation instruments?', a: 'No. PyNav does not replace mandatory navigation equipment. The skipper remains responsible for the safety of the boat and for keeping a proper lookout.' },
