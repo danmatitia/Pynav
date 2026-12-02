@@ -219,3 +219,13 @@ a { color: inherit; }
     grid-template-columns: 1fr;
   }
 }
+
+.pricing-card ul {
+  padding-left: 1.25rem;
+}
+.pricing-card li {
+  margin-block: .6rem;
+}
+.pricing-card li::marker {
+  color: var(--color-accent);
+}

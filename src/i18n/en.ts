@@ -40,8 +40,8 @@ const en: typeof fr = {
   },
   pricing: {
     title: 'Free to start, Pro when you want it',
-    free: { title: 'Free version', text: 'The app is free to download.' },
-    pro: { title: 'Pro version', text: 'Unlock Pro with an in-app purchase: a one-time purchase, no subscription.' },
+    free: {"title": "Free version", "text": "pypilot remote control", "items": ["Engage and disengage the pilot", "Compass, wind, GPS and navigation modes", "Heading display and target heading entry", "Rudder angle and IMU data", "PID gains and pilot profiles", "Compass and rudder calibration", "Tack settings and servo statistics", "Wi-Fi connection to pypilot"], "detail": "Requires pypilot. pypilot data only."},
+    pro: {"title": "Pro version", "text": "All free features, plus NMEA instruments", "items": ["External NMEA instrument data", "Customizable dashboard", "Apparent and true wind with history", "GPS and waypoint navigation", "Depth and atmospheric pressure", "Engine instruments and tank gauges", "Custom charts", "Sound, vibration and banner alarms"], "detail": "Requires a compatible network NMEA gateway. Works with or without pypilot. One-time in-app purchase, no subscription."},
     note: 'Terms and prices are shown by each store.',
   },
   faq: {

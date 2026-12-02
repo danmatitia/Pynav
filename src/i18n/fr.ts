@@ -39,8 +39,8 @@ const fr = {
   },
   pricing: {
     title: 'Gratuit pour commencer, Pro quand vous voulez',
-    free: { title: 'Version gratuite', text: 'L’application se télécharge gratuitement.' },
-    pro: { title: 'Version Pro', text: 'Débloquez la version Pro par achat intégré : un achat unique, sans abonnement.' },
+    free: {"title": "Version gratuite", "text": "Télécommande pypilot", "items": ["Activation et désactivation du pilote", "Modes compas, vent, GPS et navigation", "Lecture du cap et saisie du cap cible", "Angle de barre et données IMU", "Réglage des gains PID et profils pilote", "Calibration du compas et de la barre", "Paramètres de virement et statistiques du servomoteur", "Connexion Wi-Fi à pypilot"], "detail": "Installation pypilot requise. Données pypilot uniquement."},
+    pro: {"title": "Version Pro", "text": "Toutes les fonctions gratuites, plus les instruments NMEA", "items": ["Lecture des instruments NMEA externes", "Tableau de bord personnalisable", "Vent apparent et réel avec historique", "Navigation GPS et waypoints", "Profondeur et pression atmosphérique", "Instruments moteur et jauges de réservoirs", "Graphiques personnalisés", "Alarmes avec son, vibration et bannière"], "detail": "Passerelle NMEA réseau compatible requise. Utilisable avec ou sans pypilot. Achat intégré unique, sans abonnement."},
     note: 'Conditions et prix affichés par chaque store.',
   },
   faq: {

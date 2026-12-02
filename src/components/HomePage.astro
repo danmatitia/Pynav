@@ -116,8 +116,14 @@ const structuredData = [
     <div class="container">
       <h2>{t.pricing.title}</h2>
       <div class="grid grid--2">
-        <FeatureCard title={t.pricing.free.title} text={t.pricing.free.text} />
-        <FeatureCard title={t.pricing.pro.title} text={t.pricing.pro.text} class="card--pro" />
+        {[t.pricing.free, t.pricing.pro].map((offer, index) => (
+          <article class={`card pricing-card ${index === 1 ? 'card--pro' : ''}`}>
+            <h3>{offer.title}</h3>
+            <p><strong>{offer.text}</strong></p>
+            <ul>{offer.items.map((item) => <li>{item}</li>)}</ul>
+            <p class="muted">{offer.detail}</p>
+          </article>
+        ))}
       </div>
       <p class="muted">{t.pricing.note}</p>
     </div>
