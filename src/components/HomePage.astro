@@ -11,6 +11,7 @@ import { sections, sectionPath } from '../config/editorial';
 import { site } from '../config/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DownloadButtons from './DownloadButtons.astro';
+import CommunityFAQ from './CommunityFAQ.astro';
 import FeatureCard from './FeatureCard.astro';
 import { getText } from '../i18n';
 const { lang } = Astro.props;
@@ -134,6 +135,7 @@ const structuredData = [
     <div class="container">
       <h2>{t.faq.title}</h2>
       {t.faq.items.map((i) => <details><summary>{i.q}</summary><p>{i.a}</p></details>)}
+      <CommunityFAQ {lang} />
     </div>
   </section>
 

@@ -1,0 +1,26 @@
+---
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+const communities = [
+  { name: 'Hisse et Oh', domain: 'hisse-et-oh.com' },
+  { name: 'OpenMarine', domain: 'forum.openmarine.net' },
+];
+---
+<details>
+  <summary>{fr ? 'Où trouver des discussions autour de PyNav ?' : 'Where can I find discussions about PyNav?'}</summary>
+  <p>{fr
+    ? 'Recherchez les échanges autour de PyNav dans ces communautés nautiques spécialisées.'
+    : 'Search these specialist boating communities for discussions about PyNav.'}</p>
+  <ul>
+    {communities.map(({ name, domain }) => (
+      <li>
+        <a href={`https://www.google.com/search?q=${encodeURIComponent(`site:${domain} "PyNav"`)}`}>
+          {fr ? `Rechercher les discussions PyNav sur ${name}` : `Search for PyNav discussions on ${name}`}
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p class="muted">{fr
+    ? 'Ces liens ouvrent une recherche Google limitée à chaque forum.'
+    : 'These links open a Google search restricted to each forum.'}</p>
+</details>

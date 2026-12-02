@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import CommunityFAQ from '../../components/CommunityFAQ.astro';
 import DownloadButtons from '../../components/DownloadButtons.astro';
 import { getText, languages, type Lang } from '../../i18n';
 import { pathFor } from '../../config/paths';
@@ -25,6 +26,7 @@ const structuredData = [{
   <section class="section container faq">
     <h1>{t.faq.title}</h1>
     {t.faq.items.map(({ q, a }) => <details><summary>{q}</summary><p>{a}</p></details>)}
+    <CommunityFAQ {lang} />
     <p><a href={pathFor(fr ? 'fr/compatibilite/' : 'en/compatibility/')}>{t.nav.compat}</a></p>
     <DownloadButtons {lang} />
   </section>
