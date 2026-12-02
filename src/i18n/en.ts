@@ -15,10 +15,9 @@ const en: typeof fr = {
     placeholder: 'Placeholder visual: app screenshot coming soon',
   },
   usages: {
-    title: 'Two ways to use it, one app',
     items: [
-      { title: 'I sail with pypilot', text: 'Access your pypilot controls and settings from your smartphone or tablet.' },
-      { title: 'I have NMEA instruments', text: 'Display your navigation data on a customizable dashboard, even without pypilot, from a compatible NMEA setup.' },
+      { title: 'Autopilot', text: 'Control pypilot from your phone or tablet: target heading, pilot modes and settings. pypilot control is included in the free version.' },
+      { title: 'Dashboard', text: 'View wind, speed, depth and engine data on a customizable dashboard. Available with PyNav Pro and a compatible NMEA setup, with or without pypilot.' },
     ],
   },
   features: {

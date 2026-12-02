@@ -55,8 +55,21 @@ const structuredData = [
   <!-- SECTION USAGES : pypilot ET NMEA -->
   <section class="section section--alt" id="usages">
     <div class="container">
-      <h2>{t.usages.title}</h2>
-      <div class="grid grid--2">{t.usages.items.map((i) => <FeatureCard title={i.title} text={i.text} />)}</div>
+      <div class="grid grid--2">
+        {t.usages.items.map((item, index) => (
+          <section class="card">
+            <h2>{item.title}</h2>
+            <p>{item.text}</p>
+            <a href={pathFor(index === 0
+              ? (fr ? 'fr/guides/telecommande-pypilot/' : 'en/guides/pypilot-remote/')
+              : (fr ? 'fr/guides/repetiteur-nmea-iphone/' : 'en/guides/nmea-repeater-iphone/'))}>
+              {index === 0
+                ? (fr ? 'Découvrir la commande pypilot →' : 'Explore pypilot control →')
+                : (fr ? 'Découvrir le dashboard NMEA →' : 'Explore the NMEA dashboard →')}
+            </a>
+          </section>
+        ))}
+      </div>
     </div>
   </section>
 

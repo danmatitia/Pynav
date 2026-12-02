@@ -14,10 +14,9 @@ const fr = {
     placeholder: 'Visuel provisoire : capture d’écran de l’application à venir',
   },
   usages: {
-    title: 'Deux usages, une seule application',
     items: [
-      { title: 'Je navigue avec pypilot', text: 'Accédez aux commandes et aux réglages de votre pypilot depuis votre smartphone ou votre tablette.' },
-      { title: 'J’ai des instruments NMEA', text: 'Affichez vos données de navigation sur un tableau de bord personnalisable, même sans pypilot, à partir d’une installation NMEA compatible.' },
+      { title: 'Pilote automatique', text: 'Commandez votre pypilot depuis votre téléphone ou votre tablette : cap cible, modes de pilotage et réglages. La commande pypilot est incluse dans la version gratuite.' },
+      { title: 'Dashboard', text: 'Retrouvez le vent, la vitesse, la profondeur et les données moteur sur un tableau de bord personnalisable. Disponible avec PyNav Pro et une installation NMEA compatible, avec ou sans pypilot.' },
     ],
   },
   features: {
