@@ -1,13 +1,14 @@
 ---
 // Boutons App Store / Google Play. Les liens viennent de src/config/site.ts.
 import { site } from '../config/site';
+import { pathFor } from '../config/paths';
 import { getText } from '../i18n';
-const { lang, placement = 'content' } = Astro.props;
+const { lang, placement = 'content', badges = false } = Astro.props;
 const t = getText(lang);
 ---
-<div class="buttons" aria-label={lang === 'fr' ? 'Installer PyNav sur votre appareil' : 'Install PyNav on your device'}>
-  <a class="btn" href={site.downloads.appStore} rel="noopener" data-store="app-store" data-placement={placement}>{t.buttons.appStore}</a>
+<div class:list={['buttons', { 'store-badges': badges }]} aria-label={lang === 'fr' ? 'Installer PyNav sur votre appareil' : 'Install PyNav on your device'}>
+  <a class={badges ? 'store-badge' : 'btn'} href={site.downloads.appStore} rel="noopener" data-store="app-store" data-placement={placement}>{badges ? <img src={pathFor(`badges/app-store-${lang}.svg`)} width="133" height="42" alt={t.buttons.appStore} loading="lazy" /> : t.buttons.appStore}</a>
   {site.downloads.googlePlay
-    ? <a class="btn" href={site.downloads.googlePlay} rel="noopener" data-store="google-play" data-placement={placement}>{t.buttons.googlePlay}</a>
+    ? <a class={badges ? 'store-badge' : 'btn'} href={site.downloads.googlePlay} rel="noopener" data-store="google-play" data-placement={placement}>{badges ? <img class="store-badge-google" src={pathFor(`badges/google-play-${lang}.png`)} width="161" height="62" alt={t.buttons.googlePlay} loading="lazy" /> : t.buttons.googlePlay}</a>
     : <span class="btn btn--disabled" aria-disabled="true">{t.buttons.googlePlaySoon}</span>}
 </div>

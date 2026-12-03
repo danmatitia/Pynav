@@ -103,7 +103,7 @@ const structuredData = [
               <p>{index === 0
                 ? (fr ? 'Installez PyNav et connectez votre pypilot.' : 'Install PyNav and connect your pypilot.')
                 : (fr ? 'Installez PyNav, puis activez Pro dans l’application.' : 'Install PyNav, then unlock Pro in the app.')}</p>
-              <DownloadButtons {lang} placement={index === 0 ? 'pricing-free' : 'pricing-pro'} />
+              <DownloadButtons {lang} badges placement={index === 0 ? 'pricing-free' : 'pricing-pro'} />
             </div>
           </article>
         ))}
