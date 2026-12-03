@@ -2,27 +2,20 @@
 const { lang } = Astro.props;
 const fr = lang === 'fr';
 const communities = [
-  { name: 'Hisse et Oh', domain: 'hisse-et-oh.com' },
-  { name: 'OpenMarine', domain: 'forum.openmarine.net', url: 'https://forum.openmarine.net/showthread.php?tid=6970' },
+  { name: 'Hisse et Oh', url: 'https://www.hisse-et-oh.com/sailing/pynav-telecommande-pypilot-et-centrale-nmea' },
+  { name: 'OpenMarine', url: 'https://forum.openmarine.net/showthread.php?tid=6970' },
 ];
 ---
 <details>
   <summary>{fr ? 'Où trouver des discussions autour de PyNav ?' : 'Where can I find discussions about PyNav?'}</summary>
   <p>{fr
-    ? 'Recherchez les échanges autour de PyNav dans ces communautés nautiques spécialisées.'
-    : 'Search these specialist boating communities for discussions about PyNav.'}</p>
+    ? 'Retrouvez les échanges et retours sur PyNav dans ces communautés nautiques spécialisées.'
+    : 'Read the PyNav discussions and user feedback in these specialist boating communities.'}</p>
   <ul>
-    {communities.map(({ name, domain, url }) => (
+    {communities.map(({ name, url }) => (
       <li>
-        <a href={url ?? `https://www.google.com/search?q=${encodeURIComponent(`site:${domain} "PyNav"`)}`}>
-          {url
-            ? (fr ? `Lire la discussion PyNav sur ${name}` : `Read the PyNav discussion on ${name}`)
-            : (fr ? `Rechercher les discussions PyNav sur ${name}` : `Search for PyNav discussions on ${name}`)}
-        </a>
+        <a href={url}>{fr ? `Lire la discussion PyNav sur ${name}` : `Read the PyNav discussion on ${name}`}</a>
       </li>
     ))}
   </ul>
-  <p class="muted">{fr
-    ? 'Le lien Hisse et Oh ouvre une recherche Google limitée au forum.'
-    : 'The Hisse et Oh link opens a Google search restricted to that forum.'}</p>
 </details>
