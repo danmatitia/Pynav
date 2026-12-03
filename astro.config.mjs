@@ -11,5 +11,7 @@ export default defineConfig({
   site: origin || legacy,
   base: origin ? '/' : '/Pynav',
   trailingSlash: 'always',
+  // Keep the visual layout with each HTML page across atomic Pages deployments.
+  build: { inlineStylesheets: 'always' },
   integrations: [sitemap({ filter: (page) => !['/404/', '/404.html', origin ? '/' : '/Pynav/'].includes(new URL(page).pathname) })],
 });
