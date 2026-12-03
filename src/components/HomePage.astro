@@ -2,7 +2,6 @@
 // Contenu de l'accueil. Les phrases se modifient dans src/i18n/*.ts, pas ici.
 import { Picture } from 'astro:assets';
 import dashboard from '../assets/app-store/dashboard.webp';
-import autopilot from '../assets/app-store/pynav-pypilot-hero.png';
 import wind from '../assets/app-store/wind.webp';
 import cockpit from '../assets/marine/cockpit.webp';
 import sailing from '../assets/marine/sailing.webp';
@@ -53,10 +52,10 @@ const structuredData = [
         <a class="text-link" href="#compatibilite">{fr ? 'Vérifier mon installation' : 'Check my setup'}</a>
       </div>
       <figure class="hero-product">
-        <Picture src={autopilot} formats={['avif', 'webp']} fallbackFormat="webp" widths={[240, 360, 560]}
+        <Picture src={dashboard} formats={['avif', 'webp']} fallbackFormat="webp" widths={[240, 360, 560]}
           sizes="(max-width: 430px) 70vw, 300px" loading="eager" fetchpriority="high"
-          alt={fr ? 'Écran PyNav de commande du pilote automatique pypilot' : 'PyNav screen with pypilot autopilot controls'} />
-        <figcaption>{fr ? 'Commande pypilot sur iPhone' : 'pypilot controls on iPhone'}</figcaption>
+          alt={fr ? 'Tableau de bord PyNav sur iPhone avec cadrans de navigation' : 'PyNav dashboard on iPhone with marine navigation gauges'} />
+        <figcaption>{fr ? 'Le tableau de bord PyNav sur iPhone' : 'The PyNav dashboard on iPhone'}</figcaption>
       </figure>
     </div>
   </section>
