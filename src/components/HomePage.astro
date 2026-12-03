@@ -12,14 +12,13 @@ import { site } from '../config/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DownloadButtons from './DownloadButtons.astro';
 import CommunityFAQ from './CommunityFAQ.astro';
-import FeatureCard from './FeatureCard.astro';
 import { getText } from '../i18n';
 const { lang } = Astro.props;
 const t = getText(lang);
 const fr = lang === 'fr';
 const resourceDescriptions = fr
-  ? ['Connectez pypilot et affichez vos instruments sur iPhone.', 'Vérifiez le format de sortie de votre passerelle NMEA.', 'Comparez les protocoles et trouvez des conseils pour votre réseau de bord.']
-  : ['Connect pypilot and display your instruments on iPhone.', 'Check which data format your NMEA gateway sends.', 'Compare protocols and get tips for your onboard network.'];
+  ? ['Choisissez votre parcours et connectez vos appareils.', 'Vérifiez votre passerelle avant de débloquer Pro.', 'Découvrez les usages et les retours des communautés.']
+  : ['Choose your setup path and connect your devices.', 'Check your gateway before unlocking Pro.', 'Explore onboard uses and community feedback.'];
 const home = new URL(pathFor(), Astro.site).href;
 const organization = { '@type': 'Organization', '@id': `${home}#organization`, name: site.name, url: home };
 const structuredData = [
@@ -38,13 +37,23 @@ const structuredData = [
   <!-- SECTION HERO -->
   <section class="hero">
     <div class="container hero__grid">
-      <div>
+      <div class="hero-copy">
+        <p class="hero-platform">{fr ? 'Sur iPhone, iPad et Android' : 'For iPhone, iPad and Android'}</p>
         <h1>{t.hero.title}</h1>
         <p>{t.hero.subtitle}</p>
-        <DownloadButtons lang={lang} />
+        <ul class="hero-facts" aria-label={fr ? 'Les offres en bref' : 'Offers at a glance'}>
+          <li>{fr ? 'pypilot gratuit' : 'Free pypilot control'}</li>
+          <li>{fr ? 'Pro : 8,99 € à vie' : 'Pro: €8.99 lifetime'}</li>
+          <li>{fr ? 'Sans abonnement' : 'No subscription'}</li>
+        </ul>
+        <div id="telecharger"><DownloadButtons {lang} placement="hero" /></div>
+        <p class="hero-requirements">{fr
+          ? 'Commande : pypilot requis. Dashboard : passerelle NMEA compatible requise.'
+          : 'Control: requires pypilot. Dashboard: requires a compatible NMEA gateway.'}</p>
+        <a class="text-link" href="#compatibilite">{fr ? 'Vérifier mon installation' : 'Check my setup'}</a>
       </div>
       <figure class="hero-product">
-        <Picture src={autopilot} formats={['avif', 'webp']} widths={[240, 360, 560]}
+        <Picture src={autopilot} formats={['avif', 'webp']} fallbackFormat="webp" widths={[240, 360, 560]}
           sizes="(max-width: 430px) 70vw, 300px" loading="eager" fetchpriority="high"
           alt={fr ? 'Écran PyNav de commande du pilote automatique pypilot' : 'PyNav screen with pypilot autopilot controls'} />
         <figcaption>{fr ? 'Commande pypilot sur iPhone' : 'pypilot controls on iPhone'}</figcaption>
@@ -58,38 +67,68 @@ const structuredData = [
       <h2>{fr ? 'Fonctionnalités' : 'Features'}</h2>
       <div class="grid grid--2">
         {t.usages.items.map((item, index) => (
-          <section class="card">
+          <section class="card use-case">
+            <p class="offer-label">{index === 0 ? (fr ? 'Inclus gratuitement' : 'Included for free') : (fr ? 'Avec Pro' : 'With Pro')}</p>
             <h3>{item.title}</h3>
             <p>{item.text}</p>
             <a href={pathFor(index === 0
               ? (fr ? 'fr/guides/telecommande-pypilot/' : 'en/guides/pypilot-remote/')
               : (fr ? 'fr/guides/repetiteur-nmea-iphone/' : 'en/guides/nmea-repeater-iphone/'))}>
               {index === 0
-                ? (fr ? 'Découvrir la commande pypilot →' : 'Explore pypilot control →')
-                : (fr ? 'Découvrir le dashboard NMEA →' : 'Explore the NMEA dashboard →')}
+                ? (fr ? 'Configurer pypilot' : 'Set up pypilot')
+                : (fr ? 'Connecter mes instruments' : 'Connect my instruments')}
             </a>
           </section>
         ))}
       </div>
-      <div class="grid grid--2 feature-details">{t.features.items.map((i) => <FeatureCard title={i.title} text={i.text} />)}</div>
     </div>
   </section>
+
+  <!-- OFFRES -->
+  <section class="section" id="tarifs">
+    <div class="container">
+      <h2>{t.pricing.title}</h2>
+      <div class="grid grid--2">
+        {[t.pricing.free, t.pricing.pro].map((offer, index) => (
+          <article class={`card pricing-card ${index === 1 ? 'card--pro' : ''}`}>
+            <h3>{offer.title}</h3>
+            <p><strong>{offer.text}</strong></p>
+            <ul>{offer.items.slice(0, 4).map((item) => <li>{item}</li>)}</ul>
+            <details class="pricing-details">
+              <summary>{fr ? 'Voir les autres fonctions incluses' : 'See more included features'}</summary>
+              <ul>{offer.items.slice(4).map((item) => <li>{item}</li>)}</ul>
+            </details>
+            <p class="muted pricing-requirement">{offer.detail}</p>
+            <div class="pricing-action">
+              <p>{index === 0
+                ? (fr ? 'Installez PyNav et connectez votre pypilot.' : 'Install PyNav and connect your pypilot.')
+                : (fr ? 'Installez PyNav, puis activez Pro dans l’application.' : 'Install PyNav, then unlock Pro in the app.')}</p>
+              <DownloadButtons {lang} placement={index === 0 ? 'pricing-free' : 'pricing-pro'} />
+            </div>
+          </article>
+        ))}
+      </div>
+      <p class="muted">{t.pricing.note}</p>
+    </div>
+  </section>
+
 
   <section class="section section--alt">
     <div class="container">
       <h2>{lang === 'fr' ? 'Vos données toujours sur vous' : 'See PyNav in action'}</h2>
+      <p class="section-intro">{fr ? 'Captures réelles de l’application. Les mesures affichées dépendent de votre installation.' : 'Actual app screenshots. Available readings depend on your setup.'}</p>
       <div class="app-screenshots">
         <figure>
-          <Picture src={dashboard} formats={['avif', 'webp']} widths={[240, 360, 560]}
-            sizes="(max-width: 400px) 70vw, 280px"
+          <Picture src={dashboard} formats={['avif', 'webp']} fallbackFormat="webp" widths={[240, 360, 560]}
+            sizes="(max-width: 400px) 70vw, 280px" loading="lazy" decoding="async"
             alt={fr ? 'Tableau de bord PyNav avec cadrans de navigation' : 'PyNav dashboard with marine navigation gauges'} />
-          <figcaption>{fr ? 'Tableau de bord NMEA' : 'NMEA dashboard'}</figcaption>
+          <figcaption>{fr ? 'Vent, vitesse et profondeur sur le dashboard' : 'Wind, speed and depth on the dashboard'}</figcaption>
         </figure>
         <figure>
-          <Picture src={wind} formats={['avif', 'webp']} widths={[240, 360, 560]}
-            sizes="(max-width: 400px) 70vw, 280px"
+          <Picture src={wind} formats={['avif', 'webp']} fallbackFormat="webp" widths={[240, 360, 560]}
+            sizes="(max-width: 400px) 70vw, 280px" loading="lazy" decoding="async"
             alt={lang === 'fr' ? 'Écran PyNav affichant les instruments de vent' : 'PyNav screen showing wind instruments'} />
-          <figcaption>{lang === 'fr' ? 'Instruments de vent' : 'Wind instruments'}</figcaption>
+          <figcaption>{fr ? 'Vent apparent et réel' : 'Apparent and true wind'}</figcaption>
         </figure>
       </div>
     </div>
@@ -99,44 +138,21 @@ const structuredData = [
   <section class="section section--alt" id="compatibilite">
     <div class="container">
       <h2>{t.compat.title}</h2>
-      <p class="muted">{t.compat.text}</p>
-      <ul class="badges">{t.compat.protocols.map((p) => <li>{p}</li>)}</ul>
-      <p class="muted">{t.compat.limits}</p>
-    </div>
-  </section>
-
-  <nav class="container resource-section" aria-labelledby="resources">
-    <h2 id="resources">{fr ? 'Préparez votre installation' : 'Set up your boat'}</h2>
-    <ul class="resource-grid">
-      {(['docs', 'compatibility', 'blog'] as const).map((section, index) => (
-        <li>
-          <a class="resource-card" href={pathFor(sectionPath(lang, section))}>
-            <span class="resource-card__title">{sections[lang as 'fr' | 'en'][section][1]} <span aria-hidden="true">↗</span></span>
-            <span>{resourceDescriptions[index]}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
-  </nav>
-
-
-  <!-- SECTION GRATUIT / PRO (aucun prix affiché tant qu'il n'est pas vérifié) -->
-  <section class="section" id="tarifs">
-    <div class="container">
-      <h2>{t.pricing.title}</h2>
-      <div class="grid grid--2">
-        {[t.pricing.free, t.pricing.pro].map((offer, index) => (
-          <article class={`card pricing-card ${index === 1 ? 'card--pro' : ''}`}>
-            <h3>{offer.title}</h3>
-            <p><strong>{offer.text}</strong></p>
-            <ul>{offer.items.map((item) => <li>{item}</li>)}</ul>
-            <p class="muted">{offer.detail}</p>
-          </article>
-        ))}
+      <p class="section-intro">{fr ? 'Deux connexions possibles. Vérifiez celle qui correspond à votre équipement.' : 'Two connection paths. Check the one that matches your equipment.'}</p>
+      <div class="setup-paths">
+        <p><strong>{fr ? 'Pour commander le pilote' : 'To control the pilot'}</strong><br />{fr ? 'pypilot déjà installé → Wi-Fi du bord → PyNav gratuit' : 'Installed pypilot → onboard Wi-Fi → free PyNav'}</p>
+        <p><strong>{fr ? 'Pour afficher les instruments' : 'To display instruments'}</strong><br />{fr ? 'Capteurs → passerelle NMEA compatible → PyNav Pro' : 'Sensors → compatible NMEA gateway → PyNav Pro'}</p>
       </div>
-      <p class="muted">{t.pricing.note}</p>
+      <ul class="badges">{t.compat.protocols.map((p) => <li>{p}</li>)}</ul>
+      <p class="muted">{fr ? 'Le format transmis par la passerelle doit être pris en charge par PyNav. Les données disponibles dépendent des capteurs du bateau.' : 'The gateway output must be supported by PyNav. Available readings depend on the boat’s sensors.'}</p>
+      <a class="text-link" href={pathFor(fr ? 'fr/guides/connecter-pynav-bateau/' : 'en/guides/connect-pynav-boat/')}>
+        {fr ? 'Trouver le guide adapté à mon bateau' : 'Find the right guide for my boat'}
+      </a>
     </div>
   </section>
+
+
+
 
   <!-- SECTION FAQ : questions dans src/i18n/*.ts -->
   <section class="section section--alt faq" id="faq">
@@ -147,12 +163,26 @@ const structuredData = [
     </div>
   </section>
 
+  <nav class="container resource-section" aria-labelledby="resources">
+    <h2 id="resources">{fr ? 'Préparez votre installation' : 'Set up your boat'}</h2>
+    <ul class="resource-grid">
+      {(['docs', 'compatibility', 'blog'] as const).map((section, index) => (
+        <li>
+          <a class="resource-card" href={pathFor(sectionPath(lang, section))}>
+            <span class="resource-card__title">{sections[lang as 'fr' | 'en'][section][1]} </span>
+            <span>{resourceDescriptions[index]}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
   <section class="container sailing-photos" aria-label={fr ? 'En mer' : 'On the water'}>
-    <Picture src={cockpit} formats={['avif', 'webp']} widths={[360, 720, 1080]}
-      sizes="(max-width: 740px) 95vw, 48vw"
+    <Picture src={cockpit} formats={['avif', 'webp']} fallbackFormat="webp" widths={[360, 720, 1080]}
+      sizes="(max-width: 740px) 95vw, 48vw" loading="lazy" decoding="async"
       alt={fr ? 'Vue depuis le cockpit d’un voilier sur une mer turquoise' : 'View from a sailboat cockpit over turquoise water'} />
-    <Picture src={sailing} formats={['avif', 'webp']} widths={[360, 720, 1080]}
-      sizes="(max-width: 740px) 95vw, 48vw"
+    <Picture src={sailing} formats={['avif', 'webp']} fallbackFormat="webp" widths={[360, 720, 1080]}
+      sizes="(max-width: 740px) 95vw, 48vw" loading="lazy" decoding="async"
       alt={fr ? 'Vue aérienne d’un voilier et de son sillage sur la mer bleue' : 'Aerial view of a sailboat and its wake on blue water'} />
   </section>
 
@@ -161,7 +191,7 @@ const structuredData = [
     <div class="container">
       <h2>{t.cta.title}</h2>
       <p class="muted">{t.cta.text}</p>
-      <DownloadButtons lang={lang} />
+      <DownloadButtons {lang} placement="footer" />
     </div>
   </section>
 </BaseLayout>

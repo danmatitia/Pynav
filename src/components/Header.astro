@@ -17,6 +17,7 @@ const links = [
   { href: `${home}#compatibilite`, label: t.nav.compat },
   { href: `${home}#tarifs`, label: t.nav.pricing },
   { href: pathFor(`${lang}/faq/`), label: t.nav.faq },
+  { href: pathFor(`${lang}/guides/`), label: lang === 'fr' ? 'Guides' : 'Guides' },
 ];
 ---
 
@@ -34,8 +35,8 @@ const links = [
       ))}
     </nav>
 
-    <div class="nav">
-      <a href={pathFor(`${lang}/blog/`)}>Blog</a>
+    <div class="nav header-actions">
+      <a class="header-blog" href={pathFor(`${lang}/blog/`)}>Blog</a>
       <LanguageSwitcher {lang} {translations} />
 
       <details class="menu">
@@ -44,6 +45,8 @@ const links = [
           {links.map((link) => (
             <a href={link.href}>{link.label}</a>
           ))}
+          <a href={pathFor(`${lang}/blog/`)}>Blog</a>
+          <a class="menu-download" href={`${home}#telecharger`}>{lang === 'fr' ? 'Installer PyNav gratuitement' : 'Install PyNav for free'}</a>
         </nav>
       </details>
     </div>

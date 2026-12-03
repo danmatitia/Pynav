@@ -8,7 +8,9 @@ export const site = {
     appStore: 'https://apps.apple.com/fr/app/pynav/id6779253057',
     googlePlay: 'https://play.google.com/store/apps/details?id=com.clconsulting.pyNav',
   },
-  // À REMPLIR (À VALIDER) : laissez vide pour ne rien afficher.
-  supportEmail: '',
+  // Coordonnées publiques de l’éditeur, vérifiées sur les stores.
+  supportEmail: 'colin.larrue.pro@gmail.com',
+  publisher: 'CL Consulting SASU',
+  appPrivacy: 'https://clarrue.github.io/pyNav-legal/privacy-fr.html',
   social: {} as Record<string, string>, // ex. { youtube: 'https://...' }
 };
