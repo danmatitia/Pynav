@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { languages } from '../../i18n';
+import { site } from '../../config/site';
+import { pathFor } from '../../config/paths';
+export function getStaticPaths() {
+  return languages.map(({ code }) => ({ params: { lang: code } }));
+}
+const lang = Astro.params.lang as 'fr' | 'en';
+const fr = lang === 'fr';
+const title = fr ? 'Aide et contact' : 'Help and contact';
+const translations = { fr: 'fr/contact/', en: 'en/contact/' };
+---
+<BaseLayout {lang} title={`${title} | PyNav`} {translations}
+  description={fr ? 'Un problème avec PyNav ? Décrivez votre installation et contactez l’éditeur par e-mail.' : 'Having trouble with PyNav? Describe your setup and contact the publisher by email.'}>
+  <section class="section container contact-page">
+    <h1>{title}</h1>
+    <p>{fr ? 'Une connexion qui bloque, une question sur Pro ou un retour sur l’application ? Écrivez-nous. La discussion se poursuit par e-mail.' : 'A connection problem, a question about Pro or feedback on the app? Write to us. We will continue the conversation by email.'}</p>
+    <div class="grid grid--2">
+      <section class="card">
+        <h2>{fr ? 'Décrivez votre problème' : 'Tell us about the problem'}</h2>
+        <p id="contact-explanation">{fr ? 'Ce formulaire prépare un e-mail dans votre messagerie. Vous pourrez le relire, ajouter une capture et l’envoyer. Aucun message n’est envoyé directement par le site.' : 'This form prepares an email in your email app. Review it, attach a screenshot and send it there. The website does not send the message itself.'}</p>
+        <form class="contact-form" data-contact-form data-recipient={site.supportEmail} data-lang={lang} aria-describedby="contact-explanation">
+          <label for="topic">{fr ? 'Votre demande' : 'Your request'}</label>
+          <select id="topic" name="topic">
+            <option>{fr ? 'Connexion pypilot' : 'pypilot connection'}</option>
+            <option>{fr ? 'Dashboard / données NMEA' : 'Dashboard / NMEA readings'}</option>
+            <option>{fr ? 'Achat ou activation Pro' : 'Pro purchase or activation'}</option>
+            <option>{fr ? 'Question ou suggestion' : 'Question or suggestion'}</option>
+          </select>
+          <label for="device">{fr ? 'Téléphone, système et version de PyNav (facultatif)' : 'Phone, operating system and PyNav version (optional)'}</label>
+          <input id="device" name="device" maxlength="200" placeholder={fr ? 'Ex. iPhone, iOS…, PyNav…' : 'e.g. iPhone, iOS…, PyNav…'} />
+          <label for="setup">{fr ? 'Installation à bord (facultatif)' : 'Onboard setup (optional)'}</label>
+          <input id="setup" name="setup" maxlength="300" placeholder={fr ? 'pypilot, modèle de passerelle, réseau…' : 'pypilot, gateway model, network…'} />
+          <label for="message">{fr ? 'Votre message' : 'Your message'}</label>
+          <textarea id="message" name="message" required minlength="10" maxlength="3000" rows="6" placeholder={fr ? 'Que vouliez-vous faire ? Que se passe-t-il ? Quels essais avez-vous déjà faits ?' : 'What were you trying to do? What happens? What have you already tried?'}></textarea>
+          <p class="muted">{fr ? 'Ne communiquez aucun mot de passe ni donnée bancaire. Ajoutez vos captures depuis votre messagerie.' : 'Do not include passwords or payment details. Attach screenshots from your email app.'}</p>
+          <button type="submit" class="btn">{fr ? 'Préparer mon e-mail' : 'Prepare my email'}</button>
+          <p class="muted" data-contact-status role="status" aria-live="polite"></p>
+        </form>
+        <noscript><p>{fr ? 'Pour nous écrire, utilisez le lien e-mail ci-dessous.' : 'To write to us, use the email link below.'}</p></noscript>
+        <p>{fr ? 'Vous préférez écrire directement ?' : 'Prefer to write directly?'}<br /><a class="contact-email" href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a></p>
+      </section>
+      <aside class="card">
+        <h2>{fr ? 'Besoin d’une réponse tout de suite ?' : 'Need help right now?'}</h2>
+        <p>{fr ? 'Ces pages peuvent vous aider à débloquer votre installation avant notre échange.' : 'These pages can help you troubleshoot before our conversation.'}</p>
+        <ul class="contact-help">
+          <li><a href={pathFor(fr ? 'fr/guides/verifier-connexion-pypilot/' : 'en/guides/check-pypilot-connection/')}>{fr ? 'Vérifier une connexion qui ne fonctionne pas' : 'Troubleshoot a connection'}</a></li>
+          <li><a href={pathFor(fr ? 'fr/compatibilite/' : 'en/compatibility/')}>{fr ? 'Vérifier mon installation et ma passerelle' : 'Check my setup and gateway'}</a></li>
+          <li><a href={pathFor(`${lang}/faq/`)}>{fr ? 'Consulter les questions fréquentes' : 'Read frequently asked questions'}</a></li>
+        </ul>
+        <p class="muted">{fr ? 'Ce contact est destiné à l’assistance sur l’application. En navigation, gardez vos commandes habituelles accessibles ; ce service n’est pas un canal d’urgence.' : 'This contact is for app assistance. Keep your usual controls accessible while sailing; this is not an emergency service.'}</p>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form) => {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const data = new FormData(form);
+      const fr = form.dataset.lang === 'fr';
+      const subject = `PyNav — ${data.get('topic')}`;
+      const body = `${fr ? 'Appareil / version' : 'Device / version'} : ${data.get('device') || '—'}\n${fr ? 'Installation' : 'Setup'} : ${data.get('setup') || '—'}\n\n${data.get('message')}`;
+      window.location.href = `mailto:${form.dataset.recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const status = form.querySelector<HTMLElement>('[data-contact-status]');
+      if (status) status.textContent = fr
+        ? 'Terminez l’envoi dans votre messagerie. Si elle ne s’ouvre pas, copiez votre message et écrivez à l’adresse ci-dessous.'
+        : 'Finish sending in your email app. If it does not open, copy your message and write to the address below.';
+    });
+  });
+</script>

@@ -13,7 +13,7 @@ const t = getText(lang);
       <a href={pathFor(lang === 'fr' ? 'fr/guides/connecter-pynav-bateau/' : 'en/guides/connect-pynav-boat/')}>
         {lang === 'fr' ? 'Aide à la connexion' : 'Connection help'}
       </a>
-      {site.supportEmail && <a href={`mailto:${site.supportEmail}`}>{lang === 'fr' ? 'Contacter l’éditeur' : 'Contact the publisher'}</a>}
+      {site.supportEmail && <a href={pathFor(`${lang}/contact/`)}>{lang === 'fr' ? 'Aide et contact' : 'Help and contact'}</a>}
       <a href={site.appPrivacy}>{lang === 'fr' ? 'Confidentialité de l’application' : 'App privacy policy (French)'}</a>
     </nav>
     <p>{lang === 'fr' ? 'Application éditée par' : 'App published by'} {site.publisher}.</p>

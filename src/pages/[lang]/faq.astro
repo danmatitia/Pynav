@@ -28,6 +28,11 @@ const structuredData = [{
     {t.faq.items.map(({ q, a }) => <details><summary>{q}</summary><p>{a}</p></details>)}
     <CommunityFAQ {lang} />
     <p><a href={pathFor(fr ? 'fr/compatibilite/' : 'en/compatibility/')}>{t.nav.compat}</a></p>
+    <section class="card contact-prompt">
+      <h2>{fr ? 'Votre question reste sans réponse ?' : 'Still need help?'}</h2>
+      <p>{fr ? 'Décrivez votre problème pour en discuter avec nous par e-mail.' : 'Tell us about the problem and discuss it with us by email.'}</p>
+      <a class="btn" href={pathFor(`${lang}/contact/`)}>{fr ? 'Nous contacter' : 'Contact us'}</a>
+    </section>
     <DownloadButtons {lang} />
   </section>
 </BaseLayout>

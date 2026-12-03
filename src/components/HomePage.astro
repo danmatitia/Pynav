@@ -160,6 +160,7 @@ const structuredData = [
       <h2>{t.faq.title}</h2>
       {t.faq.items.map((i) => <details><summary>{i.q}</summary><p>{i.a}</p></details>)}
       <CommunityFAQ {lang} />
+      <p class="contact-prompt">{fr ? 'Besoin d’aide avec votre installation ?' : 'Need help with your setup?'} <a href={pathFor(`${lang}/contact/`)}>{fr ? 'Écrivez-nous' : 'Write to us'}</a>.</p>
     </div>
   </section>
 
