@@ -37,11 +37,16 @@ export async function getStaticPaths() {
 const { section, entry, translations, links } = Astro.props;
 const lang = Astro.params.lang as 'fr' | 'en';
 const fr = lang === 'fr';
+const compatibilityHub = !entry && section === 'compatibility';
+const compatibilityLinks = compatibilityHub ? (await getEditorial()).filter((item) => item.entry.data.lang === lang) : [];
+const compatibilityPath = (key: string) => pathFor(compatibilityLinks.find((item) => item.entry.data.key === key)!.path);
 const guideHub = !entry && section === 'docs';
 const featuredKey = !entry && section === 'blog' && fr ? 'instruments-phone' : undefined;
 const sectionTitle = sections[lang][section][1];
 const title = entry?.data.title ?? sectionTitle;
-const description = entry?.data.description ?? (guideHub
+const description = entry?.data.description ?? (compatibilityHub
+  ? (fr ? 'Vérifiez ce qu’il vous faut pour commander pypilot ou afficher les instruments NMEA avec PyNav.' : 'Check what you need to control pypilot or display NMEA instruments with PyNav.')
+  : guideHub
   ? (fr ? 'Commencez avec PyNav, connectez votre pilote ou vos instruments, puis trouvez une réponse si la connexion bloque.'
     : 'Get started with PyNav, connect your pilot or instruments, and troubleshoot your connection.')
   : fr
@@ -85,6 +90,45 @@ if (entry?.data.steps) structuredData.push({
       <li><strong>{name}</strong><p>{text}</p></li>)}</ol>}
     {entry && <div class="editorial-downloads"><DownloadButtons {lang} /></div>}
     {featuredKey && <FeaturedArticle />}
+    {compatibilityHub && <div class="guide-hub">
+      <section class="guide-group">
+        <h2>{fr ? 'Quelle est votre installation ?' : 'What is installed on your boat?'}</h2>
+        <div class="guide-grid">
+          <section class="card">
+            <p class="offer-label">{fr ? 'PyNav gratuit' : 'Free PyNav'}</p>
+            <h3>{fr ? 'Vous avez un pilote pypilot' : 'You have a pypilot autopilot'}</h3>
+            <p>{fr ? 'Il vous faut un pypilot installé et configuré, et un téléphone ou une tablette connecté au réseau du pilote.' : 'You need an installed and configured pypilot, and a phone or tablet connected to its network.'}</p>
+            <p><strong>{fr ? 'À vérifier : ' : 'Check: '}</strong>{fr ? 'l’adresse et le port du pilote, puis son état dans l’app.' : 'the pilot address and port, then its status in the app.'}</p>
+            <a href={compatibilityPath('pypilot')}>{fr ? 'Connecter mon pypilot' : 'Connect my pypilot'}</a>
+          </section>
+          <section class="card">
+            <p class="offer-label">{fr ? 'PyNav Pro' : 'PyNav Pro'}</p>
+            <h3>{fr ? 'Vous avez des instruments NMEA' : 'You have NMEA instruments'}</h3>
+            <p>{fr ? 'Il vous faut des capteurs et une passerelle ou un serveur qui transmet leurs données sur le réseau accessible au téléphone. pypilot n’est pas nécessaire.' : 'You need sensors and a gateway or server sending their readings over a network your phone can reach. pypilot is not required.'}</p>
+            <p><strong>{fr ? 'À vérifier : ' : 'Check: '}</strong>{fr ? 'le format NMEA 0183 ou NMEA 2000 Raw, le transport TCP/UDP, l’adresse, le port et les données transmises.' : 'NMEA 0183 or NMEA 2000 Raw output, TCP/UDP transport, address, port and transmitted readings.'}</p>
+            <a href={compatibilityPath('wifi')}>{fr ? 'Vérifier ma passerelle' : 'Check my gateway'}</a>
+          </section>
+          <section class="card">
+            <p class="offer-label">{fr ? 'Réseau du bord' : 'Onboard network'}</p>
+            <h3>{fr ? 'Vous voulez réunir pilote et instruments' : 'You want pilot and instruments together'}</h3>
+            <p>{fr ? 'Vérifiez les deux connexions séparément, puis réunissez pypilot, la source NMEA et le téléphone sur un même réseau. Un routeur permet de centraliser ces connexions.' : 'Check each connection separately, then bring pypilot, the NMEA source and your phone onto one network. A router can bring these connections together.'}</p>
+            <p><strong>{fr ? 'Avec Raspberry Pi / OpenPlotter : ' : 'With Raspberry Pi / OpenPlotter: '}</strong>{fr ? 'vérifiez les services réellement configurés : pypilot pour le pilote, une sortie NMEA compatible pour les instruments.' : 'check the services actually configured: pypilot for control, a compatible NMEA output for instruments.'}</p>
+            <a href={compatibilityPath('boat-network')}>{fr ? 'Réunir mes appareils sur le même réseau' : 'Connect my devices to one network'}</a>
+          </section>
+        </div>
+      </section>
+      <section class="guide-group">
+        <h2>{fr ? 'Avant d’acheter du matériel ou de débloquer Pro' : 'Before buying hardware or unlocking Pro'}</h2>
+        <ul>
+          <li>{fr ? 'Relevez le modèle exact et sa configuration réseau. La mention « NMEA 2000 Wi-Fi » seule ne garantit pas la compatibilité.' : 'Identify the exact model and network configuration. A “NMEA 2000 Wi-Fi” label alone does not guarantee compatibility.'}</li>
+          <li>{fr ? 'Vérifiez la sortie dans le manuel et le profil disponible dans votre version de PyNav. Les cadrans dépendent des capteurs et des données reçues.' : 'Check the manual output and the profile available in your PyNav version. Gauges depend on sensors and received data.'}</li>
+          <li>{fr ? 'Un pilote d’une autre marque n’est pas commandé directement par PyNav : la commande nécessite pypilot.' : 'PyNav does not directly control other autopilot brands: control requires pypilot.'}</li>
+        </ul>
+        <p class="muted">{fr ? 'Aucune liste de modèles testés n’est encore publiée ici. Les protocoles annoncés et les pistes de matériel ne remplacent pas un essai sur votre installation.' : 'No list of tested models is published here yet. Supported protocols and hardware leads do not replace checking your actual setup.'}</p>
+        <a href={compatibilityPath('connect')}>{fr ? 'Ma connexion bloque : les vérifications à faire' : 'Connection trouble: what to check'}</a>
+      </section>
+    </div>}
+
     {guideHub && <div class="guide-hub">
       <p>{fr ? 'Choisissez le sujet qui correspond à votre installation. Chaque guide traite une étape précise.'
         : 'Choose the topic that matches your setup. Each guide covers a specific task.'}</p>
@@ -107,7 +151,7 @@ if (entry?.data.steps) structuredData.push({
         <span>{fr ? 'Lire l’article →' : 'Read article →'}</span>
       </a>)}
     </div>}
-    {links.length > 0 && !guideHub && (entry || section !== 'blog') && <section class="editorial-related">
+    {links.length > 0 && !guideHub && !compatibilityHub && (entry || section !== 'blog') && <section class="editorial-related">
       <h2>{fr ? 'À lire ensuite' : 'Read next'}</h2>
       <ul>{links.map(({ entry, path }) => <li><a href={pathFor(path)}>{entry.data.title}</a></li>)}</ul>
     </section>}

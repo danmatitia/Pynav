@@ -145,8 +145,8 @@ const structuredData = [
       </div>
       <ul class="badges">{t.compat.protocols.map((p) => <li>{p}</li>)}</ul>
       <p class="muted">{fr ? 'Le format transmis par la passerelle doit être pris en charge par PyNav. Les données disponibles dépendent des capteurs du bateau.' : 'The gateway output must be supported by PyNav. Available readings depend on the boat’s sensors.'}</p>
-      <a class="text-link" href={pathFor(fr ? 'fr/guides/connecter-pynav-bateau/' : 'en/guides/connect-pynav-boat/')}>
-        {fr ? 'Trouver le guide adapté à mon bateau' : 'Find the right guide for my boat'}
+      <a class="text-link" href={pathFor(sectionPath(lang, 'compatibility'))}>
+        {fr ? 'Vérifier la compatibilité de mon installation' : 'Check compatibility for my setup'}
       </a>
     </div>
   </section>
