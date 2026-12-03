@@ -2,6 +2,7 @@
 // Contenu de l'accueil. Les phrases se modifient dans src/i18n/*.ts, pas ici.
 import { Picture } from 'astro:assets';
 import dashboard from '../assets/app-store/dashboard.webp';
+import autopilot from '../assets/app-store/autopilot.webp';
 import wind from '../assets/app-store/wind.webp';
 import cockpit from '../assets/marine/cockpit.webp';
 import sailing from '../assets/marine/sailing.webp';
@@ -117,6 +118,12 @@ const structuredData = [
       <h2>{lang === 'fr' ? 'Vos données toujours sur vous' : 'See PyNav in action'}</h2>
       <p class="section-intro">{fr ? 'Captures réelles de l’application. Les mesures affichées dépendent de votre installation.' : 'Actual app screenshots. Available readings depend on your setup.'}</p>
       <div class="app-screenshots">
+        <figure>
+          <Picture src={autopilot} formats={['avif', 'webp']} fallbackFormat="webp" widths={[240, 360, 560]}
+            sizes="(max-width: 400px) 70vw, 280px" loading="lazy" decoding="async"
+            alt={fr ? 'Commande pypilot dans PyNav avec cap cible, activation du pilote et angle de barre' : 'PyNav pypilot controls with target heading, pilot engagement and rudder angle'} />
+          <figcaption>{fr ? 'Les commandes de votre pilote pypilot' : 'Your pypilot autopilot controls'}</figcaption>
+        </figure>
         <figure>
           <Picture src={dashboard} formats={['avif', 'webp']} fallbackFormat="webp" widths={[240, 360, 560]}
             sizes="(max-width: 400px) 70vw, 280px" loading="lazy" decoding="async"
