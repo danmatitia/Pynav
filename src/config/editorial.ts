@@ -2,9 +2,16 @@ import { getCollection } from 'astro:content';
 import type { Lang } from '../i18n';
 
 export const sections = {
-  fr: { docs: ['guides', 'Guides et usages'], compatibility: ['compatibilite', 'Compatibilité'], blog: ['blog', 'Blog'] },
-  en: { docs: ['guides', 'Guides and use cases'], compatibility: ['compatibility', 'Compatibility'], blog: ['blog', 'Blog'] },
+  fr: { docs: ['guides', 'Guides pratiques'], compatibility: ['compatibilite', 'Compatibilité'], blog: ['blog', 'Blog'] },
+  en: { docs: ['guides', 'Practical guides'], compatibility: ['compatibility', 'Compatibility'], blog: ['blog', 'Blog'] },
 } as const;
+
+// Reuse existing pages across collections: a topic has one destination per language.
+export const guideGroups = [
+  { fr: 'Commencer', en: 'Get started', keys: ['start'] },
+  { fr: 'Configurer votre installation', en: 'Set up your installation', keys: ['pypilot', 'repeater', 'boat-network', 'wifi'] },
+  { fr: 'Résoudre un problème', en: 'Fix a connection', keys: ['connect'] },
+];
 
 type Section = keyof (typeof sections)['fr'];
 

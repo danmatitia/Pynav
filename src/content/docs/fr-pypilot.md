@@ -2,23 +2,35 @@
 key: "pypilot"
 lang: "fr"
 slug: "telecommande-pypilot"
-title: "Télécommande pypilot sur iPhone et iPad"
-description: "Utilisez PyNav avec un pypilot déjà installé et vérifiez la connexion sur le réseau du bord."
-related: ["connect", "repeater", "wifi"]
+title: "Commander pypilot depuis votre téléphone"
+description: "Connectez PyNav à un pypilot déjà installé et vérifiez son état avant d’utiliser les commandes."
+related: ["connect", "boat-network"]
 ---
 
-## Ce qu’il vous faut à bord
+## Avant de commencer
 
-Un pypilot configuré, son accès réseau et un iPhone ou un iPad. Relevez l’adresse du pilote et le service exposé sur votre installation. Le [manuel pypilot](https://pypilot.org/doc/pypilot_user_manual/) explique comment identifier le réseau sur tinypilot et comment accéder à l’interface Web. Sur OpenPlotter, vérifiez également le mode réseau du Raspberry Pi.
+Il vous faut un **pypilot installé et configuré**, son adresse et son port de connexion, ainsi que PyNav sur iPhone, iPad ou Android. La commande pypilot est incluse dans la version gratuite.
 
-## Vérifier le pilote avant de connecter PyNav
+Effectuez la première connexion à quai, pilote en veille, avec votre commande habituelle accessible.
 
-Ouvrez d’abord l’interface Web du pilote depuis un appareil sur le même réseau. Comparez le cap et l’état affichés avec votre commande habituelle. Ce contrôle permet de diagnostiquer le réseau avant de passer à l’app.
+## Connecter l’application
 
-## Distinguer la commande du flux d’instruments
+1. Rejoignez avec votre téléphone le Wi-Fi qui permet d’accéder à pypilot.
+2. Dans les réglages de connexion de PyNav, choisissez la connexion pypilot et renseignez l’hôte et le port de votre installation. L’hôte est l’adresse du calculateur du pilote ; gardez les valeurs proposées uniquement si elles correspondent à votre bateau.
+3. Lancez la connexion, puis comparez le cap et l’état affichés avec votre commande habituelle. Le pilote doit rester en veille pendant cette vérification.
 
-Une connexion qui affiche le vent ou la vitesse peut recevoir un flux NMEA sans ouvrir la connexion de commande pypilot. Dans PyNav, utilisez le profil pypilot pour la commande. Le guide de connexion ci-dessous vous permet de vérifier la lecture de l’état sans modifier la route du bateau.
+**Résultat attendu :** PyNav retrouve le pilote et affiche un état cohérent avec celui de votre installation. Si ce n’est pas le cas, utilisez le [guide de dépannage](../verifier-connexion-pypilot/).
 
-## Installer PyNav
+![Capture réelle PyNav : cap, consigne, état du pilote et commandes pypilot](../../assets/app-store/autopilot.webp)
 
-Téléchargez PyNav sur l’App Store et gardez votre commande habituelle à portée de main. Si le pilote ne s’affiche pas, reprenez le test avec son interface Web, puis vérifiez le profil sélectionné.
+*Écran issu de la fiche App Store ; les valeurs sont illustratives.*
+
+## Retrouver les commandes utiles
+
+Une fois connecté, PyNav donne accès aux commandes et réglages pypilot disponibles sur votre installation. Repérez la consigne de cap, le mode et la mise en veille avant utilisation. Les modes vent ou navigation demandent que le pilote reçoive les données nécessaires.
+
+Ce guide concerne la connexion à un pypilot existant. Pour installer, calibrer ou régler le pilote lui-même, consultez le [manuel pypilot](https://pypilot.org/doc/pypilot_user_manual/).
+
+## Commencer gratuitement
+
+Téléchargez PyNav et commencez par vérifier l’état de votre pilote. L’ajout d’instruments NMEA externes relève d’une connexion distincte, expliquée dans le [guide du dashboard](../repetiteur-nmea-iphone/).

@@ -2,23 +2,40 @@
 key: "repeater"
 lang: "fr"
 slug: "repetiteur-nmea-iphone"
-title: "Répétiteur NMEA sur iPhone et iPad"
-description: "Affichez vos instruments de bord sur votre téléphone en utilisant un flux réseau pris en charge par PyNav."
-related: ["wifi", "pypilot"]
+title: "Afficher vos instruments sur votre téléphone"
+description: "Configurez le dashboard PyNav Pro à partir des données NMEA de votre bateau."
+related: ["wifi", "connect"]
 ---
 
-## Identifier la sortie de vos instruments
+## Préparer la connexion NMEA
 
-Relevez le modèle de la passerelle ou du serveur installé à bord. Dans sa documentation, cherchez le format de sortie, le transport, l’adresse et le port. Si le réseau du bateau utilise NMEA 2000, la passerelle peut exposer un flux différent sur le Wi-Fi. Vérifiez le format de sortie avant de choisir le profil PyNav.
+Le dashboard nécessite **PyNav Pro**, des capteurs à bord et une passerelle ou un serveur réseau compatible. Vous pouvez l’utiliser sans pypilot.
 
-## Commencer par une seule donnée
+Avant de configurer l’application, relevez dans le manuel de votre source : le format de sortie, le transport TCP ou UDP, l’adresse et le port. Si vous devez choisir du matériel, consultez d’abord le [guide des passerelles](../../compatibilite/nmea-2000-wifi/).
 
-Connectez l’iPhone ou l’iPad au réseau du bord. Dans PyNav, configurez le profil qui correspond à la sortie de votre passerelle. Ajoutez une donnée que votre instrument affiche déjà, par exemple la vitesse ou le vent. Comparez les valeurs et les unités. Vérifiez que la source évolue avant d’interpréter une valeur figée.
+## Afficher une première donnée
 
-## Diagnostiquer un cadran vide
+1. Connectez votre téléphone ou votre tablette au Wi-Fi qui donne accès à la source NMEA.
+2. Dans PyNav, renseignez la connexion NMEA avec les paramètres relevés. Les intitulés peuvent varier selon la version de l’application.
+3. Dans le dashboard Pro, choisissez une donnée déjà visible sur un instrument du bateau, par exemple la vitesse sur le fond.
+4. Comparez la valeur et l’unité. Vérifiez la mise à jour lorsque la mesure source évolue.
 
-Si aucun cadran ne se remplit, vérifiez d’abord le réseau, l’adresse, le port et le transport. Si un seul cadran reste vide, vérifiez que le capteur émet la donnée et que la passerelle la transmet dans le format choisi. Vérifiez aussi que vous comparez la même mesure, par exemple la vitesse sur le fond et la vitesse dans l’eau.
+**Résultat attendu :** une donnée connue s’affiche de façon cohérente. Un cadran vide ? Passez directement au [dépannage](../verifier-connexion-pypilot/).
 
-## Télécharger PyNav
+![Capture réelle du dashboard PyNav avec vent, vitesse sur le fond, route et profondeur](../../assets/app-store/dashboard.webp)
 
-Installez PyNav depuis l’App Store et commencez avec un instrument que vous pouvez comparer à votre écran de bord. Consultez ensuite le guide Wi-Fi pour vérifier le format de votre passerelle.
+*Écran issu de la fiche App Store. Les données disponibles dépendent de votre installation.*
+
+## Composer un écran utile
+
+Commencez par les quelques mesures que vous consultez souvent. Ajoutez ensuite les autres cadrans selon les données réellement transmises : vent, profondeur, navigation, moteur ou jauges.
+
+Comparez toujours la même mesure : la vitesse sur le fond et la vitesse dans l’eau sont deux informations différentes. Vérifiez aussi l’unité affichée.
+
+## Vérifier l’usage depuis le cockpit
+
+À votre place habituelle, contrôlez que les mesures continuent de se mettre à jour. La connexion locale fonctionne dans la portée du Wi-Fi du bord ; elle ne permet pas à elle seule une consultation à distance depuis chez vous.
+
+## Découvrir les instruments Pro
+
+Vérifiez votre source et ses paramètres avant de débloquer Pro dans l’application. L’offre actuelle est un achat intégré unique à vie, sans abonnement ; le prix applicable est affiché par votre store.

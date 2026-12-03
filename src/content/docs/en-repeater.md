@@ -2,23 +2,40 @@
 key: "repeater"
 lang: "en"
 slug: "nmea-repeater-iphone"
-title: "NMEA repeater for iPhone and iPad"
-description: "Display boat instruments on your phone using a network feed supported by PyNav."
-related: ["wifi", "pypilot"]
+title: "Display your boat instruments on your phone"
+description: "Set up the PyNav Pro dashboard using your boat’s NMEA data."
+related: ["wifi", "connect"]
 ---
 
-## Identify your instrument output
+## Prepare the NMEA connection
 
-Find the model of the gateway or server on your boat. Check its manual for the output format, transport, address and port. A gateway connected to an NMEA 2000 backbone may expose a different data format over Wi-Fi. Identify the output before choosing a profile in PyNav.
+The dashboard requires **PyNav Pro**, onboard sensors and a compatible network gateway or server. It works without pypilot.
 
-## Start with a single reading
+Find the source’s output format, TCP or UDP transport, address and port in its manual. If you need hardware, read the [gateway guide](../../compatibility/nmea-2000-wifi/) first.
 
-Join the boat network on your iPhone or iPad. Set up the PyNav profile that matches the gateway output. Add one reading you already have on a boat instrument, such as speed or wind. Compare the units and values. Check that the source reading changes before troubleshooting a static value.
+## Display one known reading
 
-## Diagnose an empty gauge
+1. Join the Wi-Fi network that reaches the NMEA source.
+2. Enter the source’s NMEA connection settings in PyNav. Menu wording may vary with the app version.
+3. In the Pro dashboard, choose a reading already visible on a boat instrument, such as speed over ground.
+4. Compare its value and unit. Check for updates when the source measurement changes.
 
-If every gauge is empty, check the network, address, port and transport first. If only one gauge is empty, check that the sensor provides that reading and that the gateway forwards it in the selected format. Compare like for like, for example speed over ground with speed over ground.
+**Expected result:** a known reading appears consistently. If a gauge stays empty, use the [troubleshooting guide](../check-pypilot-connection/).
 
-## Download PyNav
+![Actual PyNav dashboard with wind, speed over ground, course and depth](../../assets/app-store/dashboard.webp)
 
-Install PyNav from the App Store and start with a reading you can compare against an onboard display. Use the Wi-Fi guide below to check the gateway format.
+*App Store screenshot. Available readings depend on your installation.*
+
+## Build a useful screen
+
+Start with the readings you consult most often. Add wind, depth, navigation, engine or tank instruments only when your installation supplies those measurements.
+
+Compare like for like: speed over ground and speed through water are different readings. Check the units too.
+
+## Check reception from the cockpit
+
+From your usual seat, confirm that readings keep updating. A local connection works within your boat’s Wi-Fi coverage; it does not by itself provide remote access from home.
+
+## Explore Pro instruments
+
+Identify your source and settings before unlocking Pro in the app. Pro is currently a one-time lifetime purchase with no subscription; your store displays the applicable price.

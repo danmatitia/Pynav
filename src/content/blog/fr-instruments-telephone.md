@@ -4,7 +4,7 @@ lang: "fr"
 slug: "instruments-bateau-telephone"
 title: "Votre pilote automatique et votre dashboard dans votre poche"
 description: "Vent, vitesse, profondeur : gardez les données du bord à portée de main avec PyNav. Comprenez la connexion Wi-Fi et vérifiez votre installation."
-related: ["boat-network", "repeater", "wifi", "connect"]
+related: ["start", "pypilot", "repeater"]
 ---
 
 *Par l’équipe PyNav · 2 décembre 2026*
@@ -35,47 +35,13 @@ Les capteurs produisent les mesures. Le réseau NMEA les transporte entre les é
 
 Pour consulter ces données locales, vous pouvez fonctionner sans connexion Internet. La portée du Wi-Fi détermine les endroits où l’application peut recevoir le flux. À terre, loin du bateau, cette connexion locale ne donne pas accès aux instruments.
 
-### Faut-il acheter un routeur ?
+Pour réunir plusieurs équipements sur le même Wi-Fi, consultez [Un seul réseau pour tout connecter](../reseau-bord-pypilot-passerelle-pynav/).
 
-Cela dépend de votre installation. Certaines passerelles créent directement leur propre réseau Wi-Fi. Le téléphone peut alors les rejoindre sans routeur séparé.
+## Passez de l’idée à votre installation
 
-Pour réunir une passerelle, pypilot et le téléphone, un réseau commun peut être nécessaire. Le routeur sert alors de point de rencontre entre ces appareils. Vérifiez que chaque équipement peut rejoindre ce réseau et que les appareils sont autorisés à communiquer entre eux.
+Votre prochaine étape dépend du bateau. Vous avez pypilot ? Suivez le [guide de commande du pilote](../../guides/telecommande-pypilot/). Vous souhaitez retrouver vos instruments ? Utilisez le [guide du dashboard NMEA](../../guides/repetiteur-nmea-iphone/).
 
-## Cinq vérifications pour réussir votre première connexion
-
-Commencez à bord, dans une situation calme, avec vos afficheurs habituels disponibles pour comparer les données. Voici un parcours de vérification, à adapter aux menus de votre version de PyNav et au manuel de votre passerelle.
-
-### 1. Identifiez la source des données
-
-Relevez le modèle exact de la passerelle et cherchez dans son manuel le format de sortie, le transport TCP ou UDP, l’adresse et le port. Une connexion au réseau NMEA 2000 peut être retransmise en NMEA 0183 par la passerelle. Le profil de l’application doit correspondre au flux reçu.
-
-**À vérifier :** vous disposez des paramètres de sortie de votre modèle, et pas de ceux d’un autre bateau.
-
-### 2. Rejoignez le bon réseau Wi-Fi
-
-Connectez le téléphone au Wi-Fi de la passerelle ou au réseau commun du bord. Si vous pouvez ouvrir l’interface de configuration de la passerelle depuis ce téléphone, vous avez un premier moyen de vérifier son accessibilité.
-
-**À vérifier :** le nom du réseau sélectionné et l’accès à l’équipement. L’ouverture de son interface Web ne prouve pas encore que le flux NMEA arrive.
-
-### 3. Renseignez la connexion dans PyNav
-
-Utilisez les paramètres relevés pour votre installation. Ne conservez une adresse proposée par défaut que si elle correspond réellement à votre équipement.
-
-Un retour public illustre précisément ce point. Le 21 juin 2026, sur OpenMarine, **hopkinslaw** explique avoir réussi à connecter pypilot après avoir saisi son adresse et son port dans les réglages, puis relancé la connexion. L’auteur de PyNav lui avait rappelé de rejoindre le Wi-Fi approprié. Ce retour porte sur la connexion pypilot et la version de l’époque. [Lire l’échange, messages 2 à 5](https://forum.openmarine.net/showthread.php?tid=6970).
-
-**À vérifier :** la connexion utilise bien l’adresse et le port de votre équipement. Une connexion pypilot réussie et la réception d’instruments NMEA externes se vérifient séparément.
-
-### 4. Comparez une première mesure
-
-Dans Pro, commencez par une donnée déjà visible sur un instrument du bateau. Comparez sa valeur et son unité. Vérifiez aussi que vous regardez la même mesure, par exemple la vitesse sur le fond et non la vitesse dans l’eau.
-
-**À vérifier :** les valeurs sont cohérentes et se mettent à jour lorsque la donnée source évolue. Un cadran rempli ne valide pas tous les autres capteurs.
-
-### 5. Testez depuis votre place habituelle
-
-Déplacez-vous jusqu’à l’endroit où vous souhaitez consulter PyNav. Contrôlez que les données continuent d’arriver et que l’écran reste lisible. Vérifiez votre alimentation et les éventuelles restrictions du téléphone avant de prolonger l’utilisation.
-
-**À vérifier :** la connexion reste exploitable là où vous comptez utiliser l’app. Si les valeurs cessent d’évoluer, revenez près du point d’accès et vérifiez le flux.
+Vous ne savez pas encore ce qui est installé ? Le guide [Connecter PyNav à votre bateau](../../guides/connecter-pynav-bateau/) vous aide à choisir le bon parcours.
 
 ## Ce que les premiers échanges nous apprennent
 

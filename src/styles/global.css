@@ -237,6 +237,16 @@ a { color: inherit; }
   line-height: 1.8;
 }
 
+.guide-hub { margin-block: 2rem 3rem; }
+.guide-group { margin-top: 2.5rem; }
+.guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.guide-grid > :only-child { grid-column: 1 / -1; }
+.guide-grid h3 { margin: 0; font-size: 1.25rem; line-height: 1.35; }
+.guide-grid p { margin: .75rem 0 1rem; }
+.guide-grid .resource-card { display: flex; flex-direction: column; }
+.guide-grid .resource-card > span { margin-top: auto; font-weight: 600; }
+@media (max-width: 740px) { .guide-grid { grid-template-columns: 1fr; } }
+
 .editorial-body h2 {
   margin-top: 2.75rem;
   font-size: clamp(1.5rem, 3vw, 2rem);

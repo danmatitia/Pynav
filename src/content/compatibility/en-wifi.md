@@ -2,9 +2,9 @@
 key: "wifi"
 lang: "en"
 slug: "nmea-2000-wifi"
-title: "NMEA 2000 Wi-Fi gateway for iPhone and iPad"
+title: "Which gateway should you use with PyNav?"
 description: "Check the gateway output format before choosing a connection profile in PyNav."
-related: ["repeater", "pypilot"]
+related: ["repeater", "formats"]
 status: "protocol"
 ---
 
@@ -20,6 +20,10 @@ Look up the network output in the manual for your exact model. Record its format
 
 Consult the [Yacht Devices YDWG-02 manual](https://www.yachtd.com/downloads/ydwg02.pdf) and the [Digital Yacht NavLink2 support guide](https://digitalyacht.support/product/navlink2/) for the modes offered by each device. These are candidates for testing. PyNav compatibility by model has yet to be documented here.
 
-## Check one reading before choosing a gateway
+## Before buying
 
-If you already have a gateway, start with a known reading such as wind or speed. Record the model, firmware, output mode and result. Before buying a gateway, ask the manufacturer which output format and readings it supports. The repeater guide below walks through an onboard check.
+Ask the manufacturer for the exact network output format, transport and readings supplied by that model and firmware. Check that the matching profile exists in your PyNav version.
+
+**No model is presented here as tested with PyNav.** A shared protocol is a starting point, not a test result. The models above are candidates to verify, rather than validated purchase recommendations.
+
+Already have a gateway? Follow the [dashboard guide](../../guides/nmea-repeater-iphone/) to configure the app. For the difference between feeds, see [NMEA 0183 or NMEA 2000](../../blog/nmea-0183-vs-2000/).

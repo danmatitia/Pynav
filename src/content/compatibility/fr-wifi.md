@@ -2,9 +2,9 @@
 key: "wifi"
 lang: "fr"
 slug: "nmea-2000-wifi"
-title: "Passerelle NMEA 2000 Wi-Fi pour iPhone et iPad"
+title: "Quelle passerelle utiliser avec PyNav ?"
 description: "Vérifiez les formats de sortie de votre passerelle avant de choisir un profil PyNav."
-related: ["repeater", "pypilot"]
+related: ["repeater", "formats"]
 status: "protocol"
 ---
 
@@ -20,6 +20,10 @@ Dans le manuel du modèle exact, cherchez la sortie réseau. Relevez le format, 
 
 Le [manuel Yacht Devices YDWG-02](https://www.yachtd.com/downloads/ydwg02.pdf) et le [guide Digital Yacht NavLink2](https://digitalyacht.support/product/navlink2/) permettent d’identifier les modes réseau de chaque modèle. Ces deux références sont des pistes d’essai. Aucune validation PyNav par modèle n’est documentée ici.
 
-## Tester l’affichage avant de choisir une passerelle
+## Avant un achat
 
-Si vous avez déjà une passerelle, commencez avec une valeur connue comme le vent ou la vitesse. Notez le modèle, le firmware, le mode de sortie et le résultat. Si vous envisagez un achat, demandez au fabricant quel format et quelles données le modèle transmet. Le guide répétiteur ci-dessous détaille la vérification à bord.
+Demandez au fabricant le format exact de la sortie réseau, le transport et les données transmises par le modèle et son firmware. Vérifiez que le profil correspondant existe dans votre version de PyNav.
+
+**Aucun modèle n’est présenté ici comme testé avec PyNav.** Un protocole commun est un premier critère, pas le compte rendu d’un essai. Les modèles ci-dessus sont des pistes à vérifier, pas une recommandation d’achat validée.
+
+Vous possédez déjà une passerelle ? Passez au [guide du dashboard](../../guides/repetiteur-nmea-iphone/) pour configurer l’application. Pour comprendre la différence entre les flux, consultez [NMEA 0183 ou NMEA 2000](../../blog/nmea-0183-ou-2000/).

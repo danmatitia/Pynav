@@ -2,23 +2,35 @@
 key: "pypilot"
 lang: "en"
 slug: "pypilot-remote"
-title: "pypilot remote for iPhone and iPad"
-description: "Use PyNav with an existing pypilot installation and check that the pilot is reachable on the boat network."
-related: ["connect", "repeater", "wifi"]
+title: "Control pypilot from your phone"
+description: "Connect PyNav to an installed pypilot and check its status before using the controls."
+related: ["connect", "boat-network"]
 ---
 
-## What you need on board
+## Before you start
 
-You need a configured pypilot, access to its network and an iPhone or iPad. Note the pilot address and the service available on your installation. The [pypilot manual](https://pypilot.org/doc/pypilot_user_manual/) explains how to identify the tinypilot network and open the web interface. If you use OpenPlotter, check the Raspberry Pi network mode as well.
+You need an **installed and configured pypilot**, its connection address and port, and PyNav on iPhone, iPad or Android. Pilot control is included in the free version.
 
-## Check the pilot before connecting PyNav
+Make your first connection at the dock with the pilot in standby and your usual controller accessible.
 
-Open the pilot web interface from a device on the same network. Compare its heading and status with your usual controller. This checks the network independently of PyNav.
+## Connect the app
 
-## Identify the control connection
+1. Join the Wi-Fi network that lets your phone reach pypilot.
+2. In PyNav’s connection settings, select the pypilot connection and enter your installation’s host and port. The host is the pilot computer’s address. Keep suggested settings only if they match your boat.
+3. Connect and compare the heading and status with your usual controller, keeping the pilot in standby.
 
-A connection that shows wind or speed may be receiving NMEA instrument data. Choose the pypilot profile in PyNav to connect to the pilot. The connection guide below shows how to read its status without changing the boat’s course.
+**Expected result:** PyNav finds the pilot and displays a consistent status. Otherwise, follow the [troubleshooting guide](../check-pypilot-connection/).
 
-## Install PyNav
+![Actual PyNav screen showing heading, target heading, pilot status and pypilot controls](../../assets/app-store/autopilot.webp)
 
-Download PyNav from the App Store and keep your usual controller within reach. If the pilot does not appear, test the web interface again and check the selected profile.
+*App Store screenshot; displayed values are illustrative.*
+
+## Find the controls you need
+
+Once connected, PyNav provides access to the pypilot controls and settings available on your installation. Locate the target heading, mode and standby control before use. Wind and navigation modes require the pilot to receive the relevant data.
+
+For installing or calibrating pypilot itself, use the [pypilot manual](https://pypilot.org/doc/pypilot_user_manual/).
+
+## Start for free
+
+Download PyNav and check your pilot’s status. External NMEA instruments use a separate connection, covered in the [dashboard guide](../nmea-repeater-iphone/).

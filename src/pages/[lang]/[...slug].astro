@@ -3,7 +3,7 @@ import { render } from 'astro:content';
 import FeaturedArticle from '../../components/FeaturedArticle.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DownloadButtons from '../../components/DownloadButtons.astro';
-import { getEditorial, sections, sectionPath } from '../../config/editorial';
+import { getEditorial, sections, sectionPath, guideGroups } from '../../config/editorial';
 import { pathFor } from '../../config/paths';
 import { languages } from '../../i18n';
 
@@ -16,7 +16,9 @@ export async function getStaticPaths() {
       props: {
         section, entry: null,
         translations: { fr: sectionPath('fr', section), en: sectionPath('en', section) },
-        links: entries.filter((item) => item.section === section && item.entry.data.lang === code),
+        links: entries.filter((item) => item.entry.data.lang === code && (section === 'docs'
+          ? guideGroups.some((group) => group.keys.includes(item.entry.data.key))
+          : item.section === section)),
       },
     }));
   });
@@ -35,10 +37,14 @@ export async function getStaticPaths() {
 const { section, entry, translations, links } = Astro.props;
 const lang = Astro.params.lang as 'fr' | 'en';
 const fr = lang === 'fr';
+const guideHub = !entry && section === 'docs';
 const featuredKey = !entry && section === 'blog' && fr ? 'instruments-phone' : undefined;
 const sectionTitle = sections[lang][section][1];
 const title = entry?.data.title ?? sectionTitle;
-const description = entry?.data.description ?? (fr
+const description = entry?.data.description ?? (guideHub
+  ? (fr ? 'Commencez avec PyNav, connectez votre pilote ou vos instruments, puis trouvez une réponse si la connexion bloque.'
+    : 'Get started with PyNav, connect your pilot or instruments, and troubleshoot your connection.')
+  : fr
   ? `${sectionTitle} PyNav pour utiliser pypilot et lire vos instruments NMEA.`
   : `PyNav ${sectionTitle.toLowerCase()} for pypilot and NMEA instruments.`);
 const rendered = entry ? await render(entry) : null;
@@ -79,6 +85,21 @@ if (entry?.data.steps) structuredData.push({
       <li><strong>{name}</strong><p>{text}</p></li>)}</ol>}
     {entry && <div class="editorial-downloads"><DownloadButtons {lang} /></div>}
     {featuredKey && <FeaturedArticle />}
+    {guideHub && <div class="guide-hub">
+      <p>{fr ? 'Choisissez le sujet qui correspond à votre installation. Chaque guide traite une étape précise.'
+        : 'Choose the topic that matches your setup. Each guide covers a specific task.'}</p>
+      {guideGroups.map((group) => <section class="guide-group">
+        <h2>{group[lang]}</h2>
+        <div class="guide-grid">
+          {group.keys.map((key) => links.find((item) => item.entry.data.key === key)).filter(Boolean).map(({ entry, path }) =>
+            <a class="resource-card" href={pathFor(path)}>
+              <h3>{entry.data.title}</h3>
+              <p>{entry.data.description}</p>
+              <span>{fr ? 'Consulter le guide' : 'Open guide'}</span>
+            </a>)}
+        </div>
+      </section>)}
+    </div>}
     {links.length > 0 && !entry && section === 'blog' && <div class="blog-articles">
       {links.filter(({ entry }) => entry.data.key !== featuredKey).map(({ entry, path }) => <a class="resource-card" href={pathFor(path)}>
         <h2>{entry.data.title}</h2>
@@ -86,7 +107,7 @@ if (entry?.data.steps) structuredData.push({
         <span>{fr ? 'Lire l’article →' : 'Read article →'}</span>
       </a>)}
     </div>}
-    {links.length > 0 && (entry || section !== 'blog') && <section class="editorial-related">
+    {links.length > 0 && !guideHub && (entry || section !== 'blog') && <section class="editorial-related">
       <h2>{fr ? 'À lire ensuite' : 'Read next'}</h2>
       <ul>{links.map(({ entry, path }) => <li><a href={pathFor(path)}>{entry.data.title}</a></li>)}</ul>
     </section>}
