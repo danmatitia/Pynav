@@ -131,11 +131,14 @@ a { color: inherit; }
   border: 1px solid var(--color-border);
 }
 
-.hero-product picture {
-  width: min(70vw, 300px, 100%);
-}
-
-.hero-product img {
+.hero-demo {
+  display: block;
+  width: min(70vw, 260px, 100%);
+  height: auto;
+  margin-inline: auto;
+  object-fit: contain;
+  border-radius: 1.25rem;
+  background: #111c2a;
   box-shadow: 0 1rem 2.5rem #16344938;
 }
 
