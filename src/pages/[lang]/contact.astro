@@ -35,7 +35,7 @@ const translations = { fr: 'fr/contact/', en: 'en/contact/' };
           <label for="message">{fr ? 'Votre message' : 'Your message'}</label>
           <textarea id="message" name="message" required minlength="10" maxlength="3000" rows="6" placeholder={fr ? 'Que vouliez-vous faire ? Que se passe-t-il ? Quels essais avez-vous déjà faits ?' : 'What were you trying to do? What happens? What have you already tried?'}></textarea>
           <p class="muted">{fr ? 'Ne communiquez aucun mot de passe ni donnée bancaire. Ajoutez vos captures depuis votre messagerie.' : 'Do not include passwords or payment details. Attach screenshots from your email app.'}</p>
-          <button type="submit" class="btn">{fr ? 'Préparer mon e-mail' : 'Prepare my email'}</button>
+          <button type="submit" class="btn">{fr ? 'Envoyer' : 'Send'}</button>
           <p class="muted" data-contact-status role="status" aria-live="polite"></p>
         </form>
         <noscript><p>{fr ? 'Pour nous écrire, utilisez le lien e-mail ci-dessous.' : 'To write to us, use the email link below.'}</p></noscript>
