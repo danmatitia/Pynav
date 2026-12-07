@@ -5,17 +5,23 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SEO from '../components/SEO.astro';
 import icon from '../assets/app-store/icon.png';
+import { getImage } from 'astro:assets';
+import { site } from '../config/site';
 import { getText } from '../i18n';
 
 const { lang, title, description, translations = { fr: 'fr/', en: 'en/' }, structuredData, noindex } = Astro.props;
 const t = getText(lang);
+const favicon = await getImage({ src: icon, width: 32, height: 32, format: 'png' });
+const appleIcon = await getImage({ src: icon, width: 180, height: 180, format: 'png' });
 ---
 <!doctype html>
 <html lang={t.htmlLang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/png" href={icon.src} />
+    <meta name="apple-itunes-app" content={`app-id=${site.appStoreId}`} />
+    <link rel="icon" type="image/png" sizes="32x32" href={favicon.src} />
+    <link rel="apple-touch-icon" sizes="180x180" href={appleIcon.src} />
     <SEO {lang} {title} {description} {translations} {structuredData} {noindex} />
   </head>
   <body>

@@ -41,7 +41,6 @@ a { color: inherit; }
 .hero__grid { display: grid; gap: 3rem; align-items: center; grid-template-columns: 1.1fr .9fr; }
 .hero h1 { font-size: clamp(2.2rem, 5.5vw, 3.8rem); line-height: 1.08; letter-spacing: -0.03em; margin: 0; }
 .hero p { font-size: 1.2rem; color: var(--color-muted); max-width: 36rem; margin-top: 1.25rem; }
-.phone-placeholder { width: min(100%, 17rem); aspect-ratio: 9 / 19; margin-inline: auto; border: 8px solid var(--color-surface-2); border-radius: 2.5rem; background: repeating-linear-gradient(135deg, var(--color-surface), var(--color-surface) 14px, var(--color-bg) 14px, var(--color-bg) 28px); display: grid; place-items: center; text-align: center; padding: 1.5rem; color: var(--color-muted); font-size: .9rem; }
 
 /* Grilles et cartes */
 .grid { display: grid; gap: 1.25rem; }

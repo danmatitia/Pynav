@@ -57,7 +57,7 @@ Pour la réception NMEA sur mobile, Digital Yacht documente également le choix 
 
 **PyNav Pro ajoute l’affichage des instruments NMEA externes**, le tableau de bord personnalisable, les écrans de vent et de navigation, les instruments moteur, les jauges, les graphiques et les alarmes configurables. Cette utilisation demande une source réseau compatible et les données correspondantes.
 
-Le tarif actuel de Pro est de **8,99 € en achat intégré unique pour un accès à vie, sans abonnement**. Le prix applicable est affiché dans votre store au moment de l’achat.
+Le tarif actuel de Pro est de **{{proPrice}} en achat intégré unique pour un accès à vie, sans abonnement**. Le prix applicable est affiché dans votre store au moment de l’achat.
 
 ## Embarquez vos instruments avec PyNav
 

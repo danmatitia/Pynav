@@ -4,6 +4,7 @@
 export const site = {
   name: 'PyNav',
   defaultLang: 'fr',
+  appStoreId: '6779253057',
   downloads: {
     appStore: 'https://apps.apple.com/fr/app/pynav/id6779253057',
     googlePlay: 'https://play.google.com/store/apps/details?id=com.clconsulting.pyNav',

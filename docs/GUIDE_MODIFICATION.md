@@ -1,49 +1,60 @@
-# Guide de modification (sans être développeur)
+# Modifier le site PyNav
 
-## Ouvrir et lancer le projet
-1. Installez Node.js et Visual Studio Code. Dans VS Code : Fichier > Ouvrir le dossier > `pynav-website`.
-2. Menu Terminal > Nouveau terminal, puis tapez `npm install` (une seule fois) et `npm run dev`.
-3. Ouvrez http://localhost:4321/fr/ : chaque enregistrement met la page à jour.
+État du guide : 7 décembre 2026. Le dépôt GitHub est la source de référence.
 
-## Je veux modifier...
-| Action | Fichier | Comment |
-|---|---|---|
-| Une phrase, un titre, un bouton | `src/i18n/fr.ts` et `en.ts` | Cherchez la phrase (Ctrl+F), changez le texte entre guillemets, dans les deux langues |
-| Lien App Store ou Google Play | `src/config/site.ts` | Collez le lien dans `appStore` / `googlePlay`. Google Play vide = bouton « Bientôt » non cliquable |
-| E-mail de support | `src/config/site.ts` | Renseignez `supportEmail` : il apparaît dans le pied de page |
-| Les couleurs | `src/styles/variables.css` | Changez les valeurs `--color-...` |
-| La police | `src/styles/variables.css` | Changez `--font-sans` |
-| Le logo | `src/components/Header.astro` | Déposez `logo.svg` dans `public/images/logo/` et remplacez le lien `<a class="logo">` par `<img src="/images/logo/logo.svg" alt="PyNav">` |
-| Une capture d'écran | `src/components/HomePage.astro` | Déposez l'image dans `public/images/screenshots/`, remplacez le bloc `phone-placeholder` par `<img src="/images/screenshots/accueil.png" alt="Description" width="540" height="1170">` |
-| Titre et description Google | `src/i18n/fr.ts` et `en.ts` | Clés `meta.title` (environ 60 caractères) et `meta.description` (environ 155) |
+## Ouvrir et vérifier le projet
 
-Exemple avant / après (`fr.ts`) :
-```ts
-// avant
-title: 'Commande pypilot',
-// après
-title: 'Télécommande pypilot',
+Avec Node.js 22 installé, ouvrir le dossier du dépôt, puis :
+
+```sh
+npm ci
+npm run dev
+npm run build
+npm run preview
 ```
 
-## Ajouter une fonctionnalité ou une question de FAQ
-Dans `fr.ts`, copiez un bloc `{ title: ..., text: ... }` (ou `{ q: ..., a: ... }`) dans la liste `features.items` (ou `faq.items`), puis faites de même dans `en.ts`. La carte apparaît seule. Si une langue manque une clé, VS Code souligne l'erreur.
+En configuration actuelle, les pages sont sous `http://localhost:4321/Pynav/fr/` et `/Pynav/en/`. Ne pas supprimer le préfixe `/Pynav/` des liens : utiliser `pathFor()` dans les composants. La compilation doit réussir avant publication.
 
-## Ajouter une page
-1. Dans `src/pages/fr/`, créez `fonctionnalites.astro` ; dans `src/pages/en/`, créez `features.astro`.
-2. Copiez le principe de `HomePage.astro` : importez `BaseLayout`, passez `lang`, `title`, `description` et `path="fonctionnalites/"`.
-3. Ajoutez les textes dans `fr.ts` et `en.ts`, puis le lien dans `Header.astro`.
+## Où modifier quoi ?
 
-## Ajouter une troisième langue (ex. espagnol)
-1. Copiez `src/i18n/en.ts` en `es.ts` et traduisez.
-2. Dans `src/i18n/index.ts`, importez `es`, ajoutez-le à `texts` et à `languages`.
-3. Créez `src/pages/es/index.astro` (copie de `en/index.astro` avec `lang="es"`).
-4. Ajoutez `es` dans `astro.config.mjs` (sitemap) et un `<link rel="alternate" hreflang="es">` dans `BaseLayout.astro`.
+| Élément | Source |
+| --- | --- |
+| Textes de l’accueil, offres et FAQ | `src/i18n/fr.ts` et `src/i18n/en.ts` |
+| Montant de référence de Pro et devise | `src/config/pricing.mjs` : `proPrice` |
+| Liens officiels des stores, identifiant App Store, éditeur et support | `src/config/site.ts` |
+| Articles, guides et compatibilité | `src/content/blog/`, `docs/`, `compatibility/` |
+| Organisation des guides et correspondances de sections | `src/config/editorial.ts` |
+| Structure de l’accueil et vidéo | `src/components/HomePage.astro` |
+| Navigation | `src/components/Header.astro` |
+| Captures et logo de l’application | `src/assets/app-store/` |
+| Vidéo de présentation et poster | `public/videos/` |
+| Couleurs et police | `src/styles/variables.css` |
+| Espacements et adaptation mobile | `src/styles/global.css` |
+| SEO, canonical, hreflang, partage social | `src/components/SEO.astro` |
+| Bannière Safari et icônes optimisées | `src/layouts/BaseLayout.astro` |
 
-## Publier une nouvelle version
-`git add .` puis `git commit -m "Mon changement"` puis `git push` : GitHub reconstruit et publie le site (voir README).
+Le site utilise des polices système, sans téléchargement d’Inter. Les captures passent par `astro:assets` pour générer les formats adaptés. La petite favicon et l’icône Apple sont générées depuis le logo, sans changer l’icône de l’en-tête.
 
-## Problèmes courants
-- **`npm` n'est pas reconnu** : installez Node.js puis rouvrez VS Code.
-- **Page blanche ou erreur rouge** : lisez le message dans le terminal, il indique le fichier et la ligne. Cause fréquente : une virgule ou une apostrophe oubliée dans `fr.ts` (écrivez `l’app` avec l’apostrophe courbe ’).
-- **Une image ne s'affiche pas** : le chemin commence par `/images/...` (sans `public`) et la casse du nom compte.
-- **Le site publié ne change pas** : vérifiez l'onglet Actions du dépôt GitHub (une exécution rouge indique l'erreur).
+## Prix : une seule valeur à changer
+
+Modifier `proPrice.amount` dans `src/config/pricing.mjs`. `formatProPrice('fr')` et `formatProPrice('en')` formatent automatiquement le montant. Le tarif affiché par le store reste celui applicable.
+
+Dans le corps d’un article Markdown, écrire `{{proPrice}}` à la place du montant. Le plugin `src/plugins/remark-pricing.mjs` le remplace à la compilation selon `lang: fr` ou `lang: en`. Utiliser cette notation dans le texte, pas dans les titres ou descriptions du frontmatter, les blocs de code ou les URL.
+
+## Modifier les fonctionnalités et la FAQ
+
+Les deux usages de l’accueil viennent de `usages.items`. Les fonctions incluses dans chaque offre sont dans `pricing.free.items` et `pricing.pro.items`. Les questions sont dans `faq.items`. Reporter chaque changement dans les deux langues. Les anciennes clés `features.items` ne sont plus utilisées.
+
+## Ajouter un article ou un guide
+
+Créer un fichier `.md` dans la collection concernée, en copiant le frontmatter d’un contenu existant : `key`, `lang`, `slug`, `title`, `description`, `related`. Les traductions partagent la même `key`. Les pages sont produites par `src/pages/[lang]/[...slug].astro`. Pour une page de compatibilité, renseigner également `status` et ne pas annoncer un matériel testé sans essai réel.
+
+Une troisième langue exige aussi d’adapter le schéma des collections, les chemins et les composants : la copie d’un fichier de traduction ne suffit pas.
+
+## Publication et contrôles
+
+Après revue des changements et compilation, pousser sur `main` : GitHub Actions construit et déploie sur GitHub Pages. Vérifier la réussite dans l’onglet Actions, puis les pages FR/EN sur mobile et ordinateur. Les badges des offres restent côte à côte sur téléphone.
+
+La bannière App Store est fournie par Safari sur les appareils compatibles ; elle ne se vérifie pas dans Chrome sur ordinateur. Son affichage reste contrôlé par Safari.
+
+Pour le futur domaine `www`, suivre le README et `docs/SEO_ACQUISITION.md`. Ne pas inventer le domaine tant qu’il n’est pas réservé.

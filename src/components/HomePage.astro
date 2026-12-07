@@ -9,6 +9,7 @@ import sailing from '../assets/marine/sailing.webp';
 import { pathFor } from '../config/paths';
 import { sections, sectionPath } from '../config/editorial';
 import { site } from '../config/site';
+import { formatProPrice } from '../config/pricing.mjs';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DownloadButtons from './DownloadButtons.astro';
 import CommunityFAQ from './CommunityFAQ.astro';
@@ -43,7 +44,7 @@ const structuredData = [
         <p>{t.hero.subtitle}</p>
         <ul class="hero-facts" aria-label={fr ? 'Les offres en bref' : 'Offers at a glance'}>
           <li>{fr ? 'pypilot gratuit' : 'Free pypilot control'}</li>
-          <li>{fr ? 'Pro : 8,99 € à vie' : 'Pro: €8.99 lifetime'}</li>
+          <li>{fr ? `Pro : ${formatProPrice(lang)} à vie` : `Pro: ${formatProPrice(lang)} lifetime`}</li>
           <li>{fr ? 'Sans abonnement' : 'No subscription'}</li>
         </ul>
         <div id="telecharger"><DownloadButtons {lang} placement="hero" /></div>

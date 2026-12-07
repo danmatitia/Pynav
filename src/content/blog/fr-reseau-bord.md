@@ -106,6 +106,6 @@ Avant d’utiliser un mode, vérifiez dans pypilot la réception et la cohérenc
 
 ## Retrouvez votre pilote et vos instruments depuis PyNav
 
-Votre réseau est prêt ? **Téléchargez PyNav gratuitement pour commencer par la connexion pypilot.** Pour afficher les instruments NMEA externes d’une installation compatible, Pro est actuellement proposé à **8,99 € en achat intégré unique à vie, sans abonnement**. Le tarif applicable est celui indiqué par votre store.
+Votre réseau est prêt ? **Téléchargez PyNav gratuitement pour commencer par la connexion pypilot.** Pour afficher les instruments NMEA externes d’une installation compatible, Pro est actuellement proposé à **{{proPrice}} en achat intégré unique à vie, sans abonnement**. Le tarif applicable est celui indiqué par votre store.
 
 Gardez le contrôle de votre installation et retrouvez les données utiles sur l’écran que vous emportez dans le cockpit.
