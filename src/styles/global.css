@@ -455,6 +455,24 @@ a { color: inherit; }
 .store-badge img.store-badge-google { width: 161px; height: 62px; }
 .store-badge:focus-visible { outline: 3px solid var(--color-primary, #08788c); outline-offset: 3px; }
 
+/* Conserver les deux stores côte à côte dans les offres sur téléphone. */
+@media (max-width: 600px) {
+  .pricing-action .buttons.store-badges {
+    display: grid;
+    grid-template-columns: minmax(0, 133fr) minmax(0, 161fr);
+    gap: .5rem;
+    width: 100%;
+    max-width: 302px;
+  }
+  .pricing-action .store-badge { min-width: 0; min-height: 48px; }
+  .pricing-action .store-badge img,
+  .pricing-action .store-badge img.store-badge-google {
+    width: 100%;
+    height: auto;
+  }
+}
+
+
 /* Contact : messagerie du client, sans collecte par le site. */
 .contact-page > p { max-width: 70ch; margin-bottom: 2rem; }
 .contact-form { display: grid; gap: .75rem; margin-top: 1.5rem; }
