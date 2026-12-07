@@ -8,16 +8,16 @@ const en: typeof fr = {
     title: 'PyNav – Marine navigation app: NMEA dashboard and pypilot remote',
     description: `PyNav shows your NMEA boat instruments on iPhone, iPad and Android and controls your pypilot. Free app, Pro lifetime access for a one-time ${formatProPrice('en')} purchase, with no subscription.`,
   },
-  nav: { features: 'Features', compat: 'Compatibility', pricing: 'Free and Pro', faq: 'FAQ', menu: 'Menu', main: 'Main navigation', skip: 'Skip to content', langLabel: 'Language' },
+  nav: { features: 'Features and pricing', compat: 'Compatibility', pricing: 'Free and Pro', faq: 'FAQ', menu: 'Menu', main: 'Main navigation', skip: 'Skip to content', langLabel: 'Language' },
   buttons: { appStore: 'Download on the App Store', googlePlay: 'Get it on Google Play', googlePlaySoon: 'Coming soon on Google Play' },
   hero: {
     title: 'Your pypilot and boat instruments, in your pocket.',
-    subtitle: 'Control pypilot for free. With Pro, view the wind, speed and depth supplied by your boat’s NMEA installation.',
+    subtitle: 'Control your pypilot autopilot and view your boat’s instruments from your phone or tablet.',
   },
   usages: {
     items: [
-      { title: 'pypilot autopilot', text: 'Control pypilot from your phone or tablet: target heading, pilot modes and settings. pypilot control is included in the free version.' },
-      { title: 'NMEA dashboard', text: 'View wind, speed, depth and engine data on a customizable dashboard. Available with PyNav Pro and a compatible NMEA setup, with or without pypilot.' },
+      { title: 'pypilot autopilot', text: 'Keep your pilot’s target heading, modes and settings within easy reach.' },
+      { title: 'NMEA dashboard', text: 'Build your dashboard with wind, speed, depth and engine data. All free features remain included.' },
     ],
   },
   compat: {
@@ -41,7 +41,7 @@ const en: typeof fr = {
       { q: 'Does PyNav replace my navigation instruments?', a: 'No. PyNav does not replace mandatory navigation equipment. The skipper remains responsible for the safety of the boat and for keeping a proper lookout.' },
     ],
   },
-  cta: { title: 'Take your boat data with you.', text: 'Install PyNav on your phone or tablet. Unlock Pro in the app if your setup is compatible.' },
+  cta: { title: 'Take your boat data with you.', text: 'Get PyNav on your phone or tablet and keep your boat’s data close as you move on board.' },
   footer: { safety: 'PyNav does not replace mandatory navigation equipment. The skipper remains responsible for the safety of the boat and for keeping a proper lookout.', rights: 'All rights reserved.', support: 'Support' },
 };
 export default en;

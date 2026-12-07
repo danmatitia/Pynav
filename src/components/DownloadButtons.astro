@@ -3,12 +3,38 @@
 import { site } from '../config/site';
 import { pathFor } from '../config/paths';
 import { getText } from '../i18n';
-const { lang, placement = 'content', badges = false } = Astro.props;
+import QRCode from 'qrcode';
+const { lang, placement = 'content', badges = false, deviceAware = false, qrCodes = false } = Astro.props;
 const t = getText(lang);
+const fr = lang === 'fr';
+const stores = [
+  { id: 'app-store', url: site.downloads.appStore, device: 'iPhone / iPad', label: t.buttons.appStore },
+  { id: 'google-play', url: site.downloads.googlePlay, device: 'Android', label: t.buttons.googlePlay },
+].filter((store) => store.url);
+const codes = qrCodes ? await Promise.all(stores.map(async (store) => ({
+  ...store, image: await QRCode.toDataURL(store.url, { width: 164, margin: 4, errorCorrectionLevel: 'M' }),
+}))) : [];
 ---
+<div class:list={['download-block', { 'download-block--device-aware': deviceAware }]} data-device-aware={deviceAware || undefined}>
 <div class:list={['buttons', { 'store-badges': badges }]} role="group" aria-label={lang === 'fr' ? 'Installer PyNav sur votre appareil' : 'Install PyNav on your device'}>
-  <a class={badges ? 'store-badge' : 'btn'} href={site.downloads.appStore} rel="noopener" data-store="app-store" data-placement={placement}>{badges ? <img src={pathFor(`badges/app-store-${lang}.svg`)} width="133" height="42" alt={t.buttons.appStore} loading="lazy" /> : t.buttons.appStore}</a>
+  <a class={badges ? 'store-badge' : 'btn'} href={site.downloads.appStore} rel="noopener" data-store="app-store" data-placement={placement}>{badges ? <><img src={pathFor(`badges/app-store-${lang}.svg`)} width="133" height="42" alt={t.buttons.appStore} loading={placement === 'hero' ? 'eager' : 'lazy'} /><span class="store-alternative">{fr ? 'Pour iPhone / iPad : App Store' : 'For iPhone / iPad: App Store'}</span></> : t.buttons.appStore}</a>
   {site.downloads.googlePlay
-    ? <a class={badges ? 'store-badge' : 'btn'} href={site.downloads.googlePlay} rel="noopener" data-store="google-play" data-placement={placement}>{badges ? <img class="store-badge-google" src={pathFor(`badges/google-play-${lang}.png`)} width="161" height="62" alt={t.buttons.googlePlay} loading="lazy" /> : t.buttons.googlePlay}</a>
+    ? <a class={badges ? 'store-badge' : 'btn'} href={site.downloads.googlePlay} rel="noopener" data-store="google-play" data-placement={placement}>{badges ? <><img class="store-badge-google" src={pathFor(`badges/google-play-${lang}.png`)} width="161" height="62" alt={t.buttons.googlePlay} loading={placement === 'hero' ? 'eager' : 'lazy'} /><span class="store-alternative">{fr ? 'Pour Android : Google Play' : 'For Android: Google Play'}</span></> : t.buttons.googlePlay}</a>
     : <span class="btn btn--disabled" aria-disabled="true">{t.buttons.googlePlaySoon}</span>}
 </div>
+{codes.length > 0 && <div class="download-qrs" role="group" aria-label={fr ? 'Installer sur votre téléphone avec un QR code' : 'Install on your phone with a QR code'}>
+  {codes.map((store) => <a class="download-qr" href={store.url} data-store={store.id} data-placement={`${placement}-qr`}>
+    <img src={store.image} width="164" height="164" alt={fr ? `QR code vers PyNav sur ${store.id === 'app-store' ? 'l’App Store' : 'Google Play'}` : `QR code for PyNav on ${store.id === 'app-store' ? 'the App Store' : 'Google Play'}`} loading={placement === 'hero' ? 'eager' : 'lazy'} />
+    <strong>{store.device}</strong>
+    <span>{fr ? 'Scanner pour installer' : 'Scan to install'}</span>
+  </a>)}
+</div>}
+</div>
+<script>
+  const ua = navigator.userAgent;
+  const ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+  const platform = ios ? 'ios' : /Android/i.test(ua) ? 'android' : 'other';
+  document.querySelectorAll<HTMLElement>('[data-device-aware]').forEach((block) => {
+    block.dataset.platform = platform;
+  });
+</script>

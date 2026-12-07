@@ -485,3 +485,51 @@ a { color: inherit; }
 .contact-email { overflow-wrap: anywhere; }
 .contact-help li { margin-bottom: 1rem; }
 .contact-prompt { margin-top: 2rem; }
+
+/* Téléchargement : stores adaptés à l’appareil, QR codes sur ordinateur. */
+.store-alternative { display: none; }
+.download-block--device-aware .buttons.store-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+}
+.download-qrs { display: none; }
+@media (min-width: 821px) {
+  .download-qrs { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem; }
+  .download-qr {
+    display: flex; flex-direction: column; align-items: center;
+    width: 164px; padding: .5rem; border: 1px solid var(--color-border);
+    border-radius: .75rem; background: #fff; text-align: center; text-decoration: none;
+  }
+  .download-qr img { display: block; width: 148px; height: 148px; }
+  .download-qr strong { font-size: .95rem; }
+  .download-qr span { font-size: .8rem; color: var(--color-muted); }
+  .download-qr:hover { border-color: var(--color-accent); }
+  .cta .download-qrs { justify-content: center; }
+}
+.download-block--device-aware:is([data-platform="ios"], [data-platform="android"]) .download-qrs { display: none; }
+.download-block--device-aware:is([data-platform="ios"], [data-platform="android"]) .buttons {
+  flex-direction: column; align-items: flex-start; gap: .25rem;
+}
+.cta .download-block--device-aware:is([data-platform="ios"], [data-platform="android"]) .buttons { align-items: center; }
+.download-block--device-aware[data-platform="ios"] [data-store="app-store"],
+.download-block--device-aware[data-platform="android"] [data-store="google-play"] { order: -1; }
+.download-block--device-aware[data-platform="ios"] [data-store="google-play"],
+.download-block--device-aware[data-platform="android"] [data-store="app-store"] {
+  min-height: 44px; padding: .25rem 0; color: var(--color-muted); font-size: .875rem; text-decoration: underline;
+}
+.download-block--device-aware[data-platform="ios"] [data-store="google-play"] img,
+.download-block--device-aware[data-platform="android"] [data-store="app-store"] img { display: none; }
+.download-block--device-aware[data-platform="ios"] [data-store="google-play"] .store-alternative,
+.download-block--device-aware[data-platform="android"] [data-store="app-store"] .store-alternative { display: inline; }
+
+/* Usages et offres réunis : chaque capture accompagne sa fonction. */
+#tarifs { scroll-margin-top: 5rem; }
+.pricing-card .offer-description { min-height: 5rem; }
+.offer-preview { display: grid; justify-items: center; gap: .75rem; margin: 1.5rem 0; padding: 1.25rem; border-radius: 1rem; background: var(--color-bg); }
+.offer-preview picture { display: block; width: min(100%, 180px); }
+.offer-preview img { display: block; width: 100%; height: auto; border-radius: .75rem; box-shadow: 0 .5rem 1.5rem #1634491a; }
+.offer-preview figcaption { color: var(--color-muted); font-size: .85rem; text-align: center; }
+.offer-preview--detail { margin-bottom: 0; }
+.pricing-action > .text-link { margin-top: 1rem; }

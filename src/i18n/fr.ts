@@ -7,16 +7,16 @@ const fr = {
     title: 'PyNav – Application marine : tableau de bord NMEA et télécommande pypilot',
     description: `PyNav affiche vos instruments de bord NMEA sur iPhone, iPad et Android et commande votre pypilot. Application gratuite, version Pro à ${formatProPrice('fr')} à vie, sans abonnement.`,
   },
-  nav: { features: 'Fonctionnalités', compat: 'Compatibilité', pricing: 'Gratuit et Pro', faq: 'FAQ', menu: 'Menu', main: 'Navigation principale', skip: 'Aller au contenu', langLabel: 'Langue' },
+  nav: { features: 'Fonctionnalités et tarifs', compat: 'Compatibilité', pricing: 'Gratuit et Pro', faq: 'FAQ', menu: 'Menu', main: 'Navigation principale', skip: 'Aller au contenu', langLabel: 'Langue' },
   buttons: { appStore: 'Télécharger sur l’App Store', googlePlay: 'Télécharger sur Google Play', googlePlaySoon: 'Bientôt sur Google Play' },
   hero: {
     title: 'Votre pypilot et vos instruments, dans votre poche.',
-    subtitle: 'Commandez votre pypilot gratuitement. Avec Pro, consultez le vent, la vitesse et la profondeur transmis par votre installation NMEA.',
+    subtitle: 'Commandez votre pilote pypilot et consultez les instruments de votre bateau depuis votre téléphone ou votre tablette.',
   },
   usages: {
     items: [
-      { title: 'Pilote automatique pypilot', text: 'Commandez votre pypilot depuis votre téléphone ou votre tablette : cap cible, modes de pilotage et réglages. La commande pypilot est incluse dans la version gratuite.' },
-      { title: 'Dashboard NMEA', text: 'Retrouvez le vent, la vitesse, la profondeur et les données moteur sur un tableau de bord personnalisable. Disponible avec PyNav Pro et une installation NMEA compatible, avec ou sans pypilot.' },
+      { title: 'Pilote automatique pypilot', text: 'Gardez le cap cible, les modes et les réglages de votre pilote à portée de main.' },
+      { title: 'Dashboard NMEA', text: 'Composez votre tableau de bord avec le vent, la vitesse, la profondeur et les données moteur. Toutes les fonctions gratuites restent incluses.' },
     ],
   },
   compat: {
@@ -40,7 +40,7 @@ const fr = {
       { q: 'PyNav remplace-t-il mes instruments de navigation ?', a: 'Non. PyNav ne remplace pas les équipements réglementaires de navigation. Le navigateur reste responsable de la sécurité du bateau et de la veille.' },
     ],
   },
-  cta: { title: 'Emportez les données du bord.', text: 'Installez PyNav sur votre téléphone ou votre tablette. Activez Pro dans l’application si votre installation est compatible.' },
+  cta: { title: 'Emportez les données du bord.', text: 'Installez PyNav sur votre téléphone ou votre tablette pour l’utiliser à bord.' },
   footer: { safety: 'PyNav ne remplace pas les équipements réglementaires de navigation. Le navigateur conserve la responsabilité de la sécurité du bateau et de la veille.', rights: 'Tous droits réservés.', support: 'Support' },
 };
 export default fr;

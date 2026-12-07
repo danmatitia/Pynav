@@ -43,7 +43,7 @@ Dans le corps d’un article Markdown, écrire `{{proPrice}}` à la place du mon
 
 ## Modifier les fonctionnalités et la FAQ
 
-Les deux usages de l’accueil viennent de `usages.items`. Les fonctions incluses dans chaque offre sont dans `pricing.free.items` et `pricing.pro.items`. Les questions sont dans `faq.items`. Reporter chaque changement dans les deux langues. Les anciennes clés `features.items` ne sont plus utilisées.
+Les usages et offres sont réunis dans un bloc unique « Fonctionnalités et tarifs ». Les descriptions viennent de `usages.items` et les fonctions incluses de `pricing.free.items` et `pricing.pro.items`. Les questions sont dans `faq.items`. Reporter chaque changement dans les deux langues. Les anciennes clés `features.items` ne sont plus utilisées.
 
 ## Ajouter un article ou un guide
 
@@ -58,3 +58,9 @@ Après revue des changements et compilation, pousser sur `main` : GitHub Actions
 La bannière App Store est fournie par Safari sur les appareils compatibles ; elle ne se vérifie pas dans Chrome sur ordinateur. Son affichage reste contrôlé par Safari.
 
 Pour le futur domaine `www`, suivre le README et `docs/SEO_ACQUISITION.md`. Ne pas inventer le domaine tant qu’il n’est pas réservé.
+
+## Stores et QR codes
+
+`DownloadButtons.astro` affiche les badges officiels et, avec `deviceAware`, met en avant l’App Store sur iPhone/iPad ou Google Play sur Android. L’autre store reste accessible. Sans détection, les deux restent visibles. Les cartes des offres gardent leurs deux badges côte à côte.
+
+Avec `qrCodes`, deux QR codes sont générés à la compilation depuis les liens de `src/config/site.ts`, sans requête vers un service externe. Ils sont visibles sur les écrans de plus de 820 pixels, sauf sur un appareil iOS/Android reconnu. Ils figurent dans le hero et l’appel final.

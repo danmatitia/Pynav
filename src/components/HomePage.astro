@@ -9,7 +9,6 @@ import sailing from '../assets/marine/sailing.webp';
 import { pathFor } from '../config/paths';
 import { sections, sectionPath } from '../config/editorial';
 import { site } from '../config/site';
-import { formatProPrice } from '../config/pricing.mjs';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DownloadButtons from './DownloadButtons.astro';
 import CommunityFAQ from './CommunityFAQ.astro';
@@ -42,12 +41,7 @@ const structuredData = [
         <p class="hero-platform">{fr ? 'Sur iPhone, iPad et Android' : 'For iPhone, iPad and Android'}</p>
         <h1>{t.hero.title}</h1>
         <p>{t.hero.subtitle}</p>
-        <ul class="hero-facts" aria-label={fr ? 'Les offres en bref' : 'Offers at a glance'}>
-          <li>{fr ? 'pypilot gratuit' : 'Free pypilot control'}</li>
-          <li>{fr ? `Pro : ${formatProPrice(lang)} à vie` : `Pro: ${formatProPrice(lang)} lifetime`}</li>
-          <li>{fr ? 'Sans abonnement' : 'No subscription'}</li>
-        </ul>
-        <div id="telecharger"><DownloadButtons {lang} placement="hero" /></div>
+        <div id="telecharger"><DownloadButtons {lang} badges deviceAware qrCodes placement="hero" /></div>
         <p class="hero-requirements">{fr
           ? 'Commande : pypilot requis. Dashboard : passerelle NMEA compatible requise.'
           : 'Control: requires pypilot. Dashboard: requires a compatible NMEA gateway.'}</p>
@@ -64,49 +58,46 @@ const structuredData = [
     </div>
   </section>
 
-  <!-- SECTION FONCTIONNALITÉS : pilote automatique et dashboard -->
-  <section class="section section--alt" id="fonctionnalites">
-    <div class="container">
-      <h2>{fr ? 'Fonctionnalités' : 'Features'}</h2>
-      <div class="grid grid--2">
-        {t.usages.items.map((item, index) => (
-          <section class="card use-case">
-            <p class="offer-label">{index === 0 ? (fr ? 'Inclus gratuitement' : 'Included for free') : (fr ? 'Avec Pro' : 'With Pro')}</p>
-            <h3>{item.title}</h3>
-            <p>{item.text}</p>
-            <a href={pathFor(index === 0
-              ? (fr ? 'fr/guides/telecommande-pypilot/' : 'en/guides/pypilot-remote/')
-              : (fr ? 'fr/guides/repetiteur-nmea-iphone/' : 'en/guides/nmea-repeater-iphone/'))}>
-              {index === 0
-                ? (fr ? 'Configurer pypilot' : 'Set up pypilot')
-                : (fr ? 'Connecter mes instruments' : 'Connect my instruments')}
-            </a>
-          </section>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- OFFRES -->
-  <section class="section" id="tarifs">
-    <div class="container">
-      <h2>{t.pricing.title}</h2>
+  <!-- Une seule présentation : usage, capture, prérequis, fonctions et installation. -->
+  <section class="section section--alt offers-section" id="fonctionnalites">
+    <div class="container" id="tarifs">
+      <h2>{fr ? 'Fonctionnalités et tarifs' : 'Features and pricing'}</h2>
       <div class="grid grid--2">
         {[t.pricing.free, t.pricing.pro].map((offer, index) => (
           <article class={`card pricing-card ${index === 1 ? 'card--pro' : ''}`}>
-            <h3>{offer.title}</h3>
-            <p><strong>{offer.text}</strong></p>
+            <p class="offer-label">{offer.title}</p>
+            <h3>{t.usages.items[index].title}</h3>
+            <p class="offer-description">{t.usages.items[index].text}</p>
+            <figure class="offer-preview">
+              <Picture src={index === 0 ? autopilot : dashboard} formats={['avif', 'webp']} fallbackFormat="webp" widths={[240, 360, 560]}
+                sizes="180px" loading="lazy" decoding="async"
+                alt={index === 0
+                  ? (fr ? 'Commande pypilot dans PyNav : cap cible, activation du pilote et angle de barre' : 'PyNav pypilot controls: target heading, pilot engagement and rudder angle')
+                  : (fr ? 'Dashboard PyNav avec les cadrans des instruments de bord' : 'PyNav dashboard with boat instrument gauges')} />
+              <figcaption>{fr ? 'Capture réelle de l’application' : 'Actual app screenshot'}</figcaption>
+            </figure>
+            <p class="muted pricing-requirement"><strong>{fr ? 'Prérequis : ' : 'Requirements: '}</strong>{offer.detail}</p>
             <ul>{offer.items.slice(0, 4).map((item) => <li>{item}</li>)}</ul>
             <details class="pricing-details">
-              <summary>{fr ? 'Voir les autres fonctions incluses' : 'See more included features'}</summary>
+              <summary>{fr ? 'Voir toutes les fonctions' : 'See all features'}</summary>
               <ul>{offer.items.slice(4).map((item) => <li>{item}</li>)}</ul>
+              {index === 1 && <figure class="offer-preview offer-preview--detail">
+                <Picture src={wind} formats={['avif', 'webp']} fallbackFormat="webp" widths={[240, 360, 560]}
+                  sizes="180px" loading="lazy" decoding="async"
+                  alt={fr ? 'Écran PyNav affichant les instruments de vent' : 'PyNav screen showing wind instruments'} />
+                <figcaption>{fr ? 'Vent apparent et réel' : 'Apparent and true wind'}</figcaption>
+              </figure>}
             </details>
-            <p class="muted pricing-requirement">{offer.detail}</p>
             <div class="pricing-action">
               <p>{index === 0
                 ? (fr ? 'Installez PyNav et connectez votre pypilot.' : 'Install PyNav and connect your pypilot.')
                 : (fr ? 'Installez PyNav, puis activez Pro dans l’application.' : 'Install PyNav, then unlock Pro in the app.')}</p>
               <DownloadButtons {lang} badges placement={index === 0 ? 'pricing-free' : 'pricing-pro'} />
+              <a class="text-link" href={pathFor(index === 0
+                ? (fr ? 'fr/guides/telecommande-pypilot/' : 'en/guides/pypilot-remote/')
+                : (fr ? 'fr/guides/repetiteur-nmea-iphone/' : 'en/guides/nmea-repeater-iphone/'))}>
+                {index === 0 ? (fr ? 'Configurer pypilot' : 'Set up pypilot') : (fr ? 'Connecter mes instruments' : 'Connect my instruments')}
+              </a>
             </div>
           </article>
         ))}
@@ -115,43 +106,10 @@ const structuredData = [
     </div>
   </section>
 
-
-  <section class="section section--alt">
-    <div class="container">
-      <h2>{lang === 'fr' ? 'Vos données toujours sur vous' : 'See PyNav in action'}</h2>
-      <p class="section-intro">{fr ? 'Captures réelles de l’application. Les mesures affichées dépendent de votre installation.' : 'Actual app screenshots. Available readings depend on your setup.'}</p>
-      <div class="app-screenshots">
-        <figure>
-          <Picture src={autopilot} formats={['avif', 'webp']} fallbackFormat="webp" widths={[240, 360, 560]}
-            sizes="(max-width: 400px) 70vw, 280px" loading="lazy" decoding="async"
-            alt={fr ? 'Commande pypilot dans PyNav avec cap cible, activation du pilote et angle de barre' : 'PyNav pypilot controls with target heading, pilot engagement and rudder angle'} />
-          <figcaption>{fr ? 'Les commandes de votre pilote pypilot' : 'Your pypilot autopilot controls'}</figcaption>
-        </figure>
-        <figure>
-          <Picture src={dashboard} formats={['avif', 'webp']} fallbackFormat="webp" widths={[240, 360, 560]}
-            sizes="(max-width: 400px) 70vw, 280px" loading="lazy" decoding="async"
-            alt={fr ? 'Tableau de bord PyNav avec cadrans de navigation' : 'PyNav dashboard with marine navigation gauges'} />
-          <figcaption>{fr ? 'Vent, vitesse et profondeur sur le dashboard' : 'Wind, speed and depth on the dashboard'}</figcaption>
-        </figure>
-        <figure>
-          <Picture src={wind} formats={['avif', 'webp']} fallbackFormat="webp" widths={[240, 360, 560]}
-            sizes="(max-width: 400px) 70vw, 280px" loading="lazy" decoding="async"
-            alt={lang === 'fr' ? 'Écran PyNav affichant les instruments de vent' : 'PyNav screen showing wind instruments'} />
-          <figcaption>{fr ? 'Vent apparent et réel' : 'Apparent and true wind'}</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
   <!-- SECTION COMPATIBILITÉ -->
-  <section class="section section--alt" id="compatibilite">
+  <section class="section" id="compatibilite">
     <div class="container">
       <h2>{t.compat.title}</h2>
-      <p class="section-intro">{fr ? 'Deux connexions possibles. Vérifiez celle qui correspond à votre équipement.' : 'Two connection paths. Check the one that matches your equipment.'}</p>
-      <div class="setup-paths">
-        <p><strong>{fr ? 'Pour commander le pilote' : 'To control the pilot'}</strong><br />{fr ? 'pypilot déjà installé → Wi-Fi du bord → PyNav gratuit' : 'Installed pypilot → onboard Wi-Fi → free PyNav'}</p>
-        <p><strong>{fr ? 'Pour afficher les instruments' : 'To display instruments'}</strong><br />{fr ? 'Capteurs → passerelle NMEA compatible → PyNav Pro' : 'Sensors → compatible NMEA gateway → PyNav Pro'}</p>
-      </div>
       <ul class="badges">{t.compat.protocols.map((p) => <li>{p}</li>)}</ul>
       <p class="muted">{fr ? 'Le format transmis par la passerelle doit être pris en charge par PyNav. Les données disponibles dépendent des capteurs du bateau.' : 'The gateway output must be supported by PyNav. Available readings depend on the boat’s sensors.'}</p>
       <a class="text-link" href={pathFor(sectionPath(lang, 'compatibility'))}>
@@ -201,7 +159,7 @@ const structuredData = [
     <div class="container">
       <h2>{t.cta.title}</h2>
       <p class="muted">{t.cta.text}</p>
-      <DownloadButtons {lang} placement="footer" />
+      <DownloadButtons {lang} badges deviceAware qrCodes placement="footer" />
     </div>
   </section>
 </BaseLayout>
