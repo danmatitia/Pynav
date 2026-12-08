@@ -1,165 +1,126 @@
 ---
-// Contenu de l'accueil. Les phrases se modifient dans src/i18n/*.ts, pas ici.
 import { Picture } from 'astro:assets';
-import dashboard from '../assets/app-store/dashboard.webp';
-import autopilot from '../assets/app-store/autopilot.webp';
-import wind from '../assets/app-store/wind.webp';
 import cockpit from '../assets/marine/cockpit.webp';
 import sailing from '../assets/marine/sailing.webp';
-import { pathFor } from '../config/paths';
-import { sections, sectionPath } from '../config/editorial';
+import autopilot from '../assets/app-store/autopilot.webp';
+import dashboard from '../assets/app-store/dashboard.webp';
+import wind from '../assets/app-store/wind.webp';
 import { site } from '../config/site';
+import { formatProPrice } from '../config/pricing.mjs';
+import { pathFor } from '../config/paths';
+import { getText } from '../i18n';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DownloadButtons from './DownloadButtons.astro';
 import CommunityFAQ from './CommunityFAQ.astro';
-import { getText } from '../i18n';
 const { lang } = Astro.props;
-const t = getText(lang);
 const fr = lang === 'fr';
-const resourceDescriptions = fr
-  ? ['Choisissez votre parcours et connectez vos appareils.', 'Vérifiez votre passerelle avant de débloquer Pro.', 'Découvrez les usages et les retours des communautés.']
-  : ['Choose your setup path and connect your devices.', 'Check your gateway before unlocking Pro.', 'Explore onboard uses and community feedback.'];
+const t = getText(lang);
+const compatibility = pathFor(fr ? 'fr/compatibilite/' : 'en/compatibility/');
+const pilotGuide = pathFor(fr ? 'fr/guides/telecommande-pypilot/' : 'en/guides/pypilot-remote/');
+const instrumentGuide = pathFor(fr ? 'fr/guides/repetiteur-nmea-iphone/' : 'en/guides/nmea-repeater-iphone/');
 const home = new URL(pathFor(), Astro.site).href;
-const organization = { '@type': 'Organization', '@id': `${home}#organization`, name: site.name, url: home };
-const structuredData = [
-  organization,
-  {
-    '@type': 'SoftwareApplication', name: site.name, description: t.meta.description,
-    operatingSystem: site.downloads.googlePlay ? 'iOS, iPadOS, Android' : 'iOS, iPadOS',
-    applicationCategory: 'UtilitiesApplication', downloadUrl: [site.downloads.appStore, site.downloads.googlePlay].filter(Boolean),
-    publisher: { '@id': organization['@id'] },
-  },
-
-];
+const organization = { '@type': 'Organization', '@id': `${home}#organization`, name: site.publisher, url: home };
+const structuredData = [organization, {
+  '@type': 'SoftwareApplication', name: site.name, description: t.meta.description,
+  operatingSystem: 'iOS, iPadOS, Android', applicationCategory: 'UtilitiesApplication',
+  downloadUrl: [site.downloads.appStore, site.downloads.googlePlay], publisher: { '@id': organization['@id'] },
+}];
 ---
-<BaseLayout lang={lang} title={t.meta.title} description={t.meta.description} {structuredData}>
-
-  <!-- SECTION HERO -->
-  <section class="hero">
-    <div class="container hero__grid">
-      <div class="hero-copy">
-        <p class="hero-platform">{fr ? 'Sur iPhone, iPad et Android' : 'For iPhone, iPad and Android'}</p>
-        <h1>{t.hero.title}</h1>
-        <p>{t.hero.subtitle}</p>
-        <div id="telecharger"><DownloadButtons {lang} badges deviceAware qrCodes placement="hero" /></div>
-        <p class="hero-requirements">{fr
-          ? 'Commande : pypilot requis. Dashboard : passerelle NMEA compatible requise.'
-          : 'Control: requires pypilot. Dashboard: requires a compatible NMEA gateway.'}</p>
-        <a class="text-link" href="#compatibilite">{fr ? 'Vérifier mon installation' : 'Check my setup'}</a>
+<BaseLayout {lang} title={t.meta.title} description={t.meta.description} {structuredData}>
+  <div class="maritime-home">
+    <section class="hero">
+      <Picture class="hero-photo" src={cockpit} formats={['avif', 'webp']} fallbackFormat="webp" widths={[720, 1080]}
+        sizes="100vw" loading="eager" fetchpriority="high" alt={fr ? 'Le cockpit d’un voilier devant une crique aux eaux turquoise' : 'A sailboat cockpit overlooking a turquoise cove'} />
+      <div class="hero-shade"></div>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow light">{fr ? 'LE BORD À PORTÉE DE MAIN' : 'YOUR BOAT, WITHIN REACH'}</p>
+          <h1>{fr ? 'Vos données,' : 'Your boat data,'}<br />{fr ? 'toujours ' : 'always '}<em>{fr ? 'sur vous.' : 'with you.'}</em></h1>
+          <p class="hero-description">{fr ? 'Votre pilote pypilot et vos instruments de bord,' : 'Your pypilot autopilot and boat instruments,'}<br class="desktop-break" /> {fr ? 'depuis votre téléphone ou votre tablette.' : 'from your phone or tablet.'}</p>
+          <details class="hero-install">
+            <summary class="button button-white">{fr ? 'Embarquer avec PyNav' : 'Get on board with PyNav'} <span>↗</span></summary>
+            <div class="hero-install-panel"><DownloadButtons {lang} badges deviceAware qrCodes placement="hero" /></div>
+          </details>
+          <p class="platforms">iPhone · iPad · Android</p>
+        </div>
+        <div class="hero-product">
+          <div class="phone"><Picture src={dashboard} formats={['avif', 'webp']} fallbackFormat="webp" widths={[280, 420, 560]} sizes="(max-width:760px) 140px, 235px" loading="eager" alt={fr ? 'Vraie capture du dashboard PyNav : vent, navigation, pilote et profondeur' : 'Actual PyNav dashboard: wind, navigation, pilot and depth'} /></div>
+          <div class="product-note"><span class="status-dot"></span>{fr ? 'Votre tableau de bord. Avec vous.' : 'Your dashboard. With you.'}</div>
+        </div>
       </div>
-      <figure class="hero-product">
-        <video class="hero-demo" width="472" height="1058" autoplay controls muted loop playsinline
-          preload="metadata" poster={pathFor('videos/pynav-demo.webp')}
-          aria-label={fr ? 'Démonstration de PyNav sur téléphone' : 'PyNav phone demo with French captions'}>
-          <source src={pathFor('videos/pynav-demo.mp4')} type="video/mp4" />
-        </video>
-        <figcaption>{fr ? 'PyNav en action sur téléphone' : 'PyNav in action on a phone'}</figcaption>
-      </figure>
-    </div>
-  </section>
+      <div class="hero-bottom"><span>{fr ? 'PENSÉE POUR LA VIE À BORD' : 'DESIGNED FOR LIFE ON BOARD'}</span><a href="#fonctionnalites">{fr ? 'Découvrir l’application' : 'Discover the app'} <span>↓</span></a></div>
+    </section>
 
-  <!-- Une seule présentation : usage, capture, prérequis, fonctions et installation. -->
-  <section class="section section--alt offers-section" id="fonctionnalites">
-    <div class="container" id="tarifs">
-      <h2>{fr ? 'Fonctionnalités et tarifs' : 'Features and pricing'}</h2>
-      <div class="grid grid--2">
-        {[t.pricing.free, t.pricing.pro].map((offer, index) => (
-          <article class={`card pricing-card ${index === 1 ? 'card--pro' : ''}`}>
-            <p class="offer-label">{offer.title}</p>
-            <h3>{t.usages.items[index].title}</h3>
-            <p class="offer-description">{t.usages.items[index].text}</p>
-            <figure class="offer-preview">
-              <Picture src={index === 0 ? autopilot : dashboard} formats={['avif', 'webp']} fallbackFormat="webp" widths={[240, 360, 560]}
-                sizes="180px" loading="lazy" decoding="async"
-                alt={index === 0
-                  ? (fr ? 'Commande pypilot dans PyNav : cap cible, activation du pilote et angle de barre' : 'PyNav pypilot controls: target heading, pilot engagement and rudder angle')
-                  : (fr ? 'Dashboard PyNav avec les cadrans des instruments de bord' : 'PyNav dashboard with boat instrument gauges')} />
-              <figcaption>{fr ? 'Capture réelle de l’application' : 'Actual app screenshot'}</figcaption>
-            </figure>
-            <p class="muted pricing-requirement"><strong>{fr ? 'Prérequis : ' : 'Requirements: '}</strong>{offer.detail}</p>
-            <ul>{offer.items.slice(0, 4).map((item) => <li>{item}</li>)}</ul>
-            <details class="pricing-details">
-              <summary>{fr ? 'Voir toutes les fonctions' : 'See all features'}</summary>
-              <ul>{offer.items.slice(4).map((item) => <li>{item}</li>)}</ul>
-              {index === 1 && <figure class="offer-preview offer-preview--detail">
-                <Picture src={wind} formats={['avif', 'webp']} fallbackFormat="webp" widths={[240, 360, 560]}
-                  sizes="180px" loading="lazy" decoding="async"
-                  alt={fr ? 'Écran PyNav affichant les instruments de vent' : 'PyNav screen showing wind instruments'} />
-                <figcaption>{fr ? 'Vent apparent et réel' : 'Apparent and true wind'}</figcaption>
-              </figure>}
-            </details>
-            <div class="pricing-action">
-              <p>{index === 0
-                ? (fr ? 'Installez PyNav et connectez votre pypilot.' : 'Install PyNav and connect your pypilot.')
-                : (fr ? 'Installez PyNav, puis activez Pro dans l’application.' : 'Install PyNav, then unlock Pro in the app.')}</p>
-              <DownloadButtons {lang} badges placement={index === 0 ? 'pricing-free' : 'pricing-pro'} />
-              <a class="text-link" href={pathFor(index === 0
-                ? (fr ? 'fr/guides/telecommande-pypilot/' : 'en/guides/pypilot-remote/')
-                : (fr ? 'fr/guides/repetiteur-nmea-iphone/' : 'en/guides/nmea-repeater-iphone/'))}>
-                {index === 0 ? (fr ? 'Configurer pypilot' : 'Set up pypilot') : (fr ? 'Connecter mes instruments' : 'Connect my instruments')}
-              </a>
-            </div>
-          </article>
-        ))}
+    <section class="introduction">
+      <p class="eyebrow">{fr ? 'MOINS DE DISTANCE. PLUS DE LIBERTÉ.' : 'CLOSER TO YOUR DATA. FREE TO MOVE.'}</p>
+      <h2>{fr ? 'Profitez du bateau.' : 'Enjoy your boat.'}<br />{fr ? 'Gardez l’essentiel ' : 'Keep the essentials '}<em>{fr ? 'près de vous.' : 'close to you.'}</em></h2>
+      <p>{fr ? 'Dans le cockpit ou à l’intérieur, retrouvez les commandes et les données de votre installation, sur le réseau Wi-Fi du bord.' : 'In the cockpit or down below, access your installation’s controls and data over your boat’s Wi-Fi network.'}</p>
+      <details class="maritime-demo"><summary class="text-link">{fr ? 'Voir PyNav en vidéo' : 'Watch PyNav in action'} <span>▷</span></summary>
+        <video width="472" height="1058" controls muted playsinline preload="none" poster={pathFor('videos/pynav-demo.webp')} aria-label={fr ? 'Démonstration de PyNav sur téléphone' : 'PyNav phone demonstration with French captions'}><source src={pathFor('videos/pynav-demo.mp4')} type="video/mp4" /></video>
+      </details>
+    </section>
+
+    <section class="feature feature-pilot" id="fonctionnalites" aria-labelledby="pilot-title">
+      <div class="feature-visual pilot-visual">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <span class="visual-label">{fr ? 'VOTRE CAP. VOTRE LIBERTÉ.' : 'YOUR HEADING. YOUR FREEDOM.'}</span>
+        <div class="feature-phone"><Picture src={autopilot} formats={['avif', 'webp']} fallbackFormat="webp" widths={[240, 380, 560]} sizes="190px" loading="lazy" alt={fr ? 'Vraie capture de la commande pypilot dans PyNav' : 'Actual PyNav pypilot remote-control screen'} /></div>
+        <span class="visual-caption">{fr ? 'CAP CIBLE · MODES · RÉGLAGES' : 'TARGET HEADING · MODES · SETTINGS'}</span>
       </div>
-      <p class="muted">{t.pricing.note}</p>
-    </div>
-  </section>
+      <div class="feature-copy" id="tarifs">
+        <p class="eyebrow">{fr ? '01 — LE PILOTE AUTOMATIQUE' : '01 — AUTOPILOT CONTROL'}</p>
+        <h2 id="pilot-title">{fr ? 'Gardez le cap.' : 'Keep your course.'}<br /><em>{fr ? 'Changez de place.' : 'Move freely on board.'}</em></h2>
+        <p>{fr ? 'Retrouvez les commandes de votre pypilot sur votre téléphone. Réglez le cap cible, choisissez votre mode et accédez aux réglages, là où vous êtes à bord.' : 'Access your pypilot controls from your phone. Set the target heading, choose a mode and adjust settings wherever you are on board.'}</p>
+        <div class="offer-line"><span class="tiny-tag">{fr ? 'INCLUS GRATUITEMENT' : 'INCLUDED FOR FREE'}</span><span>{fr ? 'Sans abonnement' : 'No subscription'}</span></div>
+        <p class="requirement">{fr ? 'Un pypilot déjà installé et configuré est nécessaire.' : 'Requires an installed and configured pypilot autopilot.'}</p>
+        <details class="feature-details"><summary>{fr ? 'Toutes les fonctions incluses' : 'All included features'} <span>+</span></summary><ul>{t.pricing.free.items.map((item) => <li>{item}</li>)}</ul></details>
+        <a class="text-link" href={pilotGuide}>{fr ? 'Comment connecter mon pypilot' : 'How to connect my pypilot'} <span>↗</span></a>
+        <DownloadButtons {lang} badges placement="pricing-free" />
+      </div>
+    </section>
 
-  <!-- SECTION COMPATIBILITÉ -->
-  <section class="section" id="compatibilite">
-    <div class="container">
-      <h2>{t.compat.title}</h2>
-      <ul class="badges">{t.compat.protocols.map((p) => <li>{p}</li>)}</ul>
-      <p class="muted">{fr ? 'Le format transmis par la passerelle doit être pris en charge par PyNav. Les données disponibles dépendent des capteurs du bateau.' : 'The gateway output must be supported by PyNav. Available readings depend on the boat’s sensors.'}</p>
-      <a class="text-link" href={pathFor(sectionPath(lang, 'compatibility'))}>
-        {fr ? 'Vérifier la compatibilité de mon installation' : 'Check compatibility for my setup'}
-      </a>
-    </div>
-  </section>
+    <section class="feature feature-dashboard" aria-labelledby="dashboard-title">
+      <div class="feature-copy">
+        <p class="eyebrow">{fr ? '02 — LE DASHBOARD NMEA' : '02 — THE NMEA DASHBOARD'}</p>
+        <h2 id="dashboard-title">{fr ? 'Un regard suffit.' : 'One glance.'}<br /><em>{fr ? 'Tout est là.' : 'It’s all there.'}</em></h2>
+        <p>{fr ? 'Vent, vitesse, profondeur, données moteur : composez votre tableau de bord avec les informations transmises par vos instruments.' : 'Wind, speed, depth and engine data: build your dashboard with the information supplied by your instruments.'}</p>
+        <div class="offer-line"><span class="tiny-tag">PYNAV PRO</span><span class="price">{formatProPrice(lang)} <small>{fr ? 'à vie' : 'lifetime'}</small></span></div>
+        <p class="requirement">{fr ? 'Achat unique, sans abonnement. Passerelle NMEA compatible requise. Utilisable avec ou sans pypilot.' : 'One-time purchase, no subscription. Requires a compatible NMEA gateway. Works with or without pypilot.'}</p>
+        <details class="feature-details"><summary>{fr ? 'Toutes les fonctions Pro' : 'All Pro features'} <span>+</span></summary><p>{fr ? 'Toutes les fonctions gratuites restent incluses.' : 'All free features remain included.'}</p><ul>{t.pricing.pro.items.map((item) => <li>{item}</li>)}</ul><Picture class="wind-detail" src={wind} formats={['avif', 'webp']} fallbackFormat="webp" widths={[240, 380]} sizes="180px" loading="lazy" alt={fr ? 'Instruments de vent apparent et réel dans PyNav' : 'Apparent and true wind instruments in PyNav'} /><a class="text-link" href={instrumentGuide}>{fr ? 'Connecter mes instruments' : 'Connect my instruments'} ↗</a></details>
+        <a class="text-link" href={compatibility}>{fr ? 'Vérifier mon installation' : 'Check my setup'} <span>↗</span></a>
+        <DownloadButtons {lang} badges placement="pricing-pro" />
+        <p class="requirement">{t.pricing.note}</p>
+      </div>
+      <div class="feature-visual dashboard-visual">
+        <span class="visual-label">{fr ? 'LES INSTRUMENTS, AUTREMENT.' : 'A FRESH VIEW OF YOUR INSTRUMENTS.'}</span>
+        <div class="feature-phone"><Picture src={dashboard} formats={['avif', 'webp']} fallbackFormat="webp" widths={[240, 380, 560]} sizes="190px" loading="lazy" alt={fr ? 'Les cadrans du dashboard NMEA de PyNav' : 'Gauges on the PyNav NMEA dashboard'} /></div>
+        <span class="visual-caption">{fr ? 'VENT · VITESSE · PROFONDEUR' : 'WIND · SPEED · DEPTH'}</span>
+      </div>
+    </section>
 
+    <section class="compatibility" id="compatibilite">
+      <p class="eyebrow">{fr ? 'VOTRE INSTALLATION, ENSEMBLE' : 'YOUR SETUP, CONNECTED'}</p>
+      <h2>{fr ? 'Une application.' : 'One app.'}<br />{fr ? 'Le réseau de ' : 'Your boat’s '}<em>{fr ? 'votre bord.' : 'own network.'}</em></h2>
+      <p>{fr ? 'PyNav se connecte à votre équipement existant. Les données disponibles dépendent de vos capteurs et du format transmis par votre passerelle.' : 'PyNav connects to your existing equipment. Available data depends on your sensors and the format supplied by your gateway.'}</p>
+      <div class="protocols">{t.compat.protocols.map((protocol) => <span>{protocol}</span>)}</div>
+      <a class="text-link" href={compatibility}>{fr ? 'Voir les prérequis de connexion' : 'View connection requirements'} <span>↗</span></a>
+    </section>
 
+    <section class="sea-break">
+      <Picture src={sailing} formats={['avif', 'webp']} fallbackFormat="webp" widths={[720, 1080]} sizes="100vw" loading="lazy" alt={fr ? 'Un voilier sous voiles sur la mer bleue' : 'A sailboat under sail on blue water'} />
+      <div><p class="eyebrow light">{fr ? 'LE PLAISIR DE NAVIGUER' : 'THE JOY OF SAILING'}</p><h2>{fr ? 'La mer devant vous.' : 'The sea ahead.'}<br /><em>{fr ? 'L’essentiel avec vous.' : 'The essentials with you.'}</em></h2></div>
+    </section>
 
+    <section class="questions" id="faq">
+      <div><p class="eyebrow">{fr ? 'AVANT D’EMBARQUER' : 'BEFORE YOU SET SAIL'}</p><h2>{fr ? 'Vos questions.' : 'Your questions.'}<br /><em>{fr ? 'Simplement.' : 'Simply answered.'}</em></h2><a class="text-link" href={pathFor(`${lang}/contact/`)}>{fr ? 'Écrivez-nous' : 'Write to us'} ↗</a></div>
+      <div class="question-list">{t.faq.items.map(({ q, a }) => <details><summary>{q}<span>+</span></summary><p>{a}</p></details>)}<CommunityFAQ {lang} /></div>
+    </section>
 
-  <!-- SECTION FAQ : questions dans src/i18n/*.ts -->
-  <section class="section section--alt faq" id="faq">
-    <div class="container">
-      <h2>{t.faq.title}</h2>
-      {t.faq.items.map((i) => <details><summary>{i.q}</summary><p>{i.a}</p></details>)}
-      <CommunityFAQ {lang} />
-      <p class="contact-prompt">{fr ? 'Besoin d’aide avec votre installation ?' : 'Need help with your setup?'} <a href={pathFor(`${lang}/contact/`)}>{fr ? 'Écrivez-nous' : 'Write to us'}</a>.</p>
-    </div>
-  </section>
+    <nav class="maritime-resources" aria-label={fr ? 'Pour aller plus loin' : 'Explore further'}>
+      <a href={pathFor(`${lang}/guides/`)}><span class="eyebrow">{fr ? 'BIEN COMMENCER' : 'GET STARTED'}</span><strong>{fr ? 'Les guides pratiques' : 'Practical guides'}</strong><span>↗</span></a>
+      <a href={pathFor(`${lang}/blog/`)}><span class="eyebrow">{fr ? 'LIRE & DÉCOUVRIR' : 'READ & DISCOVER'}</span><strong>{fr ? 'Le journal PyNav' : 'The PyNav journal'}</strong><span>↗</span></a>
+    </nav>
 
-  <nav class="container resource-section" aria-labelledby="resources">
-    <h2 id="resources">{fr ? 'Préparez votre installation' : 'Set up your boat'}</h2>
-    <ul class="resource-grid">
-      {(['docs', 'compatibility', 'blog'] as const).map((section, index) => (
-        <li>
-          <a class="resource-card" href={pathFor(sectionPath(lang, section))}>
-            <span class="resource-card__title">{sections[lang as 'fr' | 'en'][section][1]} </span>
-            <span>{resourceDescriptions[index]}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
-  </nav>
-
-  <section class="container sailing-photos" aria-label={fr ? 'En mer' : 'On the water'}>
-    <Picture src={cockpit} formats={['avif', 'webp']} fallbackFormat="webp" widths={[360, 720, 1080]}
-      sizes="(max-width: 740px) 95vw, 48vw" loading="lazy" decoding="async"
-      alt={fr ? 'Vue depuis le cockpit d’un voilier sur une mer turquoise' : 'View from a sailboat cockpit over turquoise water'} />
-    <Picture src={sailing} formats={['avif', 'webp']} fallbackFormat="webp" widths={[360, 720, 1080]}
-      sizes="(max-width: 740px) 95vw, 48vw" loading="lazy" decoding="async"
-      alt={fr ? 'Vue aérienne d’un voilier et de son sillage sur la mer bleue' : 'Aerial view of a sailboat and its wake on blue water'} />
-  </section>
-
-  <!-- SECTION APPEL FINAL -->
-  <section class="section cta">
-    <div class="container">
-      <h2>{t.cta.title}</h2>
-      <p class="muted">{t.cta.text}</p>
-      <DownloadButtons {lang} badges deviceAware qrCodes placement="footer" />
-    </div>
-  </section>
+    <section class="download" id="telecharger"><p class="eyebrow">{fr ? 'À VOUS D’EMBARQUER' : 'YOUR TURN TO COME ABOARD'}</p><h2>{fr ? 'Bienvenue ' : 'Welcome '}<em>{fr ? 'à bord.' : 'aboard.'}</em></h2><p>{fr ? 'Retrouvez PyNav sur votre téléphone ou votre tablette.' : 'Get PyNav on your phone or tablet.'}</p><DownloadButtons {lang} badges deviceAware qrCodes placement="footer" /></section>
+  </div>
 </BaseLayout>

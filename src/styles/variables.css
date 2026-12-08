@@ -1,15 +1,15 @@
 /* VARIABLES DE DESIGN : couleurs, polices, espacements. Changez-les ici, tout le site suit. */
 :root {
-  --color-bg: #f9fcfd;
-  --color-surface: #eef6f8;
-  --color-surface-2: #e2f0f4;
-  --color-border: #bfd5de;
-  --color-text: #163449;
-  --color-muted: #496476;
+  --color-bg: #fbfaf7;
+  --color-surface: #e8f0f1;
+  --color-surface-2: #dbe7e9;
+  --color-border: #c6d4d8;
+  --color-text: #254754;
+  --color-muted: #536c76;
   --color-accent: #08738b;
   --color-accent-strong: #065a70;
   --color-on-accent: #ffffff;
-  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --radius: 1rem;
   --space-section: clamp(3.5rem, 8vw, 6.5rem);
   --max-width: 72rem;

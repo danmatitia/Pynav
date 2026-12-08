@@ -1,22 +1,18 @@
 ---
-// Pied de page : avertissement de sécurité maritime, copyright, support si renseigné.
 import { site } from '../config/site';
 import { getText } from '../i18n';
 import { pathFor } from '../config/paths';
 const { lang } = Astro.props;
+const fr = lang === 'fr';
 const t = getText(lang);
 ---
-<footer class="footer">
-  <div class="container">
-    <p>{t.footer.safety}</p>
-    <nav class="footer-links" aria-label={lang === 'fr' ? 'Aide et éditeur' : 'Help and publisher'}>
-      <a href={pathFor(lang === 'fr' ? 'fr/guides/connecter-pynav-bateau/' : 'en/guides/connect-pynav-boat/')}>
-        {lang === 'fr' ? 'Aide à la connexion' : 'Connection help'}
-      </a>
-      {site.supportEmail && <a href={pathFor(`${lang}/contact/`)}>{lang === 'fr' ? 'Aide et contact' : 'Help and contact'}</a>}
-      <a href={site.appPrivacy}>{lang === 'fr' ? 'Confidentialité de l’application' : 'App privacy policy (French)'}</a>
-    </nav>
-    <p>{lang === 'fr' ? 'Application éditée par' : 'App published by'} {site.publisher}.</p>
-    <p>&copy; {new Date().getFullYear()} {site.name}. {t.footer.rights}</p>
-  </div>
+<footer class="maritime-footer">
+  <a class="footer-brand" href={pathFor(`${lang}/`)}>PyNav.</a>
+  <p>{fr ? 'Pensée pour naviguer.' : 'Designed for life on board.'}<br />{fr ? 'Éditée par' : 'Published by'} {site.publisher}.</p>
+  <nav aria-label={fr ? 'Aide et éditeur' : 'Help and publisher'}>
+    <a href={pathFor(`${lang}/contact/`)}>{fr ? 'Aide et contact' : 'Help and contact'} ↗</a>
+    <a href={pathFor(fr ? 'fr/guides/connecter-pynav-bateau/' : 'en/guides/connect-pynav-boat/')}>{fr ? 'Aide à la connexion' : 'Connection help'} ↗</a>
+    <a href={site.appPrivacy}>{fr ? 'Confidentialité de l’application' : 'App privacy policy (French)'} ↗</a>
+  </nav>
+  <p class="safety">{t.footer.safety}<br />© {new Date().getFullYear()} {site.name}. {t.footer.rights}</p>
 </footer>

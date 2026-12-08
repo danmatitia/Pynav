@@ -24,16 +24,16 @@ En configuration actuelle, les pages sont sous `http://localhost:4321/Pynav/fr/`
 | Liens officiels des stores, identifiant App Store, éditeur et support | `src/config/site.ts` |
 | Articles, guides et compatibilité | `src/content/blog/`, `docs/`, `compatibility/` |
 | Organisation des guides et correspondances de sections | `src/config/editorial.ts` |
-| Structure de l’accueil et vidéo | `src/components/HomePage.astro` |
+| Structure de l’accueil, textes de présentation FR/EN et vidéo | `src/components/HomePage.astro` |
 | Navigation | `src/components/Header.astro` |
 | Captures et logo de l’application | `src/assets/app-store/` |
 | Vidéo de présentation et poster | `public/videos/` |
 | Couleurs et police | `src/styles/variables.css` |
-| Espacements et adaptation mobile | `src/styles/global.css` |
+| Design maritime et adaptation mobile | `src/styles/maritime.css` (les styles éditoriaux restent dans `global.css`) |
 | SEO, canonical, hreflang, partage social | `src/components/SEO.astro` |
 | Bannière Safari et icônes optimisées | `src/layouts/BaseLayout.astro` |
 
-Le site utilise des polices système, sans téléchargement d’Inter. Les captures passent par `astro:assets` pour générer les formats adaptés. La petite favicon et l’icône Apple sont générées depuis le logo, sans changer l’icône de l’en-tête.
+Le design utilise DM Sans et Manrope, hébergées dans `src/assets/fonts/` avec leurs licences dans `docs/fonts/`. Aucune requête vers Google Fonts n’est nécessaire. Les captures passent par `astro:assets` pour générer les formats adaptés. La petite favicon et l’icône Apple sont générées depuis le logo, sans changer l’icône de l’en-tête.
 
 ## Prix : une seule valeur à changer
 
@@ -43,7 +43,7 @@ Dans le corps d’un article Markdown, écrire `{{proPrice}}` à la place du mon
 
 ## Modifier les fonctionnalités et la FAQ
 
-Les usages et offres sont réunis dans un bloc unique « Fonctionnalités et tarifs ». Les descriptions viennent de `usages.items` et les fonctions incluses de `pricing.free.items` et `pricing.pro.items`. Les questions sont dans `faq.items`. Reporter chaque changement dans les deux langues. Les anciennes clés `features.items` ne sont plus utilisées.
+Le pilote gratuit et le dashboard Pro sont présentés dans deux sections alternées sur l’accueil. Les fonctions détaillées viennent de `pricing.free.items` et `pricing.pro.items`. Le prix utilise toujours `formatProPrice()`. Les questions sont dans `faq.items`. Reporter chaque changement dans les deux langues. Les anciennes clés `features.items` ne sont plus utilisées.
 
 ## Ajouter un article ou un guide
 
@@ -64,3 +64,7 @@ Pour le futur domaine `www`, suivre le README et `docs/SEO_ACQUISITION.md`. Ne p
 `DownloadButtons.astro` affiche les badges officiels et, avec `deviceAware`, met en avant l’App Store sur iPhone/iPad ou Google Play sur Android. L’autre store reste accessible. Sans détection, les deux restent visibles. Les cartes des offres gardent leurs deux badges côte à côte.
 
 Avec `qrCodes`, deux QR codes sont générés à la compilation depuis les liens de `src/config/site.ts`, sans requête vers un service externe. Ils sont visibles sur les écrans de plus de 820 pixels, sauf sur un appareil iOS/Android reconnu. Ils figurent dans le hero et l’appel final.
+
+## Design maritime
+
+L’accueil reprend le design validé : photo plein écran, capture réelle, présentation alternée du pilote et du dashboard, FAQ, guides et téléchargements. Le bouton « Embarquer avec PyNav » ouvre les stores et QR codes ; la vidéo reste accessible sous « Voir PyNav en vidéo ». Les anciennes ancres `fonctionnalites`, `tarifs`, `compatibilite`, `faq` et `telecharger` sont conservées. Le menu et le pied de page sont communs aux pages éditoriales et au contact.
