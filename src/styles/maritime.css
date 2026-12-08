@@ -42,7 +42,6 @@ body { color: var(--color-text); }
 .maritime-home .feature-copy .feature-details { margin-top: 15px; font-size: 12px; }
 .maritime-home .feature-details summary { padding: 14px 0; }
 .maritime-home .feature-details ul { padding-left: 18px; color: #536c76; font-size: 12px; line-height: 1.8; margin-bottom: 20px; }
-.maritime-home .feature-details .wind-detail { display: block; width: 180px; height: auto; margin: 20px auto; border-radius: 12px; }
 .maritime-home .feature-copy .buttons.store-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 22px; }
 .maritime-home .sea-break > picture { display: contents; }
 .maritime-home .sea-break > picture > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 54%; filter: brightness(.62) saturate(.65); }
@@ -83,3 +82,19 @@ main > .section h1 { font-family: var(--display); font-weight: 500; font-size: c
 .maritime-home .hero { overflow: visible; }
 .maritime-home .hero-product { background: none; border: 0; border-radius: 0; padding: 0; margin: 0; }
 .maritime-home .hero-install-panel { z-index: 20; }
+
+/* Discussions réelles de la communauté, accessibles sans déplier la FAQ. */
+.maritime-home .community-band { display: flex; align-items: center; justify-content: space-between; gap: 30px; max-width: 1152px; margin: 0 auto; padding: 28px 32px; border-top: 1px solid #d6e0e1; border-bottom: 1px solid #d6e0e1; }
+.maritime-home .community-band-copy .eyebrow { margin: 0 0 8px; font-size: 9px; }
+.maritime-home .community-band-copy > p:last-child { margin: 0; font-size: 12px; color: var(--color-muted); }
+.maritime-home .community-band-links { display: flex; align-items: center; flex-wrap: wrap; gap: 25px; }
+.maritime-home .community-band-links a { display: inline-flex; gap: 6px; align-items: center; min-height: 44px; font-size: 12px; border-bottom: 1px solid #a6bac0; }
+.maritime-home .community-band-links strong { font-weight: 600; }
+.maritime-home .community-band-links span { margin-left: 12px; }
+.maritime-home .community-band + .feature { margin-top: 70px; }
+@media (max-width: 760px) {
+  .maritime-home .community-band { flex-direction: column; align-items: flex-start; margin-inline: 8%; padding: 24px 0; gap: 15px; }
+  .maritime-home .community-band-links { gap: 8px 24px; }
+  .maritime-home .community-band-links a { font-size: 11px; }
+  .maritime-home .community-band + .feature { margin-top: 35px; }
+}

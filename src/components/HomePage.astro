@@ -4,7 +4,6 @@ import cockpit from '../assets/marine/cockpit.webp';
 import sailing from '../assets/marine/sailing.webp';
 import autopilot from '../assets/app-store/autopilot.webp';
 import dashboard from '../assets/app-store/dashboard.webp';
-import wind from '../assets/app-store/wind.webp';
 import { site } from '../config/site';
 import { formatProPrice } from '../config/pricing.mjs';
 import { pathFor } from '../config/paths';
@@ -60,6 +59,8 @@ const structuredData = [organization, {
       </details>
     </section>
 
+    <CommunityFAQ {lang} prominent />
+
     <section class="feature feature-pilot" id="fonctionnalites" aria-labelledby="pilot-title">
       <div class="feature-visual pilot-visual">
         <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
@@ -69,26 +70,24 @@ const structuredData = [organization, {
       </div>
       <div class="feature-copy" id="tarifs">
         <p class="eyebrow">{fr ? '01 — LE PILOTE AUTOMATIQUE' : '01 — AUTOPILOT CONTROL'}</p>
-        <h2 id="pilot-title">{fr ? 'Gardez le cap.' : 'Keep your course.'}<br /><em>{fr ? 'Changez de place.' : 'Move freely on board.'}</em></h2>
+        <h2 id="pilot-title">{fr ? 'Gardez le cap.' : 'Keep your course.'}</h2>
         <p>{fr ? 'Retrouvez les commandes de votre pypilot sur votre téléphone. Réglez le cap cible, choisissez votre mode et accédez aux réglages, là où vous êtes à bord.' : 'Access your pypilot controls from your phone. Set the target heading, choose a mode and adjust settings wherever you are on board.'}</p>
         <div class="offer-line"><span class="tiny-tag">{fr ? 'INCLUS GRATUITEMENT' : 'INCLUDED FOR FREE'}</span><span>{fr ? 'Sans abonnement' : 'No subscription'}</span></div>
         <p class="requirement">{fr ? 'Un pypilot déjà installé et configuré est nécessaire.' : 'Requires an installed and configured pypilot autopilot.'}</p>
         <details class="feature-details"><summary>{fr ? 'Toutes les fonctions incluses' : 'All included features'} <span>+</span></summary><ul>{t.pricing.free.items.map((item) => <li>{item}</li>)}</ul></details>
         <a class="text-link" href={pilotGuide}>{fr ? 'Comment connecter mon pypilot' : 'How to connect my pypilot'} <span>↗</span></a>
-        <DownloadButtons {lang} badges placement="pricing-free" />
       </div>
     </section>
 
     <section class="feature feature-dashboard" aria-labelledby="dashboard-title">
       <div class="feature-copy">
         <p class="eyebrow">{fr ? '02 — LE DASHBOARD NMEA' : '02 — THE NMEA DASHBOARD'}</p>
-        <h2 id="dashboard-title">{fr ? 'Un regard suffit.' : 'One glance.'}<br /><em>{fr ? 'Tout est là.' : 'It’s all there.'}</em></h2>
+        <h2 id="dashboard-title">{fr ? 'Un regard suffit.' : 'One glance.'}</h2>
         <p>{fr ? 'Vent, vitesse, profondeur, données moteur : composez votre tableau de bord avec les informations transmises par vos instruments.' : 'Wind, speed, depth and engine data: build your dashboard with the information supplied by your instruments.'}</p>
         <div class="offer-line"><span class="tiny-tag">PYNAV PRO</span><span class="price">{formatProPrice(lang)} <small>{fr ? 'à vie' : 'lifetime'}</small></span></div>
         <p class="requirement">{fr ? 'Achat unique, sans abonnement. Passerelle NMEA compatible requise. Utilisable avec ou sans pypilot.' : 'One-time purchase, no subscription. Requires a compatible NMEA gateway. Works with or without pypilot.'}</p>
-        <details class="feature-details"><summary>{fr ? 'Toutes les fonctions Pro' : 'All Pro features'} <span>+</span></summary><p>{fr ? 'Toutes les fonctions gratuites restent incluses.' : 'All free features remain included.'}</p><ul>{t.pricing.pro.items.map((item) => <li>{item}</li>)}</ul><Picture class="wind-detail" src={wind} formats={['avif', 'webp']} fallbackFormat="webp" widths={[240, 380]} sizes="180px" loading="lazy" alt={fr ? 'Instruments de vent apparent et réel dans PyNav' : 'Apparent and true wind instruments in PyNav'} /><a class="text-link" href={instrumentGuide}>{fr ? 'Connecter mes instruments' : 'Connect my instruments'} ↗</a></details>
-        <a class="text-link" href={compatibility}>{fr ? 'Vérifier mon installation' : 'Check my setup'} <span>↗</span></a>
-        <DownloadButtons {lang} badges placement="pricing-pro" />
+        <details class="feature-details"><summary>{fr ? 'Toutes les fonctions Pro' : 'All Pro features'} <span>+</span></summary><p>{fr ? 'Toutes les fonctions gratuites restent incluses.' : 'All free features remain included.'}</p><ul>{t.pricing.pro.items.map((item) => <li>{item}</li>)}</ul><a class="text-link" href={instrumentGuide}>{fr ? 'Connecter mes instruments' : 'Connect my instruments'} ↗</a></details>
+        <a class="text-link" id="compatibilite" href={compatibility}>{fr ? 'Vérifier mon installation' : 'Check my setup'} <span>↗</span></a>
         <p class="requirement">{t.pricing.note}</p>
       </div>
       <div class="feature-visual dashboard-visual">
@@ -98,14 +97,6 @@ const structuredData = [organization, {
       </div>
     </section>
 
-    <section class="compatibility" id="compatibilite">
-      <p class="eyebrow">{fr ? 'VOTRE INSTALLATION, ENSEMBLE' : 'YOUR SETUP, CONNECTED'}</p>
-      <h2>{fr ? 'Une application.' : 'One app.'}<br />{fr ? 'Le réseau de ' : 'Your boat’s '}<em>{fr ? 'votre bord.' : 'own network.'}</em></h2>
-      <p>{fr ? 'PyNav se connecte à votre équipement existant. Les données disponibles dépendent de vos capteurs et du format transmis par votre passerelle.' : 'PyNav connects to your existing equipment. Available data depends on your sensors and the format supplied by your gateway.'}</p>
-      <div class="protocols">{t.compat.protocols.map((protocol) => <span>{protocol}</span>)}</div>
-      <a class="text-link" href={compatibility}>{fr ? 'Voir les prérequis de connexion' : 'View connection requirements'} <span>↗</span></a>
-    </section>
-
     <section class="sea-break">
       <Picture src={sailing} formats={['avif', 'webp']} fallbackFormat="webp" widths={[720, 1080]} sizes="100vw" loading="lazy" alt={fr ? 'Un voilier sous voiles sur la mer bleue' : 'A sailboat under sail on blue water'} />
       <div><p class="eyebrow light">{fr ? 'LE PLAISIR DE NAVIGUER' : 'THE JOY OF SAILING'}</p><h2>{fr ? 'La mer devant vous.' : 'The sea ahead.'}<br /><em>{fr ? 'L’essentiel avec vous.' : 'The essentials with you.'}</em></h2></div>
@@ -113,7 +104,7 @@ const structuredData = [organization, {
 
     <section class="questions" id="faq">
       <div><p class="eyebrow">{fr ? 'AVANT D’EMBARQUER' : 'BEFORE YOU SET SAIL'}</p><h2>{fr ? 'Vos questions.' : 'Your questions.'}<br /><em>{fr ? 'Simplement.' : 'Simply answered.'}</em></h2><a class="text-link" href={pathFor(`${lang}/contact/`)}>{fr ? 'Écrivez-nous' : 'Write to us'} ↗</a></div>
-      <div class="question-list">{t.faq.items.map(({ q, a }) => <details><summary>{q}<span>+</span></summary><p>{a}</p></details>)}<CommunityFAQ {lang} /></div>
+      <div class="question-list">{t.faq.items.map(({ q, a }) => <details><summary>{q}<span>+</span></summary><p>{a}</p></details>)}</div>
     </section>
 
     <nav class="maritime-resources" aria-label={fr ? 'Pour aller plus loin' : 'Explore further'}>

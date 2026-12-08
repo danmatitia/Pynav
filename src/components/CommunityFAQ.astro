@@ -1,12 +1,21 @@
 ---
-const { lang } = Astro.props;
+const { lang, prominent = false } = Astro.props;
 const fr = lang === 'fr';
 const communities = [
   { name: 'Hisse et Oh', url: 'https://www.hisse-et-oh.com/sailing/pynav-telecommande-pypilot-et-centrale-nmea' },
   { name: 'OpenMarine', url: 'https://forum.openmarine.net/showthread.php?tid=6970' },
 ];
 ---
-<details>
+{prominent && <section class="community-band" aria-label={fr ? 'Discussions sur PyNav' : 'PyNav community discussions'}>
+  <div class="community-band-copy">
+    <p class="eyebrow">{fr ? 'DISCUTONS DE PYNAV' : 'TALKING ABOUT PYNAV'}</p>
+    <p>{fr ? 'Questions, essais et échanges entre plaisanciers.' : 'Questions, tests and conversations between boaters.'}</p>
+  </div>
+  <div class="community-band-links">
+    {communities.map(({ name, url }) => <a href={url}>{fr ? 'Discussions sur' : 'Discussions on'} <strong>{name}</strong><span aria-hidden="true">↗</span></a>)}
+  </div>
+</section>}
+{!prominent && <details>
   <summary>{fr ? 'Où trouver des discussions autour de PyNav ?' : 'Where can I find discussions about PyNav?'}</summary>
   <p>{fr
     ? 'Retrouvez les échanges et retours sur PyNav dans ces communautés nautiques spécialisées.'
@@ -18,4 +27,4 @@ const communities = [
       </li>
     ))}
   </ul>
-</details>
+</details>}
