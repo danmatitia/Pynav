@@ -205,3 +205,6 @@ main > .section h1 { font-family: var(--display); font-weight: 500; font-size: c
 .maritime-home .sea-break { display: grid; place-items: center; text-align: center; }
 .maritime-home .sea-break > div { position: relative; width: 100%; margin: 0 auto; padding: 48px 24px; }
 .maritime-home .sea-break h2 { margin: 0; }
+
+.maritime-home .hero h1.hero-title-description { font-size: clamp(32px, 3.8vw, 52px); line-height: 1.22; letter-spacing: -1.8px; }
+@media (max-width: 760px) { .maritime-home .hero h1.hero-title-description { font-size: clamp(29px, 7vw, 42px); letter-spacing: -1px; } }
