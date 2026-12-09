@@ -7,32 +7,30 @@ description: "Trouvez le bon contrôle selon le symptôme : pilote introuvable, 
 related: ["pypilot", "repeater", "boat-network"]
 ---
 
-## Commencez par le symptôme
+## Avant les vérifications
 
-Gardez le pilote en veille pendant les vérifications. Modifiez un seul réglage à la fois pour identifier ce qui change.
+- Gardez le pilote **en veille**.
+- Modifiez **un seul réglage à la fois**.
 
-| Ce que vous observez | Ce qu’il faut vérifier |
-|---|---|
-| pypilot reste introuvable | Le téléphone doit pouvoir atteindre le calculateur. Vérifiez le Wi-Fi, l’hôte et le port de la connexion pypilot. Si son interface Web est activée, essayez de l’ouvrir depuis ce même téléphone. |
-| Tous les cadrans NMEA sont vides | Vérifiez la connexion NMEA : source allumée, format de sortie, TCP/UDP et port. Une connexion pypilot réussie ne valide pas cette connexion distincte. |
-| Un seul cadran est vide | Vérifiez que le capteur fournit la mesure et que la passerelle la transmet dans le format choisi. |
-| Une valeur semble incorrecte | Comparez le même type de mesure et les mêmes unités sur les deux écrans. |
-| Les valeurs se figent en vous déplaçant | Revenez près du point d’accès. Si elles reprennent, vérifiez la couverture Wi-Fi à votre place habituelle. |
-| La connexion fonctionnait avant un changement de réseau | Retrouvez l’adresse actuelle de l’équipement dans le routeur, puis mettez à jour l’hôte dans PyNav si nécessaire. |
+## Choisissez votre symptôme
 
-## Le Wi-Fi est connecté, mais aucun appareil ne répond
+- **pypilot introuvable** : vérifiez le Wi-Fi, l’hôte et le port. Si l’interface Web du pilote est activée, essayez de l’ouvrir depuis ce téléphone.
+- **Tous les cadrans NMEA vides** : vérifiez l’alimentation de la source, le format, TCP/UDP, l’adresse et le port. La connexion pypilot et la connexion NMEA sont distinctes.
+- **Un seul cadran vide** : vérifiez que le capteur fournit la mesure et que la passerelle la transmet dans le format choisi.
+- **Valeur incorrecte** : comparez la même mesure et la même unité sur les deux écrans.
+- **Valeurs figées en vous déplaçant** : rapprochez-vous du point d’accès ; si elles reprennent, vérifiez la couverture Wi-Fi.
+- **Panne après changement de réseau** : retrouvez l’adresse actuelle de l’équipement dans le routeur ; corrigez l’hôte dans PyNav si nécessaire.
 
-Un réseau invité peut isoler les appareils entre eux. Vérifiez que le réseau du bord permet leurs communications. Sur iPhone ou iPad, contrôlez également l’autorisation **Réseau local** de PyNav lorsqu’elle a été demandée.
+## Wi-Fi connecté, mais aucun appareil ne répond
 
-Pour revoir l’organisation des équipements, utilisez le guide [Un seul réseau pour tout connecter](../../blog/reseau-bord-pypilot-passerelle-pynav/).
+- Évitez un réseau invité qui isole les appareils ; autorisez leurs communications sur le réseau du bord.
+- Sur iPhone/iPad, vérifiez l’autorisation **Réseau local** de PyNav lorsqu’elle a été demandée.
+- Pour organiser les connexions : [Un seul réseau pour tout connecter](../../blog/reseau-bord-pypilot-passerelle-pynav/).
 
-## Le problème persiste
+## Informations à joindre au support
 
-Préparez ces informations avant de demander de l’aide :
-
-- version de PyNav et système du téléphone ;
-- type d’installation pypilot ou modèle et firmware de la passerelle ;
-- connexion concernée et paramètres utilisés, sans mot de passe ;
-- capture du symptôme et résultat des vérifications ci-dessus.
-
-Consultez le [manuel pypilot](https://pypilot.org/doc/pypilot_user_manual/) pour les problèmes propres au pilote. Pour une passerelle, utilisez la documentation de son fabricant ; le [support NavLink2](https://digitalyacht.support/product/navlink2/) donne un exemple de vérification des connexions NMEA sur mobile.
+- Version de PyNav et système du téléphone.
+- Installation pypilot ou modèle et firmware de la passerelle.
+- Connexion concernée et paramètres, **sans mot de passe**.
+- Capture du problème et vérifications déjà effectuées.
+- Références utiles : [manuel pypilot](https://pypilot.org/doc/pypilot_user_manual/) et documentation du fabricant de la passerelle, par exemple [NavLink2](https://digitalyacht.support/product/navlink2/).

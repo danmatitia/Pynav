@@ -7,27 +7,30 @@ description: "Troubleshoot a missing pilot, empty dashboard or interrupted conne
 related: ["pypilot", "repeater", "boat-network"]
 ---
 
-## Start with the symptom
+## Before checking
 
-Keep the pilot in standby while checking. Change one setting at a time.
+- Keep the pilot **in standby**.
+- Change **one setting at a time**.
 
-| Symptom | Check |
-|---|---|
-| pypilot cannot be found | Check Wi-Fi access to the pilot computer, then the host and port of the pypilot connection. If its web interface is enabled, try opening it from the same phone. |
-| Every NMEA gauge is empty | Check source power, output format, TCP/UDP transport and port. A working pypilot connection does not validate the separate NMEA connection. |
-| One gauge is empty | Check that the sensor supplies that reading and the gateway forwards it in the selected format. |
-| A reading looks wrong | Compare the same measurement and units on both displays. |
-| Readings freeze when you move | Return near the access point. If updates resume, check coverage where you normally use the app. |
-| A connection fails after changing networks | Find the equipment’s current address in the router and update the host in PyNav if needed. |
+## Choose your symptom
 
-## Wi-Fi is connected but devices do not respond
+- **pypilot not found**: check Wi-Fi, host and port. If the pilot’s web interface is enabled, try opening it from the same phone.
+- **All NMEA gauges empty**: check source power, format, TCP/UDP, address and port. The pypilot and NMEA connections are separate.
+- **One gauge empty**: check that the sensor supplies that reading and the gateway forwards it in the chosen format.
+- **Wrong value**: compare the same measurement and unit on both displays.
+- **Readings freeze as you move**: return near the access point; if updates resume, check Wi-Fi coverage.
+- **Failure after changing networks**: find the equipment’s current address in the router; update the PyNav host if needed.
 
-A guest network may isolate devices. Check that the onboard network allows communication between them. On iPhone or iPad, also check PyNav’s **Local Network** permission when requested.
+## Wi-Fi connected, but devices do not respond
 
-For the network layout, use [One network to connect everything](../../blog/boat-network-pypilot-gateway-pynav/).
+- Avoid a guest network that isolates devices; allow communication on the onboard network.
+- On iPhone/iPad, check PyNav’s **Local Network** permission when requested.
+- For the network layout: [One network to connect everything](../../blog/boat-network-pypilot-gateway-pynav/).
 
-## If the issue remains
+## What to send support
 
-Prepare your PyNav and phone system versions, pypilot installation or gateway model and firmware, the connection settings without passwords, and a screenshot of the symptom. Include the checks you have already tried.
-
-Use the [pypilot manual](https://pypilot.org/doc/pypilot_user_manual/) for pilot-specific issues and your gateway manufacturer’s documentation for NMEA connectivity. The [NavLink2 support page](https://digitalyacht.support/product/navlink2/) provides one example of mobile NMEA checks.
+- PyNav version and phone operating system.
+- pypilot installation or gateway model and firmware.
+- Affected connection and settings, **without passwords**.
+- Screenshot and checks already performed.
+- Useful references: [pypilot manual](https://pypilot.org/doc/pypilot_user_manual/) and gateway manufacturer documentation, such as [NavLink2](https://digitalyacht.support/product/navlink2/).
