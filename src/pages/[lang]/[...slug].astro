@@ -42,6 +42,11 @@ const compatibilityHub = !entry && section === 'compatibility';
 const compatibilityLinks = compatibilityHub ? (await getEditorial()).filter((item) => item.entry.data.lang === lang) : [];
 const compatibilityPath = (key: string) => pathFor(compatibilityLinks.find((item) => item.entry.data.key === key)!.path);
 const guideHub = !entry && section === 'docs';
+const guidePage = section === 'docs';
+const guideEntries = guidePage ? (await getEditorial()).filter((item) => item.entry.data.lang === lang) : [];
+const guideSequence = guideEntries.filter((item) => item.section === 'docs').sort((a, b) => ['start', 'pypilot', 'repeater', 'connect'].indexOf(a.entry.data.key) - ['start', 'pypilot', 'repeater', 'connect'].indexOf(b.entry.data.key));
+const guideIndex = guideSequence.findIndex((item) => item.entry.data.key === entry?.data.key);
+const nextGuide = guideIndex >= 0 ? guideSequence[guideIndex + 1] : undefined;
 const featuredKey = !entry && section === 'blog' && fr ? 'instruments-phone' : undefined;
 const sectionTitle = sections[lang][section][1];
 const title = entry?.data.title ?? sectionTitle;
@@ -73,7 +78,18 @@ if (entry?.data.steps) structuredData.push({
 });
 ---
 <BaseLayout {lang} title={`${title} | PyNav`} {description} {translations} {structuredData}>
-  <article class="section container">
+  {guidePage && <header class="guide-banner container"><p class="page-eyebrow">PYNAV · {fr ? 'MODE D’EMPLOI' : 'USER GUIDE'}</p><p class="guide-banner-title">{fr ? 'À bord, simplement.' : 'Simple steps. Ready for the boat.'}</p><p>{fr ? 'Connectez votre pilote, affichez vos instruments et trouvez une réponse à chaque étape.' : 'Connect your pilot, display your instruments and get help at every step.'}</p></header>}
+  <div class:list={['guide-page-wrapper', { 'guide-workspace container': guidePage }]}>
+  {guidePage && <aside class="guide-sidebar">
+    <details open><summary>{fr ? 'Parcourir les guides' : 'Browse the guides'}</summary>
+      <nav aria-label={fr ? 'Sujets des guides' : 'Guide topics'}>
+        <a class:list={['guide-overview', { 'is-current': guideHub }]} href={pathFor(sectionPath(lang, 'docs'))} aria-current={guideHub ? 'page' : undefined}>{fr ? 'Tous les guides' : 'All guides'}</a>
+        {guideGroups.map((group) => <div class="guide-sidebar-group"><p>{group[lang]}</p>{group.keys.map((key) => guideEntries.find((item) => item.entry.data.key === key)).filter(Boolean).map((item) => <a class:list={{ 'is-current': item.entry.data.key === entry?.data.key }} href={pathFor(item.path)} aria-current={item.entry.data.key === entry?.data.key ? 'page' : undefined}>{item.entry.data.title}</a>)}</div>)}
+      </nav>
+    </details>
+    <a class="guide-support" href={pathFor(`${lang}/contact/`)}>{fr ? 'Besoin d’un coup de main ?' : 'Need a hand?'} ↗</a>
+  </aside>}
+  <article class:list={['section', { container: !guidePage, 'guide-article': guidePage }]}>
     <PageIntro {title} {description} eyebrow={entry ? sectionTitle : section === 'docs' ? (fr ? 'Bien commencer' : 'Get started') : section === 'compatibility' ? (fr ? 'Votre installation' : 'Your setup') : (fr ? 'Lire et découvrir' : 'Read and discover')}>
     <nav aria-label={fr ? 'Fil d’Ariane' : 'Breadcrumb'}>
       {crumbs.map(({ name, path }, index) => index === crumbs.length - 1
@@ -86,7 +102,7 @@ if (entry?.data.steps) structuredData.push({
       unverified: fr ? 'Compatibilité à vérifier' : 'Compatibility unverified',
       tested: fr ? 'Configuration testée' : 'Tested setup',
     }[entry.data.status]}</strong></p>}
-    {Content && <div class="editorial-body"><Content /></div>}
+    {Content && <div class:list={['editorial-body', { 'guide-steps': guidePage }]}><Content /></div>}
     {entry?.data.steps && <ol>{entry.data.steps.map(({ name, text }) =>
       <li><strong>{name}</strong><p>{text}</p></li>)}</ol>}
     {entry && <div class="editorial-downloads"><DownloadButtons {lang} /></div>}
@@ -157,5 +173,36 @@ if (entry?.data.steps) structuredData.push({
       <ul>{links.map(({ entry, path }) => <li><a href={pathFor(path)}>{entry.data.title}</a></li>)}</ul>
     </section>}
     {!entry && <DownloadButtons {lang} />}
+    {guidePage && nextGuide && <a class="guide-next" href={pathFor(nextGuide.path)}><span>{fr ? 'Guide suivant' : 'Next guide'}</span><strong>{nextGuide.entry.data.title} →</strong></a>}
   </article>
+  </div>
 </BaseLayout>
+<script>
+  if (window.matchMedia('(max-width: 760px)').matches) {
+    document.querySelectorAll<HTMLDetailsElement>('.guide-sidebar > details').forEach((menu) => { menu.open = false; });
+  }
+  document.querySelectorAll('.guide-steps').forEach((body) => {
+    const nodes = Array.from(body.childNodes);
+    let panel: HTMLDetailsElement | undefined;
+    let content: HTMLDivElement | undefined;
+    let index = 0;
+    nodes.forEach((node) => {
+      if (node instanceof HTMLElement && node.tagName === 'H2') {
+        panel = document.createElement('details');
+        panel.className = 'guide-step';
+        panel.open = index === 0;
+        const summary = document.createElement('summary');
+        const number = document.createElement('span');
+        number.className = 'guide-step-number';
+        number.textContent = String(++index).padStart(2, '0');
+        summary.append(number, node);
+        content = document.createElement('div');
+        content.className = 'guide-step-content';
+        panel.append(summary, content);
+        body.append(panel);
+      } else if (content) {
+        content.append(node);
+      }
+    });
+  });
+</script>
