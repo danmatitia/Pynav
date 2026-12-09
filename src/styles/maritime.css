@@ -336,3 +336,23 @@ main > .section h1 { font-family: var(--display); font-weight: 500; font-size: c
 .site-page .back-to-top { position: fixed; right: 24px; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 30; display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0; cursor: pointer; box-shadow: 0 4px 16px #203f5020; }
 .site-page .back-to-top[hidden] { display: none; }
 @media (max-width: 760px) { .site-page .back-to-top { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); } }
+
+/* Deux vraies captures, avec des proportions adaptées à chaque appareil. */
+.maritime-home .dashboard-visual { padding: 48px 6%; }
+.maritime-home .dashboard-devices { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(0, .85fr); align-items: end; gap: 22px; width: 100%; max-width: 620px; }
+.maritime-home .dashboard-device { margin: 0; min-width: 0; }
+.maritime-home .tablet-frame { overflow: hidden; width: 100%; border: 8px solid #24404a; border-radius: 24px; background: #24404a; box-shadow: 0 18px 30px #24404a20; }
+.maritime-home .tablet-frame picture { display: contents; }
+.maritime-home .tablet-frame img { display: block; width: 100%; height: auto; }
+.maritime-home .dashboard-devices .feature-phone { width: 100%; height: auto; aspect-ratio: auto; border: 6px solid #24404a; border-radius: 24px; transform: none; box-shadow: 0 15px 25px #24404a20; }
+.maritime-home .dashboard-devices .feature-phone img { display: block; width: 100%; height: auto; object-fit: contain; }
+.maritime-home .dashboard-device figcaption { margin-top: 20px; font-size: 11px; line-height: 1.6; color: #355561; text-align: left; }
+.maritime-home .dashboard-device--phone { padding-bottom: 4px; }
+.maritime-home .dashboard-visual .visual-label { text-align: center; }
+@media (max-width:760px) {
+  .maritime-home .dashboard-visual { min-height: 0; padding: 36px 6% 40px; }
+  .maritime-home .dashboard-devices { gap: 14px; max-width: 540px; }
+  .maritime-home .tablet-frame { border-width: 5px; border-radius: 17px; }
+  .maritime-home .dashboard-devices .feature-phone { border-width: 4px; border-radius: 17px; }
+  .maritime-home .dashboard-device figcaption { font-size: 10px; margin-top: 14px; }
+}
