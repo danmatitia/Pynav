@@ -17,8 +17,8 @@ const links = [
 <header class="maritime-header">
   <a class="brand" href={home}><Image src={icon} width={34} height={34} loading="eager" alt="" /><span>PyNav<span class="brand-dot">.</span></span></a>
   <nav class="maritime-navigation" aria-label={t.nav.main}>{links.map(({ href, label }) => <a {href}>{label}</a>)}</nav>
-  <div class="header-right"><LanguageSwitcher {lang} {translations} /><a class="header-download" href={`${home}#telecharger`}>{fr ? 'Télécharger' : 'Download'} <span>↗</span></a></div>
-  <details class="maritime-mobile-menu"><summary>{t.nav.menu} <span aria-hidden="true">☰</span></summary><nav aria-label={t.nav.main}>{links.map(({ href, label }) => <a {href}>{label}</a>)}<a href={pathFor(`${lang}/contact/`)}>{fr ? 'Aide et contact' : 'Help and contact'}</a><a href={`${home}#telecharger`}>{fr ? 'Télécharger PyNav' : 'Download PyNav'}</a></nav></details>
+  <div class="header-right"><LanguageSwitcher {lang} {translations} /><a class="header-download" href={`${home}#telecharger`}>{fr ? 'Commencez gratuitement' : 'Start for free'} <span>↗</span></a></div>
+  <details class="maritime-mobile-menu"><summary>{t.nav.menu} <span aria-hidden="true">☰</span></summary><nav aria-label={t.nav.main}>{links.map(({ href, label }) => <a {href}>{label}</a>)}<a href={pathFor(`${lang}/contact/`)}>{fr ? 'Aide et contact' : 'Help and contact'}</a><a class="mobile-start" href={`${home}#telecharger`}>{fr ? 'Commencez gratuitement' : 'Start for free'}</a></nav></details>
 </header>
 <script>
   document.querySelectorAll<HTMLDetailsElement>('.maritime-mobile-menu').forEach((menu) => {
