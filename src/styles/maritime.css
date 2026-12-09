@@ -216,3 +216,11 @@ main > .section h1 { font-family: var(--display); font-weight: 500; font-size: c
   .maritime-header .maritime-navigation { margin-left: 0; justify-content: center; }
   .maritime-header .header-right { justify-self: end; }
 }
+
+/* Une accroche plus légère, avec deux niveaux de lecture. */
+.maritime-home .hero h1.hero-title-description { max-width: 580px; font-size: clamp(29px, 3vw, 40px); line-height: 1.28; letter-spacing: -1.1px; font-weight: 400; margin-bottom: 30px; text-wrap: balance; }
+.maritime-home .hero h1.hero-title-description em { display: block; margin-top: 20px; font-size: .73em; line-height: 1.4; letter-spacing: -.3px; }
+@media (max-width: 760px) {
+  .maritime-home .hero h1.hero-title-description { max-width: 440px; margin-inline: auto; font-size: clamp(26px, 6.3vw, 34px); letter-spacing: -.7px; }
+  .maritime-home .hero h1.hero-title-description em { margin-top: 16px; }
+}
