@@ -30,5 +30,23 @@ const appleIcon = await getImage({ src: icon, width: 180, height: 180, format: '
     <Header {lang} {translations} />
     <main id="contenu"><slot /></main>
     <Footer {lang} />
+    <button class="back-to-top" type="button" aria-label={lang === 'fr' ? 'Revenir en haut de la page' : 'Back to top'} title={lang === 'fr' ? 'Revenir en haut' : 'Back to top'} hidden>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+    </button>
   </body>
 </html>
+
+<script>
+  const backToTop = document.querySelector<HTMLButtonElement>('.back-to-top');
+  if (backToTop) {
+    const updateVisibility = () => { backToTop.hidden = window.scrollY < 400; };
+    window.addEventListener('scroll', updateVisibility, { passive: true });
+    window.addEventListener('pageshow', updateVisibility);
+    updateVisibility();
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+      const target = document.querySelector<HTMLElement>('.brand');
+      target?.focus({ preventScroll: true });
+    });
+  }
+</script>

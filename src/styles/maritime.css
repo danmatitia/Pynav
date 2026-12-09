@@ -332,3 +332,7 @@ main > .section h1 { font-family: var(--display); font-weight: 500; font-size: c
 .site-page .guide-sidebar nav a { border-radius: 12px; }
 .site-page .guide-sidebar nav a.is-current { background: #e0eff9; border-left-color: #8cbeda; }
 .maritime-mobile-menu > summary { border-radius: 999px; }
+
+.site-page .back-to-top { position: fixed; right: 24px; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 30; display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0; cursor: pointer; box-shadow: 0 4px 16px #203f5020; }
+.site-page .back-to-top[hidden] { display: none; }
+@media (max-width: 760px) { .site-page .back-to-top { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); } }
