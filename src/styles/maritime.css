@@ -208,3 +208,11 @@ main > .section h1 { font-family: var(--display); font-weight: 500; font-size: c
 
 .maritime-home .hero h1.hero-title-description { font-size: clamp(32px, 3.8vw, 52px); line-height: 1.22; letter-spacing: -1.8px; }
 @media (max-width: 760px) { .maritime-home .hero h1.hero-title-description { font-size: clamp(29px, 7vw, 42px); letter-spacing: -1px; } }
+
+/* Le menu reste au centre, indépendamment de la largeur du logo et des actions. */
+@media (min-width: 981px) {
+  .maritime-header { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+  .maritime-header .brand { justify-self: start; }
+  .maritime-header .maritime-navigation { margin-left: 0; justify-content: center; }
+  .maritime-header .header-right { justify-self: end; }
+}
