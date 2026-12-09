@@ -356,3 +356,9 @@ main > .section h1 { font-family: var(--display); font-weight: 500; font-size: c
   .maritime-home .dashboard-devices .feature-phone { border-width: 4px; border-radius: 17px; }
   .maritime-home .dashboard-device figcaption { font-size: 10px; margin-top: 14px; }
 }
+
+.page-content .privacy-page .editorial-body { max-width: 850px; margin-inline: auto; overflow-wrap: anywhere; }
+.page-content .privacy-page .editorial-body h2 { font-size: 23px; margin-top: 40px; }
+.page-content .privacy-page .editorial-body h3 { font-size: 18px; }
+.page-content .privacy-page .editorial-body li { margin-block: 8px; }
+.privacy-language-note { padding: 18px; background: #e4f1fa; border-radius: 12px; }

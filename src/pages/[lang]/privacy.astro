@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import policy from '../../assets/legal/privacy-fr.html?raw';
+import { pathFor } from '../../config/paths';
+export function getStaticPaths() { return ['fr', 'en'].map((lang) => ({ params: { lang } })); }
+const lang = Astro.params.lang as 'fr' | 'en';
+const fr = lang === 'fr';
+const title = fr ? 'Confidentialité de l’application' : 'App privacy policy';
+const description = fr ? 'Politique de confidentialité de PyNav, publiée par CL Consulting SASU.' : 'PyNav privacy policy published by CL Consulting SASU. Policy text in French.';
+const translations = { fr: 'fr/privacy/', en: 'en/privacy/' };
+---
+<BaseLayout {lang} title={`${title} | PyNav`} {description} {translations}>
+  <article class="section container privacy-page">
+    <PageIntro {title} {description} eyebrow={fr ? 'Vos données' : 'Your data'}>
+      <a href={pathFor(`${lang}/`)}>{fr ? '← Retour à l’accueil' : '← Back to home'}</a>
+    </PageIntro>
+    {!fr && <p class="privacy-language-note">The policy below is the original French version published by CL Consulting SASU.</p>}
+    <div class="editorial-body" lang="fr" set:html={policy} />
+    <p><a class="btn" href={pathFor(`${lang}/`)}>{fr ? 'Retour à l’accueil' : 'Back to home'}</a></p>
+  </article>
+</BaseLayout>
