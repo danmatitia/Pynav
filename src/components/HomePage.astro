@@ -4,6 +4,7 @@ import cockpit from '../assets/marine/cockpit.webp';
 import sailing from '../assets/marine/sailing.webp';
 import autopilot from '../assets/app-store/autopilot.webp';
 import dashboard from '../assets/app-store/dashboard.webp';
+import wind from '../assets/app-store/wind.webp';
 import ipadDashboard from '../assets/app-store/ipad-dashboard.webp';
 import { site } from '../config/site';
 import { formatProPrice } from '../config/pricing.mjs';
@@ -93,7 +94,7 @@ const structuredData = [organization, {
             <figcaption>{fr ? 'Une vue d’ensemble sur iPad.' : 'The bigger picture on iPad.'}</figcaption>
           </figure>
           <figure class="dashboard-device dashboard-device--phone">
-            <div class="feature-phone"><Picture src={dashboard} formats={['avif', 'webp']} fallbackFormat="webp" widths={[240, 380, 560]} sizes="(max-width:760px) 25vw, 12vw" loading="lazy" alt={fr ? 'Les cadrans du dashboard NMEA de PyNav sur iPhone' : 'PyNav NMEA dashboard gauges on iPhone'} /></div>
+            <div class="feature-phone"><Picture src={wind} formats={['avif', 'webp']} fallbackFormat="webp" widths={[240, 380, 560]} sizes="(max-width:760px) 25vw, 12vw" loading="lazy" alt={fr ? 'Vraie capture de l’écran Vent de PyNav sur iPhone : rose du vent et graphique' : 'Actual PyNav Wind screen on iPhone: wind rose and chart'} /></div>
             <figcaption>{fr ? 'À portée de main sur iPhone.' : 'Close at hand on iPhone.'}</figcaption>
           </figure>
         </div>
