@@ -99,8 +99,8 @@ const structuredData = [organization, {
     </section>
 
     <section class="questions" id="faq">
-      <div><p class="eyebrow">{fr ? 'AVANT D’EMBARQUER' : 'BEFORE YOU SET SAIL'}</p><h2>{fr ? 'Vos questions.' : 'Your questions.'}<br /><em>{fr ? 'Simplement.' : 'Simply answered.'}</em></h2><a class="text-link" href={pathFor(`${lang}/contact/`)}>{fr ? 'Écrivez-nous' : 'Write to us'} ↗</a></div>
-      <div class="question-list">{t.faq.items.map(({ q, a }) => <details><summary>{q}<span>+</span></summary><p>{a}</p></details>)}</div>
+      <div><p class="eyebrow">{fr ? 'AVANT D’EMBARQUER' : 'BEFORE YOU SET SAIL'}</p><h2>{fr ? 'Vos questions.' : 'Your questions.'}<br /><em>{fr ? 'Simplement.' : 'Simply answered.'}</em></h2><a class="text-link" href={pathFor(`${lang}/faq/`)}>{fr ? 'Voir toutes les questions' : 'View all questions'} ↗</a></div>
+      <div class="question-list">{t.faq.items.slice(0, 3).map(({ q, a }) => <details><summary>{q}<span>+</span></summary><p>{a}</p></details>)}</div>
     </section>
 
 
