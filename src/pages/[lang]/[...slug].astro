@@ -90,13 +90,7 @@ if (entry?.data.steps) structuredData.push({
     <a class="guide-support" href={pathFor(`${lang}/contact/`)}>{fr ? 'Besoin d’un coup de main ?' : 'Need a hand?'} ↗</a>
   </aside>}
   <article aria-live={guidePage ? 'polite' : undefined} aria-atomic={guidePage ? 'false' : undefined} class:list={['section', { container: !guidePage, 'guide-article': guidePage }]}>
-    <PageIntro {title} {description} eyebrow={entry ? sectionTitle : section === 'docs' ? (fr ? 'Bien commencer' : 'Get started') : section === 'compatibility' ? (fr ? 'Votre installation' : 'Your setup') : (fr ? 'Lire et découvrir' : 'Read and discover')}>
-    <nav aria-label={fr ? 'Fil d’Ariane' : 'Breadcrumb'}>
-      {crumbs.map(({ name, path }, index) => index === crumbs.length - 1
-        ? <span aria-current="page">{name}</span>
-        : <><a href={pathFor(path)}>{name}</a> / </>)}
-    </nav>
-    </PageIntro>
+    <PageIntro {title} {description} />
     {entry?.collection === 'compatibility' && <p><strong>{{
       protocol: fr ? 'Périmètre protocolaire' : 'Protocol scope',
       unverified: fr ? 'Compatibilité à vérifier' : 'Compatibility unverified',
