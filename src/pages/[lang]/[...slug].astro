@@ -42,7 +42,7 @@ const compatibilityHub = !entry && section === 'compatibility';
 const compatibilityLinks = compatibilityHub ? (await getEditorial()).filter((item) => item.entry.data.lang === lang) : [];
 const compatibilityPath = (key: string) => pathFor(compatibilityLinks.find((item) => item.entry.data.key === key)!.path);
 const guideHub = !entry && section === 'docs';
-const guidePage = section === 'docs';
+const guidePage = section === 'docs' || Boolean(entry && guideGroups.some((group) => group.keys.includes(entry.data.key)));
 const guideEntries = guidePage ? (await getEditorial()).filter((item) => item.entry.data.lang === lang) : [];
 const guideSequence = guideEntries.filter((item) => item.section === 'docs').sort((a, b) => ['start', 'pypilot', 'repeater', 'connect'].indexOf(a.entry.data.key) - ['start', 'pypilot', 'repeater', 'connect'].indexOf(b.entry.data.key));
 const guideIndex = guideSequence.findIndex((item) => item.entry.data.key === entry?.data.key);
@@ -89,7 +89,7 @@ if (entry?.data.steps) structuredData.push({
     </details>
     <a class="guide-support" href={pathFor(`${lang}/contact/`)}>{fr ? 'Besoin d’un coup de main ?' : 'Need a hand?'} ↗</a>
   </aside>}
-  <article class:list={['section', { container: !guidePage, 'guide-article': guidePage }]}>
+  <article aria-live={guidePage ? 'polite' : undefined} aria-atomic={guidePage ? 'false' : undefined} class:list={['section', { container: !guidePage, 'guide-article': guidePage }]}>
     <PageIntro {title} {description} eyebrow={entry ? sectionTitle : section === 'docs' ? (fr ? 'Bien commencer' : 'Get started') : section === 'compatibility' ? (fr ? 'Votre installation' : 'Your setup') : (fr ? 'Lire et découvrir' : 'Read and discover')}>
     <nav aria-label={fr ? 'Fil d’Ariane' : 'Breadcrumb'}>
       {crumbs.map(({ name, path }, index) => index === crumbs.length - 1
@@ -181,7 +181,9 @@ if (entry?.data.steps) structuredData.push({
   if (window.matchMedia('(max-width: 760px)').matches) {
     document.querySelectorAll<HTMLDetailsElement>('.guide-sidebar > details').forEach((menu) => { menu.open = false; });
   }
-  document.querySelectorAll('.guide-steps').forEach((body) => {
+  function prepareSteps(root: ParentNode) {
+  root.querySelectorAll<HTMLElement>('.guide-steps:not([data-prepared])').forEach((body) => {
+    body.dataset.prepared = 'true';
     const nodes = Array.from(body.childNodes);
     let panel: HTMLDetailsElement | undefined;
     let content: HTMLDivElement | undefined;
@@ -205,4 +207,69 @@ if (entry?.data.steps) structuredData.push({
       }
     });
   });
+  }
+  prepareSteps(document);
+
+  const workspace = document.querySelector<HTMLElement>('.guide-workspace');
+  if (workspace) {
+    const topicPaths = new Set(Array.from(workspace.querySelectorAll<HTMLAnchorElement>('.guide-sidebar nav a')).map((link) => new URL(link.href).pathname));
+    let pending: AbortController | undefined;
+    async function showGuide(url: URL, addHistory: boolean) {
+      pending?.abort();
+      const request = new AbortController();
+      pending = request;
+      const currentArticle = workspace!.querySelector<HTMLElement>('.guide-article');
+      currentArticle?.setAttribute('aria-busy', 'true');
+      try {
+        const response = await fetch(url.href, { signal: request.signal });
+        if (!response.ok) throw new Error('Guide unavailable');
+        const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+        const nextArticle = page.querySelector<HTMLElement>('.guide-article');
+        if (!nextArticle || request.signal.aborted) throw new Error('Missing guide');
+        if (addHistory) history.pushState({ guide: true }, '', url.href);
+        currentArticle!.replaceWith(document.importNode(nextArticle, true));
+        prepareSteps(workspace!);
+        workspace!.querySelectorAll<HTMLAnchorElement>('.guide-sidebar nav a').forEach((link) => {
+          const selected = new URL(link.href).pathname === url.pathname;
+          link.classList.toggle('is-current', selected);
+          if (selected) link.setAttribute('aria-current', 'page');
+          else link.removeAttribute('aria-current');
+        });
+        document.title = page.title;
+        const metadata = 'meta[name="description"], meta[name="robots"], meta[property^="og:"], meta[name^="twitter:"], link[rel="canonical"], link[rel="alternate"][hreflang], script[type="application/ld+json"]';
+        document.head.querySelectorAll(metadata).forEach((item) => item.remove());
+        page.head.querySelectorAll(metadata).forEach((item) => document.head.append(document.importNode(item, true)));
+        const switcher = page.querySelector('.lang-switcher');
+        if (switcher) document.querySelector('.lang-switcher')?.replaceWith(document.importNode(switcher, true));
+        if (window.matchMedia('(max-width: 760px)').matches) {
+          const menu = workspace!.querySelector<HTMLDetailsElement>('.guide-sidebar > details');
+          if (menu) menu.open = false;
+        }
+        const heading = workspace!.querySelector<HTMLElement>('.guide-article h1');
+        if (heading) {
+          heading.tabIndex = -1;
+          heading.focus({ preventScroll: true });
+          const top = heading.getBoundingClientRect().top;
+          if (top < 0 || top > window.innerHeight * .65) heading.scrollIntoView({ block: 'start', behavior: 'instant' });
+        }
+      } catch (error) {
+        if (!request.signal.aborted) window.location.assign(url.href);
+      } finally {
+        if (!request.signal.aborted) workspace!.querySelector('.guide-article')?.removeAttribute('aria-busy');
+      }
+    }
+    workspace.addEventListener('click', (event) => {
+      if (!(event instanceof MouseEvent) || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href]') : null;
+      if (!link || link.target || link.hasAttribute('download')) return;
+      const url = new URL(link.href);
+      if (url.origin !== location.origin || !topicPaths.has(url.pathname) || url.hash) return;
+      event.preventDefault();
+      if (url.pathname !== location.pathname) void showGuide(url, true);
+    });
+    window.addEventListener('popstate', () => {
+      if (topicPaths.has(location.pathname)) void showGuide(new URL(location.href), false);
+      else window.location.reload();
+    });
+  }
 </script>
