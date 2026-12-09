@@ -10,6 +10,7 @@ const t = getText(lang);
   <a class="footer-brand" href={pathFor(`${lang}/`)}>PyNav.</a>
   <p>{fr ? 'Pensée pour naviguer.' : 'Designed for life on board.'}<br />{fr ? 'Éditée par' : 'Published by'} {site.publisher}.</p>
   <nav aria-label={fr ? 'Aide et éditeur' : 'Help and publisher'}>
+    <a href={pathFor(`${lang}/faq/`)}>FAQ ↗</a>
     <a href={pathFor(`${lang}/contact/`)}>{fr ? 'Aide et contact' : 'Help and contact'} ↗</a>
     <a href={pathFor(fr ? 'fr/guides/connecter-pynav-bateau/' : 'en/guides/connect-pynav-boat/')}>{fr ? 'Aide à la connexion' : 'Connection help'} ↗</a>
     <a href={site.appPrivacy}>{fr ? 'Confidentialité de l’application' : 'App privacy policy (French)'} ↗</a>

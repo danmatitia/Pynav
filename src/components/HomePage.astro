@@ -96,10 +96,7 @@ const structuredData = [organization, {
       <div><p class="eyebrow light">{fr ? 'LE PLAISIR DE NAVIGUER' : 'THE JOY OF SAILING'}</p><h2>{fr ? 'La mer devant vous.' : 'The sea ahead.'}<br /><em>{fr ? 'L’essentiel avec vous.' : 'The essentials with you.'}</em></h2></div>
     </section>
 
-    <section class="questions" id="faq">
-      <div><p class="eyebrow">{fr ? 'AVANT D’EMBARQUER' : 'BEFORE YOU SET SAIL'}</p><h2>{fr ? 'Vos questions.' : 'Your questions.'}<br /><em>{fr ? 'Simplement.' : 'Simply answered.'}</em></h2><a class="text-link" href={pathFor(`${lang}/faq/`)}>{fr ? 'Voir toutes les questions' : 'View all questions'} ↗</a></div>
-      <div class="question-list">{t.faq.items.slice(0, 3).map(({ q, a }) => <details><summary>{q}<span>+</span></summary><p>{a}</p></details>)}</div>
-    </section>
+
 
 
 
