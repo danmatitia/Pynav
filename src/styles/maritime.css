@@ -200,3 +200,8 @@ main > .section h1 { font-family: var(--display); font-weight: 500; font-size: c
   .page-content .contact-page > .grid > aside.card { padding: 25px; }
   .page-content .faq summary { font-size: 14px; padding: 22px 0; }
 }
+
+/* Centrer le message dans la photo, sur tous les écrans. */
+.maritime-home .sea-break { display: grid; place-items: center; text-align: center; }
+.maritime-home .sea-break > div { position: relative; width: 100%; margin: 0 auto; padding: 48px 24px; }
+.maritime-home .sea-break h2 { margin: 0; }

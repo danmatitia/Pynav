@@ -103,10 +103,7 @@ const structuredData = [organization, {
       <div class="question-list">{t.faq.items.map(({ q, a }) => <details><summary>{q}<span>+</span></summary><p>{a}</p></details>)}</div>
     </section>
 
-    <nav class="maritime-resources" aria-label={fr ? 'Pour aller plus loin' : 'Explore further'}>
-      <a href={pathFor(`${lang}/guides/`)}><span class="eyebrow">{fr ? 'BIEN COMMENCER' : 'GET STARTED'}</span><strong>{fr ? 'Les guides pratiques' : 'Practical guides'}</strong><span>↗</span></a>
-      <a href={pathFor(`${lang}/blog/`)}><span class="eyebrow">{fr ? 'LIRE & DÉCOUVRIR' : 'READ & DISCOVER'}</span><strong>{fr ? 'Le journal PyNav' : 'The PyNav journal'}</strong><span>↗</span></a>
-    </nav>
+
 
     <section class="download" id="telecharger"><p class="eyebrow">{fr ? 'À VOUS D’EMBARQUER' : 'YOUR TURN TO COME ABOARD'}</p><h2>{fr ? 'Bienvenue ' : 'Welcome '}<em>{fr ? 'à bord.' : 'aboard.'}</em></h2><p>{fr ? 'Retrouvez PyNav sur votre téléphone ou votre tablette.' : 'Get PyNav on your phone or tablet.'}</p><DownloadButtons {lang} qrCodes qrOnly placement="footer" /></section>
   </div>
