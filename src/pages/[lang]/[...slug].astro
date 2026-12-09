@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import FeaturedArticle from '../../components/FeaturedArticle.astro';
+import PageIntro from '../../components/PageIntro.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DownloadButtons from '../../components/DownloadButtons.astro';
 import { getEditorial, sections, sectionPath, guideGroups } from '../../config/editorial';
@@ -73,13 +74,13 @@ if (entry?.data.steps) structuredData.push({
 ---
 <BaseLayout {lang} title={`${title} | PyNav`} {description} {translations} {structuredData}>
   <article class="section container">
+    <PageIntro {title} {description} eyebrow={entry ? sectionTitle : section === 'docs' ? (fr ? 'Bien commencer' : 'Get started') : section === 'compatibility' ? (fr ? 'Votre installation' : 'Your setup') : (fr ? 'Lire et découvrir' : 'Read and discover')}>
     <nav aria-label={fr ? 'Fil d’Ariane' : 'Breadcrumb'}>
       {crumbs.map(({ name, path }, index) => index === crumbs.length - 1
         ? <span aria-current="page">{name}</span>
         : <><a href={pathFor(path)}>{name}</a> / </>)}
     </nav>
-    <h1>{title}</h1>
-    <p>{description}</p>
+    </PageIntro>
     {entry?.collection === 'compatibility' && <p><strong>{{
       protocol: fr ? 'Périmètre protocolaire' : 'Protocol scope',
       unverified: fr ? 'Compatibilité à vérifier' : 'Compatibility unverified',

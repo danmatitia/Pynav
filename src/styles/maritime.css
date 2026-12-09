@@ -98,3 +98,105 @@ main > .section h1 { font-family: var(--display); font-weight: 500; font-size: c
   .maritime-home .community-band-links a { font-size: 11px; }
   .maritime-home .community-band + .feature { margin-top: 35px; }
 }
+
+/* Téléchargements épurés : deux logos égaux, QR codes uniquement en bas. */
+.store-icons { display: flex; align-items: center; gap: 14px; margin-top: 24px; }
+.store-icon { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 58px; width: 58px; height: 58px; border: 1px solid #bdcdd2; background: #f9faf7; color: #254754; border-radius: 0; transition: background .2s, border-color .2s; }
+.store-icon img { display: block; width: 28px; height: 28px; object-fit: contain; }
+.store-icon:hover { background: #dcebed; border-color: #839fa9; }
+.store-icon:focus-visible { outline: 3px solid #08738b; outline-offset: 4px; }
+.maritime-home .hero .store-icons { margin-top: 30px; }
+.download-block--qr-only .download-qrs,
+.maritime-home .download .download-block--qr-only .download-qrs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 360px; margin: 30px auto 0; }
+.download-block--qr-only .download-qr { display: flex; flex-direction: column; align-items: center; width: 100%; padding: 8px; border: 1px solid var(--color-border); border-radius: 0; background: #fff; text-align: center; text-decoration: none; }
+.download-block--qr-only .download-qr img { display: block; width: 100%; max-width: 164px; height: auto; }
+.download-block--qr-only .download-qr strong { font-size: 13px; }
+.download-block--qr-only .download-qr span { font-size: 11px; color: var(--color-muted); }
+@media (max-width:760px) {
+  .maritime-home .hero .store-icons { justify-content: center; }
+  .store-icons { gap: 14px; }
+  .store-icon { flex-basis: 54px; width: 54px; height: 54px; }
+}
+
+/* Un même langage visuel pour guides, journal, compatibilité, FAQ et contact. */
+.page-content main > .section { padding-top: 60px; padding-bottom: 90px; }
+.page-content .page-intro { padding: 30px 0 45px; margin-bottom: 45px; border-bottom: 1px solid var(--color-border); }
+.page-content .page-intro nav { margin-bottom: 30px; font-size: 11px; line-height: 1.9; color: var(--color-muted); }
+.page-content .page-intro nav a { text-decoration: none; border-bottom: 1px solid #b5c5ca; padding-bottom: 3px; }
+.page-content .page-intro nav a:hover { color: var(--color-text); border-color: var(--color-text); }
+.page-content .page-eyebrow { text-transform: uppercase; letter-spacing: 2px; font-size: 10px; font-weight: 600; color: var(--color-text); margin: 0 0 22px; }
+.page-content .page-intro h1 { font-family: var(--display); font-size: clamp(2.2rem,4.2vw,3.8rem); max-width: 1000px; font-weight: 500; letter-spacing: -.045em; line-height: 1.2; margin: 0 0 25px; }
+.page-content .page-lead { color: var(--color-muted); font-size: 17px; line-height: 1.9; max-width: 750px; margin: 0; }
+.page-content .section h2 { font-family: var(--display); font-size: clamp(1.5rem,2.4vw,2rem); font-weight: 500; letter-spacing: -.035em; line-height: 1.35; }
+.page-content .section h3 { font-family: var(--display); font-weight: 500; line-height: 1.45; }
+.page-content .guide-hub { margin-top: 0; }
+.page-content .guide-group { margin-top: 55px; }
+.page-content .guide-group:first-child { margin-top: 0; }
+.page-content .guide-grid { gap: 35px; margin-top: 25px; }
+.page-content .resource-card { padding: 28px 0; border: 0; border-top: 1px solid var(--color-border); border-radius: 0; background: transparent; gap: 12px; }
+.page-content .resource-card:hover, .page-content .resource-card:focus-visible { background: transparent; border-color: #6c929e; }
+.page-content .resource-card h2, .page-content .resource-card h3 { font-size: 23px; margin: 0; }
+.page-content .resource-card p { color: var(--color-muted); line-height: 1.9; font-size: 14px; margin: 8px 0 15px; }
+.page-content .resource-card > span { font-weight: 500; font-size: 12px; text-decoration: underline; text-underline-offset: 7px; }
+.page-content .guide-grid > .card { padding: 32px; border: 0; border-radius: 0; background: var(--color-surface); }
+.page-content .guide-grid > .card p { font-size: 14px; line-height: 1.9; margin: 18px 0; }
+.page-content .guide-grid > .card .offer-label { font-size: 10px; text-transform: uppercase; letter-spacing: 1.4px; margin: 0 0 20px; }
+.page-content .guide-grid > .card a { font-size: 12px; text-underline-offset: 5px; }
+.page-content .featured-article { padding: 45px; gap: 55px; border: 0; border-radius: 0; background: var(--color-surface); margin: 0 0 45px; }
+.page-content .featured-article__label { text-transform: uppercase; font-size: 10px; letter-spacing: 1.8px; font-weight: 500; color: var(--color-text); }
+.page-content .featured-article h2 { font-size: clamp(1.7rem,2.7vw,2.5rem); margin: 22px 0; }
+.page-content .featured-article p { color: var(--color-muted); font-size: 14px; line-height: 1.9; }
+.page-content .featured-article img { border-radius: 0; }
+.page-content .blog-articles { gap: 35px; }
+.page-content .editorial-body { margin-top: 55px; font-size: 17px; line-height: 1.95; }
+.page-content .editorial-body h2 { margin-top: 55px; margin-bottom: 22px; }
+.page-content .editorial-body h3 { margin-top: 36px; }
+.page-content .editorial-body img { border-radius: 0; border: 0; box-shadow: none; }
+.page-content .editorial-body blockquote { margin: 35px 0; padding: 15px 25px; border-left: 2px solid #a6bbc3; color: var(--color-muted); }
+.page-content .editorial-related { border-color: var(--color-border); padding-top: 35px; margin-top: 30px; }
+.page-content .editorial-related ul { padding-left: 20px; font-size: 14px; line-height: 1.9; }
+.page-content .network-diagram { border: 0; border-radius: 0; padding: 32px; }
+.page-content .network-diagram__devices p { border-radius: 0; }
+.page-content .btn { border-radius: 0; padding: 15px 22px; font-size: 12px; font-weight: 500; background: #254754; min-height: 48px; }
+.page-content .btn:hover { background: #3c6170; }
+.page-content .faq details { background: transparent; border: 0; border-top: 1px solid var(--color-border); border-radius: 0; padding: 0; margin: 0; }
+.page-content .faq details:last-of-type { border-bottom: 1px solid var(--color-border); }
+.page-content .faq summary { display: flex; align-items: center; justify-content: space-between; gap: 25px; padding: 25px 0; font-size: 16px; font-weight: 500; list-style: none; }
+.page-content .faq summary::-webkit-details-marker { display: none; }
+.page-content .faq summary::after { content: '+'; color: #698e99; font-size: 22px; }
+.page-content .faq details[open] > summary::after { content: '−'; }
+.page-content .faq details > p, .page-content .faq details > ul { padding: 0 0 25px; margin: 0; color: var(--color-muted); font-size: 14px; line-height: 1.9; max-width: 850px; }
+.page-content .faq details > ul { padding-left: 20px; }
+.page-content .faq .contact-prompt { margin-top: 45px; padding: 32px; border: 0; border-radius: 0; background: var(--color-surface); }
+.page-content .faq .contact-prompt h2 { margin-top: 0; }
+.page-content .faq .contact-prompt p { font-size: 14px; margin-bottom: 22px; }
+.page-content .contact-page > .grid { grid-template-columns: minmax(0,1.3fr) minmax(0,.8fr); gap: 70px; align-items: start; }
+.page-content .contact-page > .grid > section.card { background: transparent; padding: 0; border: 0; border-radius: 0; }
+.page-content .contact-page > .grid > aside.card { padding: 32px; border: 0; border-radius: 0; background: var(--color-surface); }
+.page-content .contact-page .card h2 { margin-top: 0; font-size: 25px; }
+.page-content .contact-page .card p { line-height: 1.9; font-size: 14px; }
+.page-content .contact-form { margin-top: 30px; gap: 10px; }
+.page-content .contact-form label { font-size: 12px; font-weight: 500; margin-top: 12px; }
+.page-content .contact-form :is(input,select,textarea) { border-radius: 0; border-color: #bdcdd2; background: #fff; padding: 13px 15px; font-size: 14px; }
+.page-content .contact-form > .muted { font-size: 11px; }
+.page-content .contact-help { font-size: 13px; padding-left: 20px; line-height: 1.9; }
+.page-content .contact-email { display: inline-block; margin-top: 8px; font-size: 15px; text-underline-offset: 5px; }
+@media (max-width:760px) {
+  .page-content main > .section { padding-top: 28px; padding-bottom: 55px; }
+  .page-content .page-intro { padding-top: 15px; padding-bottom: 30px; margin-bottom: 30px; }
+  .page-content .page-intro nav { margin-bottom: 23px; font-size: 10px; }
+  .page-content .page-eyebrow { font-size: 9px; margin-bottom: 18px; }
+  .page-content .page-intro h1 { font-size: clamp(1.9rem,8vw,2.6rem); line-height: 1.25; }
+  .page-content .page-lead { font-size: 14px; line-height: 1.9; }
+  .page-content .guide-group { margin-top: 35px; }
+  .page-content .guide-grid, .page-content .blog-articles { gap: 15px; }
+  .page-content .guide-grid > .card { padding: 25px; }
+  .page-content .featured-article { padding: 25px; gap: 30px; }
+  .page-content .featured-article h2 { font-size: 25px; }
+  .page-content .editorial-body { margin-top: 30px; font-size: 15px; line-height: 1.95; }
+  .page-content .editorial-body table { font-size: 12px; }
+  .page-content .editorial-body th, .page-content .editorial-body td { padding: 8px; }
+  .page-content .contact-page > .grid { grid-template-columns: minmax(0,1fr); gap: 35px; }
+  .page-content .contact-page > .grid > aside.card { padding: 25px; }
+  .page-content .faq summary { font-size: 14px; padding: 22px 0; }
+}

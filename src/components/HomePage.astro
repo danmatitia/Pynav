@@ -25,7 +25,7 @@ const structuredData = [organization, {
   downloadUrl: [site.downloads.appStore, site.downloads.googlePlay], publisher: { '@id': organization['@id'] },
 }];
 ---
-<BaseLayout {lang} title={t.meta.title} description={t.meta.description} {structuredData}>
+<BaseLayout {lang} pageKind="home" title={t.meta.title} description={t.meta.description} {structuredData}>
   <div class="maritime-home">
     <section class="hero">
       <Picture class="hero-photo" src={cockpit} formats={['avif', 'webp']} fallbackFormat="webp" widths={[720, 1080]}
@@ -36,10 +36,7 @@ const structuredData = [organization, {
           <p class="eyebrow light">{fr ? 'LE BORD À PORTÉE DE MAIN' : 'YOUR BOAT, WITHIN REACH'}</p>
           <h1>{fr ? 'Vos données,' : 'Your boat data,'}<br />{fr ? 'toujours ' : 'always '}<em>{fr ? 'sur vous.' : 'with you.'}</em></h1>
           <p class="hero-description">{fr ? 'Votre pilote pypilot et vos instruments de bord,' : 'Your pypilot autopilot and boat instruments,'}<br class="desktop-break" /> {fr ? 'depuis votre téléphone ou votre tablette.' : 'from your phone or tablet.'}</p>
-          <details class="hero-install">
-            <summary class="button button-white">{fr ? 'Embarquer avec PyNav' : 'Get on board with PyNav'} <span>↗</span></summary>
-            <div class="hero-install-panel"><DownloadButtons {lang} badges deviceAware qrCodes placement="hero" /></div>
-          </details>
+          <DownloadButtons {lang} placement="hero" />
           <p class="platforms">iPhone · iPad · Android</p>
         </div>
         <div class="hero-product">
@@ -111,6 +108,6 @@ const structuredData = [organization, {
       <a href={pathFor(`${lang}/blog/`)}><span class="eyebrow">{fr ? 'LIRE & DÉCOUVRIR' : 'READ & DISCOVER'}</span><strong>{fr ? 'Le journal PyNav' : 'The PyNav journal'}</strong><span>↗</span></a>
     </nav>
 
-    <section class="download" id="telecharger"><p class="eyebrow">{fr ? 'À VOUS D’EMBARQUER' : 'YOUR TURN TO COME ABOARD'}</p><h2>{fr ? 'Bienvenue ' : 'Welcome '}<em>{fr ? 'à bord.' : 'aboard.'}</em></h2><p>{fr ? 'Retrouvez PyNav sur votre téléphone ou votre tablette.' : 'Get PyNav on your phone or tablet.'}</p><DownloadButtons {lang} badges deviceAware qrCodes placement="footer" /></section>
+    <section class="download" id="telecharger"><p class="eyebrow">{fr ? 'À VOUS D’EMBARQUER' : 'YOUR TURN TO COME ABOARD'}</p><h2>{fr ? 'Bienvenue ' : 'Welcome '}<em>{fr ? 'à bord.' : 'aboard.'}</em></h2><p>{fr ? 'Retrouvez PyNav sur votre téléphone ou votre tablette.' : 'Get PyNav on your phone or tablet.'}</p><DownloadButtons {lang} qrCodes qrOnly placement="footer" /></section>
   </div>
 </BaseLayout>

@@ -61,10 +61,16 @@ Pour le futur domaine `www`, suivre le README et `docs/SEO_ACQUISITION.md`. Ne p
 
 ## Stores et QR codes
 
-`DownloadButtons.astro` affiche les badges officiels et, avec `deviceAware`, met en avant l’App Store sur iPhone/iPad ou Google Play sur Android. L’autre store reste accessible. Sans détection, les deux restent visibles. Les cartes des offres gardent leurs deux badges côte à côte.
+`DownloadButtons.astro` affiche par défaut uniquement les logos Apple et Google Play : deux icônes de 28 × 28 px dans des boutons carrés de même taille. Chaque lien possède un libellé accessible et ouvre la fiche officielle de PyNav.
 
-Avec `qrCodes`, deux QR codes sont générés à la compilation depuis les liens de `src/config/site.ts`, sans requête vers un service externe. Ils sont visibles sur les écrans de plus de 820 pixels, sauf sur un appareil iOS/Android reconnu. Ils figurent dans le hero et l’appel final.
+Les deux QR codes sont réservés au bloc final de l’accueil, avec `qrCodes qrOnly`. Ils sont générés à la compilation depuis les liens de `src/config/site.ts`, sans requête vers un service externe. Ils restent également cliquables sur téléphone. Aucun QR code n’est affiché dans le hero ni sur les pages éditoriales.
+
+Les SVG des logos proviennent de Simple Icons ; la licence est conservée dans `docs/icons/`.
 
 ## Design maritime
 
-L’accueil reprend le design validé : photo plein écran, capture réelle, présentation alternée du pilote et du dashboard, FAQ, guides et téléchargements. Le bouton « Embarquer avec PyNav » ouvre les stores et QR codes ; la vidéo reste accessible sous « Voir PyNav en vidéo ». Les anciennes ancres `fonctionnalites`, `tarifs`, `compatibilite`, `faq` et `telecharger` sont conservées. Le menu et le pied de page sont communs aux pages éditoriales et au contact.
+L’accueil reprend le design validé : photo plein écran, capture réelle, présentation alternée du pilote et du dashboard, FAQ, guides et téléchargements. L’accueil affiche les deux logos des stores directement sous son titre ; la vidéo reste accessible sous « Voir PyNav en vidéo ». Les anciennes ancres `fonctionnalites`, `tarifs`, `compatibilite`, `faq` et `telecharger` sont conservées. Le menu et le pied de page sont communs aux pages éditoriales et au contact.
+
+## Pages internes
+
+`PageIntro.astro` fournit l’introduction commune aux guides, au blog, aux pages de compatibilité, à la FAQ, au contact et à la page 404. La classe `page-content` du layout permet d’harmoniser leurs titres, grilles, liens, tableaux, accordéons et formulaires dans `maritime.css`, sans changer leurs contenus ou leurs URL.

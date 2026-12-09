@@ -10,7 +10,7 @@ import { getImage } from 'astro:assets';
 import { site } from '../config/site';
 import { getText } from '../i18n';
 
-const { lang, title, description, translations = { fr: 'fr/', en: 'en/' }, structuredData, noindex } = Astro.props;
+const { lang, title, description, translations = { fr: 'fr/', en: 'en/' }, structuredData, noindex, pageKind = 'content' } = Astro.props;
 const t = getText(lang);
 const favicon = await getImage({ src: icon, width: 32, height: 32, format: 'png' });
 const appleIcon = await getImage({ src: icon, width: 180, height: 180, format: 'png' });
@@ -25,7 +25,7 @@ const appleIcon = await getImage({ src: icon, width: 180, height: 180, format: '
     <link rel="apple-touch-icon" sizes="180x180" href={appleIcon.src} />
     <SEO {lang} {title} {description} {translations} {structuredData} {noindex} />
   </head>
-  <body>
+  <body class:list={['site-page', `page-${pageKind}`]}>
     <a class="skip-link" href="#contenu">{t.nav.skip}</a>
     <Header {lang} {translations} />
     <main id="contenu"><slot /></main>

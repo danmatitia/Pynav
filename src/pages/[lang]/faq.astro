@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
 import CommunityFAQ from '../../components/CommunityFAQ.astro';
 import DownloadButtons from '../../components/DownloadButtons.astro';
 import { getText, languages, type Lang } from '../../i18n';
@@ -24,7 +25,7 @@ const structuredData = [{
   description={fr ? 'Réponses sur les appareils, pypilot, NMEA et la version Pro.' : 'Answers about devices, pypilot, NMEA and PyNav Pro.'}
   {translations} {structuredData}>
   <section class="section container faq">
-    <h1>{t.faq.title}</h1>
+    <PageIntro title={t.faq.title} eyebrow={fr ? 'Avant d’embarquer' : 'Before you set sail'} description={fr ? 'Les réponses pour installer PyNav, connecter votre équipement et choisir votre version.' : 'Answers to help you install PyNav, connect your equipment and choose your version.'} />
     {t.faq.items.map(({ q, a }) => <details><summary>{q}</summary><p>{a}</p></details>)}
     <CommunityFAQ {lang} />
     <p><a href={pathFor(fr ? 'fr/compatibilite/' : 'en/compatibility/')}>{t.nav.compat}</a></p>

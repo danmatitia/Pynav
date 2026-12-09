@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
 import { languages } from '../../i18n';
 import { site } from '../../config/site';
 import { pathFor } from '../../config/paths';
@@ -14,8 +15,7 @@ const translations = { fr: 'fr/contact/', en: 'en/contact/' };
 <BaseLayout {lang} title={`${title} | PyNav`} {translations}
   description={fr ? 'Un problème avec PyNav ? Décrivez votre installation et contactez l’éditeur par e-mail.' : 'Having trouble with PyNav? Describe your setup and contact the publisher by email.'}>
   <section class="section container contact-page">
-    <h1>{title}</h1>
-    <p>{fr ? 'Une connexion qui bloque, une question sur Pro ou un retour sur l’application ? Écrivez-nous. La discussion se poursuit par e-mail.' : 'A connection problem, a question about Pro or feedback on the app? Write to us. We will continue the conversation by email.'}</p>
+    <PageIntro title={title} eyebrow={fr ? 'Gardons le contact' : 'Let’s stay in touch'} description={fr ? 'Une connexion qui bloque, une question sur Pro ou un retour sur l’application ? Écrivez-nous. La discussion se poursuit par e-mail.' : 'A connection problem, a question about Pro or feedback on the app? Write to us. We will continue the conversation by email.'} />
     <div class="grid grid--2">
       <section class="card">
         <h2>{fr ? 'Décrivez votre problème' : 'Tell us about the problem'}</h2>
