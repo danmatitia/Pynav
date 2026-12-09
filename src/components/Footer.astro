@@ -12,7 +12,7 @@ const t = getText(lang);
   <nav aria-label={fr ? 'Aide et éditeur' : 'Help and publisher'}>
     <a href={pathFor(`${lang}/faq/`)}>FAQ ↗</a>
     <a href={pathFor(`${lang}/contact/`)}>{fr ? 'Aide et contact' : 'Help and contact'} ↗</a>
-    <a href={pathFor(fr ? 'fr/guides/connecter-pynav-bateau/' : 'en/guides/connect-pynav-boat/')}>{fr ? 'Aide à la connexion' : 'Connection help'} ↗</a>
+    <a href={pathFor(`${lang}/guides/`)}>{fr ? 'Guides' : 'Guides'} ↗</a>
     <a href={site.appPrivacy}>{fr ? 'Confidentialité de l’application' : 'App privacy policy (French)'} ↗</a>
   </nav>
   <p class="safety">{t.footer.safety}<br />© {new Date().getFullYear()} {site.name}. {t.footer.rights}</p>
