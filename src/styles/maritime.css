@@ -362,3 +362,13 @@ main > .section h1 { font-family: var(--display); font-weight: 500; font-size: c
 .page-content .privacy-page .editorial-body h3 { font-size: 18px; }
 .page-content .privacy-page .editorial-body li { margin-block: 8px; }
 .privacy-language-note { padding: 18px; background: #e4f1fa; border-radius: 12px; }
+
+/* Le menu accompagne le défilement sur ordinateur, tablette et mobile. */
+.maritime-header { position: sticky; top: 0; z-index: 50; box-shadow: 0 2px 14px #203f500a; }
+.guide-sidebar { top: 112px; max-height: calc(100dvh - 136px); overflow-y: auto; }
+.guide-article h1 { scroll-margin-top: 112px; }
+@media (max-width: 760px) {
+  .guide-sidebar { top: auto; max-height: none; overflow: visible; }
+  .guide-article h1 { scroll-margin-top: 92px; }
+  .maritime-mobile-menu nav { max-height: calc(100dvh - 72px); overflow-y: auto; }
+}
