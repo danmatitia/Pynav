@@ -372,3 +372,16 @@ main > .section h1 { font-family: var(--display); font-weight: 500; font-size: c
   .guide-article h1 { scroll-margin-top: 92px; }
   .maritime-mobile-menu nav { max-height: calc(100dvh - 72px); overflow-y: auto; }
 }
+
+/* Une navigation plus compacte, avec des cibles confortables sur mobile. */
+.maritime-header { height: 72px; }
+.maritime-header .header-download { padding: 10px 16px; }
+.guide-sidebar { top: 96px; max-height: calc(100dvh - 120px); }
+.guide-article h1 { scroll-margin-top: 96px; }
+@media (max-width:760px) {
+  .maritime-header { height: 64px; }
+  .maritime-mobile-menu > summary { min-height: 44px; display: flex; align-items: center; }
+  .maritime-mobile-menu nav { max-height: calc(100dvh - 64px); }
+  .guide-sidebar { top: auto; max-height: none; }
+  .guide-article h1 { scroll-margin-top: 84px; }
+}
