@@ -16,7 +16,7 @@ const translations = { fr: 'fr/contact/', en: 'en/contact/' };
   description={fr ? 'Un problème avec PyNav ? Décrivez votre installation et contactez l’éditeur par e-mail.' : 'Having trouble with PyNav? Describe your setup and contact the publisher by email.'}>
   <section class="section container contact-page">
     <PageIntro title={title} eyebrow={fr ? 'Gardons le contact' : 'Let’s stay in touch'} description={fr ? 'Une connexion qui bloque, une question sur Pro ou un retour sur l’application ? Écrivez-nous. La discussion se poursuit par e-mail.' : 'A connection problem, a question about Pro or feedback on the app? Write to us. We will continue the conversation by email.'} />
-    <div class="grid grid--2">
+    <div class="contact-main">
       <section class="card">
         <h2>{fr ? 'Décrivez votre problème' : 'Tell us about the problem'}</h2>
         <p id="contact-explanation">{fr ? 'Ce formulaire prépare un e-mail dans votre messagerie. Vous pourrez le relire, ajouter une capture et l’envoyer. Aucun message n’est envoyé directement par le site.' : 'This form prepares an email in your email app. Review it, attach a screenshot and send it there. The website does not send the message itself.'}</p>
@@ -41,15 +41,7 @@ const translations = { fr: 'fr/contact/', en: 'en/contact/' };
         <noscript><p>{fr ? 'Pour nous écrire, utilisez le lien e-mail ci-dessous.' : 'To write to us, use the email link below.'}</p></noscript>
         <p>{fr ? 'Vous préférez écrire directement ?' : 'Prefer to write directly?'}<br /><a class="contact-email" href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a></p>
       </section>
-      <aside class="card">
-        <h2>{fr ? 'Besoin d’une réponse tout de suite ?' : 'Need help right now?'}</h2>
-        <p>{fr ? 'Ces pages peuvent vous aider à débloquer votre installation avant notre échange.' : 'These pages can help you troubleshoot before our conversation.'}</p>
-        <ul class="contact-help">
-          <li><a href={pathFor(fr ? 'fr/guides/verifier-connexion-pypilot/' : 'en/guides/check-pypilot-connection/')}>{fr ? 'Vérifier une connexion qui ne fonctionne pas' : 'Troubleshoot a connection'}</a></li>
-          <li><a href={pathFor(fr ? 'fr/compatibilite/' : 'en/compatibility/')}>{fr ? 'Vérifier mon installation et ma passerelle' : 'Check my setup and gateway'}</a></li>
-        </ul>
-        <p class="muted">{fr ? 'Ce contact est destiné à l’assistance sur l’application. En navigation, gardez vos commandes habituelles accessibles ; ce service n’est pas un canal d’urgence.' : 'This contact is for app assistance. Keep your usual controls accessible while sailing; this is not an emergency service.'}</p>
-      </aside>
+
     </div>
   </section>
 </BaseLayout>
