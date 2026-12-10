@@ -12,6 +12,7 @@ related: ["repeater", "pilot-controls"]
 - **HDG TRUE / MAG** : cap vrai ou magnétique du bateau.
 - **COG** : route suivie sur le fond.
 - **SOG** : vitesse sur le fond. **STW** : vitesse dans l’eau.
+- **POSITION** : latitude (**LAT**) et longitude (**LON**).
 - Les informations de waypoint s’affichent si votre installation les transmet : **BTW** (relèvement), **DTW** (distance) et **XTE** (écart à la route).
 - Une valeur figée n’est pas une mesure actuelle. Vérifiez la connexion.
 
@@ -19,9 +20,9 @@ related: ["repeater", "pilot-controls"]
 
 <div class="guide-shot">
 
-![Cap, route et vitesses : lisez les libellés.](../../assets/guides/navigation-values.webp)
+![Dans Nav : cap, route, vitesses et position. Les valeurs sont celles de la capture.](../../assets/guides/navigation-screen.png)
 
-*Cap, route et vitesses : lisez les libellés.*
+*Dans Nav : cap, route, vitesses et position. Les valeurs sont celles de la capture.*
 
 </div>
 

@@ -12,6 +12,7 @@ related: ["repeater", "pilot-controls"]
 - **HDG TRUE / MAG**: true or magnetic heading.
 - **COG**: course over ground.
 - **SOG**: speed over ground. **STW**: speed through water.
+- **POSITION**: latitude (**LAT**) and longitude (**LON**).
 - Waypoint data appears if your installation sends it: **BTW** (bearing), **DTW** (distance) and **XTE** (cross-track error).
 - A frozen value is not a current reading. Check the connection.
 
@@ -19,9 +20,9 @@ related: ["repeater", "pilot-controls"]
 
 <div class="guide-shot">
 
-![Heading, course and speeds: read the labels.](../../assets/guides/navigation-values.webp)
+![In Nav: heading, course, speeds and position. Values shown are from the screenshot.](../../assets/guides/navigation-screen.png)
 
-*Heading, course and speeds: read the labels.*
+*In Nav: heading, course, speeds and position. Values shown are from the screenshot.*
 
 </div>
 
