@@ -460,3 +460,6 @@ main > .section h1 { font-family: var(--display); font-weight: 500; font-size: c
   .creator-visual { min-height: 470px; }
   .creator-device { width: 170px; border-width: 5px; border-radius: 23px; }
 }
+
+.creator-corsica-photo img { aspect-ratio: 4/3; object-fit: contain; }
+.creator-corsica-photo figcaption { line-height: 1.7; letter-spacing: 0; }
