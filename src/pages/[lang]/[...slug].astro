@@ -93,7 +93,7 @@ if (entry?.data.steps) structuredData.push({
   </aside>}
   <article aria-live={guidePage ? 'polite' : undefined} aria-atomic={guidePage ? 'false' : undefined} class:list={['section', { container: !guidePage, 'guide-article': guidePage }]}>
     <PageIntro {title} {description} />
-    {entry?.data.edition && <div class="guide-edition"><span>{entry.data.edition === 'free' ? (fr ? 'INCLUS GRATUITEMENT' : 'INCLUDED FOR FREE') : 'PYNAV PRO'}</span><p>{fr ? 'Les intitulés des commandes peuvent varier selon votre version de PyNav.' : 'Control labels may vary with your PyNav version.'}</p></div>}
+    {entry?.data.edition && <div class="guide-edition"><span>{entry.data.edition === 'free' ? (fr ? 'INCLUS GRATUITEMENT' : 'INCLUDED FOR FREE') : 'PYNAV PRO'}</span></div>}
     {entry?.collection === 'compatibility' && <p><strong>{{
       protocol: fr ? 'Périmètre protocolaire' : 'Protocol scope',
       unverified: fr ? 'Compatibilité à vérifier' : 'Compatibility unverified',
@@ -102,7 +102,7 @@ if (entry?.data.steps) structuredData.push({
     {Content && <div class:list={['editorial-body', { 'guide-steps': guidePage }]}><Content /></div>}
     {entry?.data.steps && <ol>{entry.data.steps.map(({ name, text }) =>
       <li><strong>{name}</strong><p>{text}</p></li>)}</ol>}
-    {entry && <div class="editorial-downloads"><DownloadButtons {lang} /></div>}
+    {entry && !guidePage && <div class="editorial-downloads"><DownloadButtons {lang} /></div>}
     {featuredKey && <FeaturedArticle />}
     {compatibilityHub && <div class="guide-hub">
       <section class="guide-group">
@@ -165,7 +165,7 @@ if (entry?.data.steps) structuredData.push({
         <span>{fr ? 'Lire l’article →' : 'Read article →'}</span>
       </a>)}
     </div>}
-    {links.length > 0 && !guideHub && !compatibilityHub && (entry || section !== 'blog') && <section class="editorial-related">
+    {links.length > 0 && !guidePage && !guideHub && !compatibilityHub && (entry || section !== 'blog') && <section class="editorial-related">
       <h2>{fr ? 'À lire ensuite' : 'Read next'}</h2>
       <ul>{links.map(({ entry, path }) => <li><a href={pathFor(path)}>{entry.data.title}</a></li>)}</ul>
     </section>}

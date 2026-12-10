@@ -8,27 +8,20 @@ edition: "pro"
 related: ["engine", "wind", "alarms"]
 ---
 
-## Choisir une mesure
+- Dans **Instrum.**, touchez **+ ADD CHART**.
+- Sous **Y AXIS METRIC**, choisissez la donnée à suivre.
+- Sous **X AXIS**, choisissez **TIME** (temps) ou **RPM** (régime moteur).
+- Si vous ajoutez des seuils, adaptez-les à votre équipement.
+- Touchez **Add Chart**. La courbe se remplit avec les données reçues.
 
-- **Pro** : vérifiez que la donnée à représenter est reçue et actualisée.
-- Choisissez une question précise : évolution de la tension dans le temps ou température selon le régime moteur, par exemple.
-- Les graphiques ne peuvent représenter que les données disponibles.
+<div class="guide-gallery">
 
-## Configurer le graphique
+<div class="guide-shot">
 
-- Dans **Instrum.**, touchez **+ ADD CHART**, puis choisissez la mesure sous **Y AXIS METRIC**.
-- Sélectionnez une représentation en fonction du **temps** ou du **régime moteur**, selon l’objectif.
-- Pour une comparaison avec les RPM, vérifiez que la mesure et le régime sont tous deux transmis.
-- Choisissez **TIME** ou **RPM** sous **X AXIS**, vérifiez les unités puis touchez **Add Chart**.
+![Choisissez la mesure et l’axe, puis Add Chart.](../../assets/guides/chart-create.webp)
 
+*Choisissez la mesure et l’axe, puis Add Chart.*
 
-![Formulaire Add Chart : mesure, axe TIME ou RPM et bouton Add Chart](../../assets/guides/chart-create.webp)
+</div>
 
-*Instrum. → + ADD CHART : choisissez Y AXIS METRIC, puis X AXIS et Add Chart. Les seuils de la démonstration ne sont pas des recommandations.*
-
-## Interpréter la courbe
-
-- Laissez les données s’accumuler pendant l’observation ; une zone vide ne représente pas une valeur nulle.
-- Comparez des conditions similaires avant de conclure à une évolution.
-- Utilisez une [alarme](../creer-gerer-alarmes/) pour être prévenu d’un seuil : une courbe seule ne constitue pas une alerte.
-- Ce guide concerne les graphiques d’instruments, pas un carnet de voyages ou un historique de trajets dans un compte.
+</div>

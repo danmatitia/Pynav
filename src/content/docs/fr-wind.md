@@ -8,26 +8,20 @@ edition: "pro"
 related: ["repeater", "charts"]
 ---
 
-## Vérifier les données reçues
+- Ouvrez **Wind**.
+- Touchez **ROSE** pour afficher la rose du vent.
+- **AWA / AWS** : angle et vitesse du vent apparent.
+- **TWA / TWS** : angle et vitesse du vent réel, si votre installation les fournit.
+- Touchez **CHART** pour consulter le graphique. Choisissez la période disponible.
 
-- **Pro** : une source de vent compatible doit transmettre les mesures à PyNav.
-- L’absence de capteur ou de donnée transmise ne peut pas être compensée par l’affichage.
-- Vérifiez la connexion dans le [guide des instruments](../repetiteur-nmea-iphone/) si les valeurs manquent.
+<div class="guide-gallery">
 
-## Lire la vue Vent
+<div class="guide-shot">
 
-- Ouvrez la vue Vent et consultez la **rose** ou les données disponibles.
-- **AWA / AWS** : angle et vitesse du vent apparent, ressenti sur le bateau en mouvement.
-- **TWA / TWS** : angle et vitesse du vent réel, si ces données sont disponibles.
-- Contrôlez l’unité de vitesse et les indications d’angle avant de comparer deux instruments.
+![ROSE et CHART : choisissez la vue.](../../assets/guides/wind-history.webp)
 
-![Vue Vent de PyNav : rose, valeurs apparent/réel et graphique](../../assets/guides/wind-history.webp)
+*ROSE et CHART : choisissez la vue.*
 
-*Dans Wind : ROSE pour la rose du vent ; CHART pour le graphique. La période sélectionnée apparaît au-dessus de la courbe.*
+</div>
 
-## Consulter l’historique
-
-- Consultez le graphique pour observer les variations pendant la période proposée par votre version.
-- Comparez une même mesure ; ne mélangez pas vent apparent et vent réel.
-- Pour surveiller un seuil, créez une [alarme](../creer-gerer-alarmes/).
-- L’affichage du vent dans PyNav ne garantit pas que pypilot reçoit les données nécessaires à son mode vent.
+</div>

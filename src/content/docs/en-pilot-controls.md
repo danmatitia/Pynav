@@ -8,30 +8,21 @@ edition: "free"
 related: ["pypilot", "connect"]
 ---
 
-## Before using the controls
+- Open **Autopilot → CTRL**. Check heading and pilot status.
+- **HDG** is the current heading. **CMD** is the requested heading.
+- Use the arrows to change the target.
+- **ENGAGE** engages the pilot. **STANDBY** returns it to standby.
+- Choose a mode supported by the data reaching pypilot: compass, wind or navigation.
+- Keep your usual controller accessible. For gains and calibration, follow the [pypilot manual](https://pypilot.org/doc/pypilot_user_manual/).
 
-- **Free**: requires an installed, configured and connected pypilot.
-- First connection? Follow the [connection guide](../pypilot-remote/).
-- Keep your usual controller accessible and check heading and pilot status.
+<div class="guide-gallery">
 
-## Control the pilot
+<div class="guide-shot">
 
-- In the pilot view, locate **engage**, **standby**, **target heading** and **mode** before use.
-- Adjust the target heading for your intended maneuver; check that the pilot receives it.
-- Select a mode supported by the data reaching pypilot: compass, wind or navigation, depending on your setup.
-- Locate rudder angle and available motion data: heel, pitch and roll.
+![CTRL: heading, target and controls.](../../assets/guides/pilot-controls.webp)
 
-![PyNav pypilot controls showing heading, target and pilot status](../../assets/guides/pilot-controls.webp)
+*CTRL: heading, target and controls.*
 
-*In Autopilot → CTRL: ENGAGE engages the pilot; STANDBY returns it to standby. HDG is heading; CMD is the target.*
+</div>
 
-## Advanced settings
-
-- Find **PID gains**, **profiles**, compass/rudder calibration and tack settings.
-- Note existing values before making changes; adjust one parameter at a time.
-- Consult servo statistics for the information your installation supplies.
-- For calibration and tuning, follow the [pypilot manual](https://pypilot.org/doc/pypilot_user_manual/). No single tuning setup suits every boat.
-
-![PyNav GAIN settings with profiles and PID gains](../../assets/guides/pilot-gains.webp)
-
-*In Autopilot → GAIN: find profiles and gains. Values shown are from the demonstration, not recommended settings.*
+</div>

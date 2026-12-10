@@ -8,33 +8,28 @@ edition: "pro"
 related: ["repeater", "wind", "alarms"]
 ---
 
-## Préparer votre écran
+- Ouvrez **Settings → Dashboard Panels**.
+- Utilisez **ON / OFF** pour afficher ou masquer chaque panneau.
+- Sur le dashboard, déplacez les panneaux par **glisser-déposer**.
+- Adaptez leur taille et le nombre de colonnes à votre écran.
+- Dans **Navigation**, touchez **+**. Cochez les données souhaitées, puis **SAVE**.
 
-- **Pro** : vérifiez que la connexion NMEA transmet des données actualisées.
-- Première configuration ? Consultez le [guide de connexion des instruments](../repetiteur-nmea-iphone/).
-- Choisissez vos priorités : vent, navigation, pilote, profondeur, pression ou moteur.
+<div class="guide-gallery">
 
-## Organiser les panneaux
+<div class="guide-shot">
 
-- Dans **Settings → Dashboard Panels**, utilisez **ON / OFF** pour afficher ou masquer les panneaux.
-- Réorganisez les panneaux par **glisser-déposer** pour rapprocher vos mesures essentielles.
-- Adaptez leur taille et la disposition en **une ou deux colonnes**, selon l’écran et les possibilités de votre version.
-- Gardez les valeurs importantes lisibles sans multiplier les petits cadrans.
-- Dans le panneau Navigation, touchez **+**, cochez les champs voulus puis **SAVE**.
+![1. ON / OFF : afficher les panneaux.](../../assets/guides/dashboard-settings.webp)
 
+*1. ON / OFF : afficher les panneaux.*
 
-![Settings de PyNav : unités et interrupteurs des panneaux du dashboard](../../assets/guides/dashboard-settings.webp)
+</div>
 
-*1. Settings → Dashboard Panels : activez ou masquez les panneaux avec ON / OFF.*
+<div class="guide-shot">
 
+![2. Cochez les champs, puis SAVE.](../../assets/guides/dashboard-fields.webp)
 
-![Choix des champs Navigation avec cases à cocher et bouton SAVE](../../assets/guides/dashboard-fields.webp)
+*2. Cochez les champs, puis SAVE.*
 
-*2. Navigation → + : cochez les données souhaitées, puis SAVE pour valider.*
+</div>
 
-## Vérifier le résultat
-
-- Comparez chaque valeur avec l’instrument de référence, dans la même unité.
-- Une case vide indique une donnée à vérifier, pas une valeur nulle.
-- Contrôlez les mises à jour depuis votre place habituelle à bord.
-- Pour être prévenu d’un seuil, configurez une [alarme](../creer-gerer-alarmes/) : afficher un cadran ne suffit pas.
+</div>

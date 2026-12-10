@@ -8,26 +8,20 @@ edition: "pro"
 related: ["repeater", "charts"]
 ---
 
-## Check incoming readings
+- Open **Wind**.
+- Tap **ROSE** to display the wind rose.
+- **AWA / AWS**: apparent wind angle and speed.
+- **TWA / TWS**: true wind angle and speed, if your installation supplies them.
+- Tap **CHART** to view the chart. Choose an available period.
 
-- **Pro**: a compatible wind source must send measurements to PyNav.
-- Displaying a gauge cannot compensate for a missing sensor or reading.
-- If values are missing, check the [instrument guide](../nmea-repeater-iphone/).
+<div class="guide-gallery">
 
-## Read the Wind view
+<div class="guide-shot">
 
-- Open the Wind view and consult the **rose** or available readings.
-- **AWA / AWS**: apparent wind angle and speed, experienced on the moving boat.
-- **TWA / TWS**: true wind angle and speed, when available.
-- Check speed units and angle indications before comparing instruments.
+![ROSE and CHART: choose the view.](../../assets/guides/wind-history.webp)
 
-![PyNav Wind view: rose, apparent/true readings and chart](../../assets/guides/wind-history.webp)
+*ROSE and CHART: choose the view.*
 
-*In Wind: ROSE for the wind rose; CHART for the chart. The selected period appears above the curve.*
+</div>
 
-## Read the history
-
-- Use the chart to observe changes over the period available in your version.
-- Compare the same measurement; do not mix apparent and true wind.
-- To monitor a threshold, create an [alarm](../create-manage-alarms/).
-- Wind displayed in PyNav does not guarantee that pypilot receives the data needed for wind mode.
+</div>

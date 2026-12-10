@@ -7,23 +7,8 @@ description: "Identifiez votre installation et choisissez le bon parcours : comm
 related: ["pypilot", "repeater", "wifi"]
 ---
 
-## Vous avez pypilot
-
-- **Version gratuite** : commande d’un pypilot déjà installé et configuré.
-- **À prévoir** : téléphone ou tablette avec PyNav, accès au Wi-Fi du pilote.
-- **Étape suivante** : [connecter votre pypilot](../telecommande-pypilot/).
-- Un pilote d’une autre marque ne devient pas compatible pypilot grâce à l’application.
-
-## Vous voulez afficher vos instruments
-
-- **Version Pro** : dashboard NMEA, utilisable sans pypilot.
-- **À prévoir** : capteurs et passerelle ou serveur réseau compatible.
-- **Passerelle déjà installée** : [configurer le dashboard](../repetiteur-nmea-iphone/).
-- **Matériel à choisir** : [vérifier les critères de compatibilité](../../compatibilite/nmea-2000-wifi/).
-- Seules les mesures transmises par vos équipements peuvent s’afficher.
-
-## Vous voulez les deux
-
-- Vérifiez la connexion pypilot, puis la connexion NMEA séparément.
-- Réunissez ensuite les équipements sur [un seul réseau du bord](../../blog/reseau-bord-pypilot-passerelle-pynav/).
-- Vérifiez votre source NMEA et ses paramètres avant de débloquer Pro.
+- **Vous avez pypilot ?** La commande du pilote est gratuite. Il doit déjà être installé et configuré.
+- Connectez votre téléphone au Wi-Fi du pilote, puis suivez le [guide pypilot](../telecommande-pypilot/).
+- **Vous voulez voir vos instruments ?** Il vous faut Pro et une passerelle NMEA compatible.
+- Suivez le [guide du dashboard](../repetiteur-nmea-iphone/).
+- **Vous voulez les deux ?** Vérifiez chaque connexion, puis réunissez les appareils sur [le réseau du bord](../../blog/reseau-bord-pypilot-passerelle-pynav/).

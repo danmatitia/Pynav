@@ -8,30 +8,21 @@ edition: "free"
 related: ["pypilot", "connect"]
 ---
 
-## Avant de toucher aux commandes
+- Ouvrez **Autopilot → CTRL**. Vérifiez le cap et l’état du pilote.
+- **HDG** indique le cap actuel. **CMD** indique le cap demandé.
+- Utilisez les flèches pour changer la consigne.
+- **ENGAGE** engage le pilote. **STANDBY** le remet en veille.
+- Choisissez le mode adapté aux données reçues par pypilot : compas, vent ou navigation.
+- Gardez la commande habituelle accessible. Pour les gains et les calibrations, suivez le [manuel pypilot](https://pypilot.org/doc/pypilot_user_manual/).
 
-- **Gratuit** : un pypilot installé, configuré et connecté est nécessaire.
-- Première connexion ? Suivez le [guide de connexion](../telecommande-pypilot/).
-- Gardez la commande habituelle accessible et vérifiez le cap et l’état du pilote.
+<div class="guide-gallery">
 
-## Commander le pilote
+<div class="guide-shot">
 
-- Dans la vue pilote, repérez **engagement**, **mise en veille**, **cap cible** et **mode** avant utilisation.
-- Modifiez la consigne de cap selon la manœuvre souhaitée ; contrôlez sa prise en compte sur le pilote.
-- Choisissez le mode adapté aux données reçues par pypilot : compas, vent ou navigation, selon votre installation.
-- Repérez l’angle de barre et les données de mouvement disponibles : gîte, tangage et roulis.
+![CTRL : cap, consigne et commandes.](../../assets/guides/pilot-controls.webp)
 
-![Commande pypilot dans PyNav : cap, consigne et état du pilote](../../assets/guides/pilot-controls.webp)
+*CTRL : cap, consigne et commandes.*
 
-*Dans Autopilot → CTRL : ENGAGE pour engager, puis STANDBY pour mettre en veille. HDG indique le cap, CMD la consigne.*
+</div>
 
-## Réglages avancés
-
-- Retrouvez les **gains PID**, les **profils**, les calibrations compas/barre et les paramètres de virement.
-- Notez les valeurs actuelles avant toute modification ; changez un paramètre à la fois.
-- Consultez les statistiques du servomoteur pour les informations disponibles sur votre installation.
-- Pour calibrer et régler le pilote, suivez le [manuel pypilot](https://pypilot.org/doc/pypilot_user_manual/). Aucun réglage universel ne convient à tous les bateaux.
-
-![Réglages GAIN de PyNav avec profils et gains PID](../../assets/guides/pilot-gains.webp)
-
-*Dans Autopilot → GAIN : retrouvez les profils et les gains. Les chiffres montrés sont ceux de la démonstration, pas des réglages recommandés.*
+</div>

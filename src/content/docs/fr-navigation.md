@@ -8,28 +8,21 @@ edition: "pro"
 related: ["repeater", "pilot-controls"]
 ---
 
-## Avant de lire les valeurs
-
-- **Pro** : connectez la source NMEA et vérifiez la réception des données de navigation.
-- Contrôlez l’unité, l’origine de la donnée et sa mise à jour.
-- N’utilisez pas une valeur figée comme une mesure actuelle.
-
-## Comprendre les indications
-
-- **Cap** : orientation du bateau ; distinguez cap vrai et cap magnétique.
-- **COG** : route suivie sur le fond ; elle peut différer du cap.
+- Ouvrez **Nav**.
+- **HDG TRUE / MAG** : cap vrai ou magnétique du bateau.
+- **COG** : route suivie sur le fond.
 - **SOG** : vitesse sur le fond. **STW** : vitesse dans l’eau.
-- **Latitude / longitude** : position reçue ; vérifiez le format des coordonnées.
+- Les informations de waypoint s’affichent si votre installation les transmet : **BTW** (relèvement), **DTW** (distance) et **XTE** (écart à la route).
+- Une valeur figée n’est pas une mesure actuelle. Vérifiez la connexion.
 
+<div class="guide-gallery">
 
-![Vue Nav : cap vrai, cap magnétique, route et vitesses](../../assets/guides/navigation-values.webp)
+<div class="guide-shot">
 
-*Dans Nav : HDG TRUE / MAG pour le cap, COG pour la route, STW / SOG pour les vitesses. Comparez les libellés, pas seulement les chiffres.*
+![Cap, route et vitesses : lisez les libellés.](../../assets/guides/navigation-values.webp)
 
-## Lire un waypoint reçu
+*Cap, route et vitesses : lisez les libellés.*
 
-- **BTW** : relèvement vers le waypoint ; **DTW** : distance restante.
-- **XTE** : écart à la route prévue ; consultez également l’indicateur d’arrivée lorsqu’il est disponible.
-- Ces indications nécessitent les données correspondantes de votre installation : les afficher ne crée pas une route ni un waypoint.
-- Les modes de navigation du pilote exigent une configuration pypilot adaptée ; voir [commander le pilote](../commander-regler-pilote/).
-- Gardez vos équipements de navigation habituels et assurez la veille.
+</div>
+
+</div>

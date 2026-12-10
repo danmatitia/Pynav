@@ -8,33 +8,28 @@ edition: "pro"
 related: ["repeater", "wind", "alarms"]
 ---
 
-## Prepare your screen
+- Open **Settings → Dashboard Panels**.
+- Use **ON / OFF** to show or hide each panel.
+- **Drag and drop** panels on the dashboard to reorder them.
+- Adjust panel size and columns to fit your screen.
+- In **Navigation**, tap **+**. Select the readings, then **SAVE**.
 
-- **Pro**: check that your NMEA connection supplies updating readings.
-- First setup? Use the [instrument connection guide](../nmea-repeater-iphone/).
-- Choose your priorities: wind, navigation, pilot, depth, pressure or engine.
+<div class="guide-gallery">
 
-## Arrange the panels
+<div class="guide-shot">
 
-- In **Settings → Dashboard Panels**, use **ON / OFF** to show or hide panels.
-- Reorder panels by **dragging and dropping**, keeping essential readings together.
-- Adjust panel size and **one- or two-column** layout to suit your screen and app version.
-- Keep key values readable rather than filling the screen with small gauges.
-- In the Navigation panel, tap **+**, select the fields and tap **SAVE**.
+![1. ON / OFF: show panels.](../../assets/guides/dashboard-settings.webp)
 
+*1. ON / OFF: show panels.*
 
-![PyNav Settings showing units and dashboard panel switches](../../assets/guides/dashboard-settings.webp)
+</div>
 
-*1. Settings → Dashboard Panels: show or hide panels with ON / OFF.*
+<div class="guide-shot">
 
+![2. Select fields, then SAVE.](../../assets/guides/dashboard-fields.webp)
 
-![Navigation field selection with checkboxes and SAVE button](../../assets/guides/dashboard-fields.webp)
+*2. Select fields, then SAVE.*
 
-*2. Navigation → +: select the readings you want, then SAVE.*
+</div>
 
-## Check the result
-
-- Compare each reading with its reference instrument, using the same unit.
-- An empty field needs checking; it does not mean zero.
-- Check that readings keep updating from your usual position on board.
-- To receive a threshold warning, configure an [alarm](../create-manage-alarms/): a displayed gauge alone is not enough.
+</div>
