@@ -8,28 +8,29 @@ edition: "pro"
 related: ["dashboard", "connect"]
 ---
 
-- Open **Settings → Alarms**.
-- Tap **+ ADD ALARM**.
-- Choose the reading to monitor. Check that it updates.
-- Name the alarm. Choose its condition and threshold.
-- Check the unit, then enable the alarm.
-- Alerts also depend on phone settings. They do not replace a lookout.
+- Open **Settings → Alarms**, then **+ ADD ALARM**.
+- Choose the reading: depth, speed, oil pressure…
+- **ABOVE**: above the threshold. **BELOW**: below it.
+- Enter your threshold under **THRESHOLD** and check the unit.
+- Enter a name under **ALARM NAME**, then tap **Add Alarm**.
+- In the list, use the **switch** to enable or disable the alarm. The **red cross** deletes it.
+- Set thresholds for your boat. Screenshot values are examples.
 
 <div class="guide-gallery">
 
 <div class="guide-shot">
 
-![1. Open Settings and find the Alarms section.](../../assets/guides/dashboard-settings.webp)
+![1. Choose the reading, condition and threshold. Tap Add Alarm.](../../assets/guides/alarm-form.png)
 
-*1. Open Settings and find the Alarms section.*
+*1. Choose the reading, condition and threshold. Tap Add Alarm.*
 
 </div>
 
 <div class="guide-shot">
 
-![2. Tap + ADD ALARM. The video does not show the next form.](../../assets/guides/alarm-add.webp)
+![2. Find the alarm in Settings. Enable it with the switch.](../../assets/guides/alarm-list.png)
 
-*2. Tap + ADD ALARM. The video does not show the next form.*
+*2. Find the alarm in Settings. Enable it with the switch.*
 
 </div>
 
