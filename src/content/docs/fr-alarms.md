@@ -19,9 +19,17 @@ related: ["dashboard", "connect"]
 
 <div class="guide-shot">
 
-![Touchez + ADD ALARM. La vidéo ne montre pas le formulaire suivant.](../../assets/guides/alarm-add.webp)
+![1. Ouvrez Settings et repérez la partie Alarms.](../../assets/guides/dashboard-settings.webp)
 
-*Touchez + ADD ALARM. La vidéo ne montre pas le formulaire suivant.*
+*1. Ouvrez Settings et repérez la partie Alarms.*
+
+</div>
+
+<div class="guide-shot">
+
+![2. Touchez + ADD ALARM. Le formulaire suivant n’est pas montré dans la vidéo.](../../assets/guides/alarm-add.webp)
+
+*2. Touchez + ADD ALARM. Le formulaire suivant n’est pas montré dans la vidéo.*
 
 </div>
 

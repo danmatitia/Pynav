@@ -19,9 +19,17 @@ related: ["dashboard", "connect"]
 
 <div class="guide-shot">
 
-![Tap + ADD ALARM. The video does not show the next form.](../../assets/guides/alarm-add.webp)
+![1. Open Settings and find the Alarms section.](../../assets/guides/dashboard-settings.webp)
 
-*Tap + ADD ALARM. The video does not show the next form.*
+*1. Open Settings and find the Alarms section.*
+
+</div>
+
+<div class="guide-shot">
+
+![2. Tap + ADD ALARM. The video does not show the next form.](../../assets/guides/alarm-add.webp)
+
+*2. Tap + ADD ALARM. The video does not show the next form.*
 
 </div>
 
