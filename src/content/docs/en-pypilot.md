@@ -8,13 +8,22 @@ related: ["connect", "boat-network"]
 ---
 
 - Make the first check at the dock, **pilot in standby**. Keep your usual controller accessible.
-- Join the Wi-Fi network that reaches pypilot.
-- Select pypilot in the connection settings.
-- Enter the **pilot address** and **port**. Use your installation’s settings.
+- On the first screen, tap **Open WiFi Settings** and join the boat’s or pypilot’s Wi-Fi.
+- Return to PyNav. Under **PYPILOT SERVER**, enter the **pilot address** on the left and its **port** on the right.
+- Use your installation’s settings. **Do not copy the screenshot address.**
+- **NMEA 0183 SERVER** is for instruments; it does not replace the pypilot connection.
 - Connect. Compare heading and status with your usual controller.
 - Pilot still missing? Use [troubleshooting](../check-pypilot-connection/).
 
 <div class="guide-gallery">
+
+<div class="guide-shot">
+
+![First connection screen, without Pro. Enter your own settings under PYPILOT SERVER.](../../assets/guides/first-connection.png)
+
+*First connection screen, without Pro. Enter your own settings under PYPILOT SERVER.*
+
+</div>
 
 <div class="guide-shot">
 
