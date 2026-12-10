@@ -16,14 +16,21 @@ related: ["repeater", "wind", "alarms"]
 
 ## Arrange the panels
 
-- Open the dashboard and choose the information shown in its configurable panels.
+- In **Settings → Dashboard Panels**, use **ON / OFF** to show or hide panels.
 - Reorder panels by **dragging and dropping**, keeping essential readings together.
 - Adjust panel size and **one- or two-column** layout to suit your screen and app version.
 - Keep key values readable rather than filling the screen with small gauges.
+- In the Navigation panel, tap **+**, select the fields and tap **SAVE**.
 
-![PyNav iPad dashboard with six instrument panels](../../assets/app-store/ipad-dashboard.webp)
 
-*App Store screenshot; available readings depend on the installation.*
+![PyNav Settings showing units and dashboard panel switches](../../assets/guides/dashboard-settings.webp)
+
+*1. Settings → Dashboard Panels: show or hide panels with ON / OFF.*
+
+
+![Navigation field selection with checkboxes and SAVE button](../../assets/guides/dashboard-fields.webp)
+
+*2. Navigation → +: select the readings you want, then SAVE.*
 
 ## Check the result
 

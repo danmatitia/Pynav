@@ -21,6 +21,11 @@ related: ["repeater", "pilot-controls"]
 - **SOG**: speed over ground. **STW**: speed through water.
 - **Latitude / longitude**: received position; check the coordinate format.
 
+
+![Nav view with true heading, magnetic heading, course and speeds](../../assets/guides/navigation-values.webp)
+
+*In Nav: HDG TRUE / MAG for heading, COG for course, STW / SOG for speeds. Compare labels as well as numbers.*
+
 ## Read an incoming waypoint
 
 - **BTW**: bearing to waypoint; **DTW**: remaining distance.

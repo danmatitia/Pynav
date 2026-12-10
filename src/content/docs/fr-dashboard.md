@@ -16,14 +16,21 @@ related: ["repeater", "wind", "alarms"]
 
 ## Organiser les panneaux
 
-- Ouvrez le dashboard et choisissez les informations à afficher dans les panneaux configurables.
+- Dans **Settings → Dashboard Panels**, utilisez **ON / OFF** pour afficher ou masquer les panneaux.
 - Réorganisez les panneaux par **glisser-déposer** pour rapprocher vos mesures essentielles.
 - Adaptez leur taille et la disposition en **une ou deux colonnes**, selon l’écran et les possibilités de votre version.
 - Gardez les valeurs importantes lisibles sans multiplier les petits cadrans.
+- Dans le panneau Navigation, touchez **+**, cochez les champs voulus puis **SAVE**.
 
-![Dashboard PyNav sur iPad : six panneaux d’instruments](../../assets/app-store/ipad-dashboard.webp)
 
-*Capture App Store ; données disponibles selon l’installation.*
+![Settings de PyNav : unités et interrupteurs des panneaux du dashboard](../../assets/guides/dashboard-settings.webp)
+
+*1. Settings → Dashboard Panels : activez ou masquez les panneaux avec ON / OFF.*
+
+
+![Choix des champs Navigation avec cases à cocher et bouton SAVE](../../assets/guides/dashboard-fields.webp)
+
+*2. Navigation → + : cochez les données souhaitées, puis SAVE pour valider.*
 
 ## Vérifier le résultat
 

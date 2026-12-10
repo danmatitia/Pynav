@@ -16,10 +16,15 @@ related: ["engine", "wind", "alarms"]
 
 ## Configurer le graphique
 
-- Accédez aux graphiques personnalisés et choisissez le paramètre à suivre.
+- Dans **Instrum.**, touchez **+ ADD CHART**, puis choisissez la mesure sous **Y AXIS METRIC**.
 - Sélectionnez une représentation en fonction du **temps** ou du **régime moteur**, selon l’objectif.
 - Pour une comparaison avec les RPM, vérifiez que la mesure et le régime sont tous deux transmis.
-- Contrôlez les unités et la période disponible ; les intitulés varient selon la version.
+- Choisissez **TIME** ou **RPM** sous **X AXIS**, vérifiez les unités puis touchez **Add Chart**.
+
+
+![Formulaire Add Chart : mesure, axe TIME ou RPM et bouton Add Chart](../../assets/guides/chart-create.webp)
+
+*Instrum. → + ADD CHART : choisissez Y AXIS METRIC, puis X AXIS et Add Chart. Les seuils de la démonstration ne sont pas des recommandations.*
 
 ## Interpréter la courbe
 

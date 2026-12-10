@@ -21,6 +21,11 @@ related: ["repeater", "alarms", "charts"]
 - Retrouvez les niveaux disponibles : carburant, eau douce, eaux grises ou eaux noires.
 - Vérifiez la correspondance des réservoirs, notamment bâbord et tribord, ainsi que les unités.
 
+
+![Vue Instruments de PyNav : régime, températures et pressions moteur](../../assets/guides/engine-instruments.webp)
+
+*Dans Instrum. : retrouvez les cadrans moteur. Les tirets de cette démonstration signifient qu’aucune valeur n’est reçue pour ces données.*
+
 ## Surveiller une évolution
 
 - Comparez les valeurs aux instruments de référence et aux indications du fabricant du moteur.

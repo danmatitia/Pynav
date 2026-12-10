@@ -21,6 +21,11 @@ related: ["repeater", "pilot-controls"]
 - **SOG** : vitesse sur le fond. **STW** : vitesse dans l’eau.
 - **Latitude / longitude** : position reçue ; vérifiez le format des coordonnées.
 
+
+![Vue Nav : cap vrai, cap magnétique, route et vitesses](../../assets/guides/navigation-values.webp)
+
+*Dans Nav : HDG TRUE / MAG pour le cap, COG pour la route, STW / SOG pour les vitesses. Comparez les libellés, pas seulement les chiffres.*
+
 ## Lire un waypoint reçu
 
 - **BTW** : relèvement vers le waypoint ; **DTW** : distance restante.

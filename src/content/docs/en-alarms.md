@@ -16,11 +16,16 @@ related: ["dashboard", "connect"]
 
 ## Configure an alarm
 
-- Open the alarm configuration and select the reading to monitor.
+- In **Settings → Alarms**, tap **+ ADD ALARM**, then select the reading to monitor.
 - Give it a **clear name**, such as “Low depth”.
 - Set the triggering **condition** and **threshold**.
 - Check the unit and measurement reference: displayed depth depends on your installation’s settings.
 - Enable the alarm individually once it is configured.
+
+
+![Alarms section in Settings with the ADD ALARM button](../../assets/guides/alarm-add.webp)
+
+*Settings → Alarms → + ADD ALARM. This shows where to start; the video does not show the creation form.*
 
 ## Check and adjust
 

@@ -21,9 +21,9 @@ related: ["pypilot", "connect"]
 - Choisissez le mode adapté aux données reçues par pypilot : compas, vent ou navigation, selon votre installation.
 - Repérez l’angle de barre et les données de mouvement disponibles : gîte, tangage et roulis.
 
-![Commande pypilot dans PyNav : cap, consigne et état du pilote](../../assets/app-store/autopilot.webp)
+![Commande pypilot dans PyNav : cap, consigne et état du pilote](../../assets/guides/pilot-controls.webp)
 
-*Capture App Store ; valeurs illustratives.*
+*Dans Autopilot → CTRL : ENGAGE pour engager, puis STANDBY pour mettre en veille. HDG indique le cap, CMD la consigne.*
 
 ## Réglages avancés
 
@@ -31,3 +31,7 @@ related: ["pypilot", "connect"]
 - Notez les valeurs actuelles avant toute modification ; changez un paramètre à la fois.
 - Consultez les statistiques du servomoteur pour les informations disponibles sur votre installation.
 - Pour calibrer et régler le pilote, suivez le [manuel pypilot](https://pypilot.org/doc/pypilot_user_manual/). Aucun réglage universel ne convient à tous les bateaux.
+
+![Réglages GAIN de PyNav avec profils et gains PID](../../assets/guides/pilot-gains.webp)
+
+*Dans Autopilot → GAIN : retrouvez les profils et les gains. Les chiffres montrés sont ceux de la démonstration, pas des réglages recommandés.*

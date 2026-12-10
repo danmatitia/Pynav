@@ -21,6 +21,11 @@ related: ["repeater", "alarms", "charts"]
 - Find available levels: fuel, fresh water, grey water or black water.
 - Check tank identification, particularly port and starboard, and units.
 
+
+![PyNav Instruments view with engine RPM, temperatures and pressures](../../assets/guides/engine-instruments.webp)
+
+*In Instrum.: find the engine gauges. Dashes in this demonstration mean no reading is received for those fields.*
+
 ## Monitor changes
 
 - Compare readings with reference instruments and engine manufacturer guidance.

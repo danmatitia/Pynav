@@ -16,10 +16,15 @@ related: ["engine", "wind", "alarms"]
 
 ## Configure the chart
 
-- Open custom charts and choose the parameter to follow.
+- In **Instrum.**, tap **+ ADD CHART**, then select the reading under **Y AXIS METRIC**.
 - Select **time** or **engine RPM** as the comparison axis for your purpose.
 - For an RPM comparison, check that both the reading and engine RPM are transmitted.
-- Check units and the available period; labels vary by version.
+- Choose **TIME** or **RPM** under **X AXIS**, check the units and tap **Add Chart**.
+
+
+![Add Chart form with measurement selection, TIME or RPM axis and Add Chart button](../../assets/guides/chart-create.webp)
+
+*Instrum. → + ADD CHART: choose Y AXIS METRIC, then X AXIS and Add Chart. Demonstration thresholds are not recommendations.*
 
 ## Interpret the curve
 

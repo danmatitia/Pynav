@@ -21,9 +21,9 @@ related: ["repeater", "charts"]
 - **TWA / TWS** : angle et vitesse du vent réel, si ces données sont disponibles.
 - Contrôlez l’unité de vitesse et les indications d’angle avant de comparer deux instruments.
 
-![Vue Vent de PyNav : rose, valeurs apparent/réel et graphique](../../assets/app-store/wind.webp)
+![Vue Vent de PyNav : rose, valeurs apparent/réel et graphique](../../assets/guides/wind-history.webp)
 
-*Capture App Store ; valeurs illustratives.*
+*Dans Wind : ROSE pour la rose du vent ; CHART pour le graphique. La période sélectionnée apparaît au-dessus de la courbe.*
 
 ## Consulter l’historique
 

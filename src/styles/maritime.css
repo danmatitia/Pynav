@@ -389,3 +389,7 @@ main > .section h1 { font-family: var(--display); font-weight: 500; font-size: c
 .guide-edition { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 24px; }
 .guide-edition > span { display: inline-block; padding: 6px 12px; border-radius: 999px; background: #e0eff9; color: #203f50; font-size: 10px; font-weight: 600; letter-spacing: 1px; }
 .guide-edition > p { font-size: 12px; color: var(--color-muted); margin: 0; }
+
+/* Captures pédagogiques : assez grandes pour lire les commandes. */
+.page-content .guide-step-content img { display: block; width: auto; height: auto; max-width: min(100%, 340px); max-height: none; margin: 24px auto 10px; border: 1px solid #d5e0df; }
+.page-content .guide-step-content p:has(img) + p:has(> em:only-child) { max-width: 580px; margin: 10px auto 28px; color: #355561; font-size: 13px; line-height: 1.65; text-align: center; }

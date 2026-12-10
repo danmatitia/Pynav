@@ -1,0 +1,51 @@
+{
+  "source": "ScreenRecording_12-05-2026 17-46-30_1.MP4",
+  "durationSeconds": 217.76,
+  "frames": [
+    {
+      "file": "pilot-controls.webp",
+      "seconds": 147.5,
+      "crop": null
+    },
+    {
+      "file": "pilot-gains.webp",
+      "seconds": 152.5,
+      "crop": null
+    },
+    {
+      "file": "dashboard-fields.webp",
+      "seconds": 12.5,
+      "crop": null
+    },
+    {
+      "file": "dashboard-settings.webp",
+      "seconds": 177.5,
+      "crop": null
+    },
+    {
+      "file": "alarm-add.webp",
+      "seconds": 177.5,
+      "crop": "crop=1100:660:35:1420"
+    },
+    {
+      "file": "wind-history.webp",
+      "seconds": 137.5,
+      "crop": null
+    },
+    {
+      "file": "navigation-values.webp",
+      "seconds": 175,
+      "crop": "crop=1170:1500:0:100"
+    },
+    {
+      "file": "engine-instruments.webp",
+      "seconds": 145,
+      "crop": null
+    },
+    {
+      "file": "chart-create.webp",
+      "seconds": 66,
+      "crop": "crop=1170:1400:0:1100"
+    }
+  ]
+}

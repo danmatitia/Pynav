@@ -21,9 +21,9 @@ related: ["repeater", "charts"]
 - **TWA / TWS**: true wind angle and speed, when available.
 - Check speed units and angle indications before comparing instruments.
 
-![PyNav Wind view: rose, apparent/true readings and chart](../../assets/app-store/wind.webp)
+![PyNav Wind view: rose, apparent/true readings and chart](../../assets/guides/wind-history.webp)
 
-*App Store screenshot; illustrative values.*
+*In Wind: ROSE for the wind rose; CHART for the chart. The selected period appears above the curve.*
 
 ## Read the history
 

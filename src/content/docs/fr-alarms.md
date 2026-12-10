@@ -16,11 +16,16 @@ related: ["dashboard", "connect"]
 
 ## Configurer une alarme
 
-- Accédez à la configuration des alarmes et choisissez la donnée à surveiller.
+- Dans **Settings → Alarms**, touchez **+ ADD ALARM**, puis choisissez la donnée à surveiller.
 - Donnez un **nom explicite** : « Profondeur faible », par exemple.
 - Définissez la **condition** et le **seuil** de déclenchement.
 - Vérifiez l’unité et la référence de la mesure : la profondeur affichée dépend notamment du réglage de votre installation.
 - Activez l’alarme individuellement lorsque sa configuration est terminée.
+
+
+![Section Alarms dans Settings avec le bouton ADD ALARM](../../assets/guides/alarm-add.webp)
+
+*Settings → Alarms → + ADD ALARM. Cette capture montre où commencer ; le formulaire de création n’est pas montré dans la vidéo.*
 
 ## Contrôler et ajuster
 

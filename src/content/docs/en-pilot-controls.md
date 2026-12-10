@@ -21,9 +21,9 @@ related: ["pypilot", "connect"]
 - Select a mode supported by the data reaching pypilot: compass, wind or navigation, depending on your setup.
 - Locate rudder angle and available motion data: heel, pitch and roll.
 
-![PyNav pypilot controls showing heading, target and pilot status](../../assets/app-store/autopilot.webp)
+![PyNav pypilot controls showing heading, target and pilot status](../../assets/guides/pilot-controls.webp)
 
-*App Store screenshot; illustrative values.*
+*In Autopilot → CTRL: ENGAGE engages the pilot; STANDBY returns it to standby. HDG is heading; CMD is the target.*
 
 ## Advanced settings
 
@@ -31,3 +31,7 @@ related: ["pypilot", "connect"]
 - Note existing values before making changes; adjust one parameter at a time.
 - Consult servo statistics for the information your installation supplies.
 - For calibration and tuning, follow the [pypilot manual](https://pypilot.org/doc/pypilot_user_manual/). No single tuning setup suits every boat.
+
+![PyNav GAIN settings with profiles and PID gains](../../assets/guides/pilot-gains.webp)
+
+*In Autopilot → GAIN: find profiles and gains. Values shown are from the demonstration, not recommended settings.*
