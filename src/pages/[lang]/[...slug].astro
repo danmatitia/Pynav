@@ -83,7 +83,6 @@ if (entry?.data.steps) structuredData.push({
   {guidePage && <aside class="guide-sidebar">
     <details open><summary>{fr ? 'Parcourir les guides' : 'Browse the guides'}</summary>
       <nav aria-label={fr ? 'Sujets des guides' : 'Guide topics'}>
-        <a class:list={['guide-overview', { 'is-current': guideHub }]} href={pathFor(sectionPath(lang, 'docs'))} aria-current={guideHub ? 'page' : undefined}>{fr ? 'Tous les guides' : 'All guides'}</a>
         {guideGroups.map((group) => <div class="guide-sidebar-group"><p>{group[lang]}</p>{group.keys.map((key) => guideEntries.find((item) => item.entry.data.key === key)).filter(Boolean).map((item) => <a class:list={{ 'is-current': item.entry.data.key === entry?.data.key }} href={pathFor(item.path)} aria-current={item.entry.data.key === entry?.data.key ? 'page' : undefined}>{item.entry.data.title}</a>)}</div>)}
       </nav>
     </details>
