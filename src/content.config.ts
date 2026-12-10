@@ -11,6 +11,7 @@ const editorial = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/),
   title: z.string(),
   description: z.string(),
+  edition: z.enum(['free', 'pro']).optional(),
   related: z.array(z.string()).default([]),
   steps: z.array(z.object({ name: z.string(), text: z.string() })).min(2).optional(),
 });

@@ -44,7 +44,7 @@ const compatibilityPath = (key: string) => pathFor(compatibilityLinks.find((item
 const guideHub = !entry && section === 'docs';
 const guidePage = section === 'docs' || Boolean(entry && guideGroups.some((group) => group.keys.includes(entry.data.key)));
 const guideEntries = guidePage ? (await getEditorial()).filter((item) => item.entry.data.lang === lang) : [];
-const guideSequence = guideEntries.filter((item) => item.section === 'docs').sort((a, b) => ['start', 'pypilot', 'repeater', 'connect'].indexOf(a.entry.data.key) - ['start', 'pypilot', 'repeater', 'connect'].indexOf(b.entry.data.key));
+const guideSequence = guideGroups.flatMap((group) => group.keys).map((key) => guideEntries.find((item) => item.entry.data.key === key)).filter(Boolean);
 const guideIndex = guideSequence.findIndex((item) => item.entry.data.key === entry?.data.key);
 const nextGuide = guideIndex >= 0 ? guideSequence[guideIndex + 1] : undefined;
 const featuredKey = !entry && section === 'blog' && fr ? 'instruments-phone' : undefined;
@@ -91,6 +91,7 @@ if (entry?.data.steps) structuredData.push({
   </aside>}
   <article aria-live={guidePage ? 'polite' : undefined} aria-atomic={guidePage ? 'false' : undefined} class:list={['section', { container: !guidePage, 'guide-article': guidePage }]}>
     <PageIntro {title} {description} />
+    {entry?.data.edition && <div class="guide-edition"><span>{entry.data.edition === 'free' ? (fr ? 'INCLUS GRATUITEMENT' : 'INCLUDED FOR FREE') : 'PYNAV PRO'}</span><p>{fr ? 'Les intitulés des commandes peuvent varier selon votre version de PyNav.' : 'Control labels may vary with your PyNav version.'}</p></div>}
     {entry?.collection === 'compatibility' && <p><strong>{{
       protocol: fr ? 'Périmètre protocolaire' : 'Protocol scope',
       unverified: fr ? 'Compatibilité à vérifier' : 'Compatibility unverified',

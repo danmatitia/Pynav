@@ -10,6 +10,7 @@ export const sections = {
 export const guideGroups = [
   { fr: 'Commencer', en: 'Get started', keys: ['start'] },
   { fr: 'Configurer votre installation', en: 'Set up your installation', keys: ['pypilot', 'repeater', 'boat-network', 'wifi'] },
+  { fr: 'Utiliser l’application', en: 'Use the app', keys: ['pilot-controls', 'dashboard', 'alarms', 'wind', 'navigation', 'engine', 'charts'] },
   { fr: 'Résoudre un problème', en: 'Fix a connection', keys: ['connect'] },
 ];
 
