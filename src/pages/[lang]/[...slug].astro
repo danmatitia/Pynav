@@ -37,6 +37,9 @@ export async function getStaticPaths() {
 
 const { section, entry, translations, links } = Astro.props;
 const lang = Astro.params.lang as 'fr' | 'en';
+if (!entry && section === 'docs') {
+  return Astro.redirect(pathFor(lang === 'fr' ? 'fr/guides/connecter-pynav-bateau/' : 'en/guides/connect-pynav-boat/'), 301);
+}
 const fr = lang === 'fr';
 const compatibilityHub = !entry && section === 'compatibility';
 const compatibilityLinks = compatibilityHub ? (await getEditorial()).filter((item) => item.entry.data.lang === lang) : [];

@@ -10,7 +10,7 @@ const t = getText(lang);
 const home = pathFor(`${lang}/`);
 const links = [
   { href: pathFor(fr ? 'fr/compatibilite/' : 'en/compatibility/'), label: t.nav.compat },
-  { href: pathFor(`${lang}/guides/`), label: 'Guides' },
+  { href: pathFor(fr ? 'fr/guides/connecter-pynav-bateau/' : 'en/guides/connect-pynav-boat/'), label: 'Guides' },
   { href: pathFor(`${lang}/blog/`), label: fr ? 'Actualités' : 'News' },
 ];
 ---
