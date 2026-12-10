@@ -448,3 +448,15 @@ main > .section h1 { font-family: var(--display); font-weight: 500; font-size: c
   .creator-community { padding-block: 40px; }
   .creator-feedback { font-size: 18px; }
 }
+
+/* Un visuel propre à la page du créateur, sans reprendre la photo d’accueil. */
+.creator-visual { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 570px; margin: 0; overflow: hidden; border-radius: 24px; background: linear-gradient(145deg, #edf5f5, #dcebef); }
+.creator-sea-drawing { position: absolute; inset: 0; width: 100%; height: 100%; }
+.creator-device { position: relative; width: 210px; overflow: hidden; border: 7px solid #254754; border-radius: 29px; box-shadow: 12px 20px 36px #25475425; transform: rotate(-4deg); }
+.creator-device picture { display: contents; }
+.creator-device img { display: block; width: 100%; height: auto; }
+.creator-visual figcaption { position: relative; margin-top: 30px; color: #466c7a; font-size: 11px; letter-spacing: 1px; }
+@media (max-width:760px) {
+  .creator-visual { min-height: 470px; }
+  .creator-device { width: 170px; border-width: 5px; border-radius: 23px; }
+}
