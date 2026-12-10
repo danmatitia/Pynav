@@ -1,0 +1,64 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import cockpit from '../../assets/marine/cockpit.webp';
+import { pathFor } from '../../config/paths';
+
+export function getStaticPaths() {
+  return ['fr', 'en'].map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as 'fr' | 'en';
+const fr = lang === 'fr';
+const translations = { fr: 'fr/creator/', en: 'en/creator/' };
+const title = fr ? 'Le créateur de PyNav · Colin Larrue' : 'The creator of PyNav · Colin Larrue';
+const description = fr
+  ? 'Découvrez Colin Larrue, développeur, fondateur de CL Consulting et passionné de voile à l’origine de PyNav.'
+  : 'Meet Colin Larrue, developer, founder of CL Consulting and sailing enthusiast behind PyNav.';
+const structuredData = [{
+  '@type': 'Person',
+  name: 'Colin Larrue',
+  jobTitle: fr ? 'Développeur et fondateur de CL Consulting' : 'Developer and founder of CL Consulting',
+  affiliation: { '@type': 'Organization', name: 'CL Consulting' },
+}];
+---
+<BaseLayout {lang} {title} {description} {translations} {structuredData}>
+  <article class="creator-page">
+    <header class="creator-intro container">
+      <p class="page-eyebrow">{fr ? 'DERRIÈRE PYNAV' : 'BEHIND PYNAV'}</p>
+      <h1>{fr ? 'Une idée née ' : 'An idea born '}<em>{fr ? 'à bord.' : 'on board.'}</em></h1>
+      <p class="creator-opening">{fr ? 'Je m’appelle ' : 'My name is '}<strong>Colin Larrue</strong>{fr ? ', développeur et fondateur de CL Consulting.' : ', developer and founder of CL Consulting.'}</p>
+    </header>
+
+    <section class="creator-story container" aria-label={fr ? 'L’histoire de PyNav' : 'The story of PyNav'}>
+      <figure class="creator-photo">
+        <Picture src={cockpit} formats={['avif', 'webp']} fallbackFormat="webp" widths={[480, 720, 1080]} sizes="(max-width:760px) 100vw, 45vw" loading="eager" alt={fr ? 'Cockpit d’un voilier devant une crique aux eaux turquoise' : 'A sailboat cockpit overlooking a turquoise cove'} />
+        <figcaption>{fr ? 'Pensée pour la vie à bord.' : 'Designed for life on board.'}</figcaption>
+      </figure>
+      <div class="creator-copy">
+        <p>{fr
+          ? 'Passionné de voile, j’ai créé PyNav pour répondre à un besoin simple : retrouver les commandes de mon pilote automatique et les instruments du bateau sur mon téléphone ou ma tablette, où que je sois à bord.'
+          : 'As a sailing enthusiast, I created PyNav to meet a simple need: access my autopilot controls and boat instruments from my phone or tablet, wherever I am on board.'}</p>
+        <div class="creator-anecdote">
+          <span aria-hidden="true">🍳 ⛵</span>
+          <p>{fr
+            ? 'Et comme j’aime aussi cuisiner, pouvoir garder un œil sur les données du bord pendant que mon plat mijote faisait partie de l’idée !'
+            : 'And because I also enjoy cooking, keeping an eye on the boat’s readings while dinner simmers was part of the idea too!'}</p>
+        </div>
+        <div class="creator-signature"><span class="creator-monogram" aria-hidden="true">CL</span><p><strong>Colin Larrue</strong><span>{fr ? 'Créateur de PyNav' : 'Creator of PyNav'}</span></p></div>
+      </div>
+    </section>
+
+    <section class="creator-community">
+      <div class="container">
+        <p class="page-eyebrow">{fr ? 'LA SUITE S’ÉCRIT ENSEMBLE' : 'BUILDING WHAT COMES NEXT, TOGETHER'}</p>
+        <p class="creator-feedback">{fr
+          ? 'Aujourd’hui, PyNav évolue grâce aux échanges avec les navigateurs qui l’utilisent. Vos essais, vos idées et vos retours m’aident à améliorer l’application et à construire la suite.'
+          : 'Today, PyNav grows through conversations with the sailors who use it. Your trials, ideas and feedback help me improve the app and build what comes next.'}</p>
+        <p class="creator-closing"><strong>{fr
+          ? 'Derrière PyNav, il y a un développeur, un marin et l’envie de créer une application utile à bord.'
+          : 'Behind PyNav is a developer, a sailor and the desire to build an app that is useful on board.'}</strong></p>
+        <a class="btn" href={pathFor(`${lang}/contact/`)}>{fr ? 'Partagez vos retours' : 'Share your feedback'} <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </article>
+</BaseLayout>

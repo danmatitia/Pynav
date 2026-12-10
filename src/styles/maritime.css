@@ -410,3 +410,41 @@ main > .section h1 { font-family: var(--display); font-weight: 500; font-size: c
 
 .page-content .contact-page .contact-main { max-width: 760px; margin-inline: auto; }
 .page-content .contact-page .contact-main > section.card { padding: 0; border: 0; background: transparent; }
+
+/* Une présentation personnelle dans le même esprit maritime que l’accueil. */
+.creator-intro { padding-block: 64px 44px; max-width: 1152px; }
+.creator-intro .page-eyebrow, .creator-community .page-eyebrow { font-size: 10px; letter-spacing: 2px; margin: 0 0 20px; }
+.creator-intro h1 { font-family: var(--display); font-size: clamp(36px, 5vw, 60px); font-weight: 400; line-height: 1.15; letter-spacing: -2px; margin: 0 0 24px; }
+.creator-intro h1 em { font-family: Georgia, serif; font-weight: 400; color: #698e99; }
+.creator-opening { max-width: 650px; font-size: 19px; line-height: 1.7; margin: 0; color: #466471; }
+.creator-opening strong { color: #254754; font-weight: 600; }
+.creator-story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 64px; padding-bottom: 70px; }
+.creator-photo { margin: 0; }
+.creator-photo picture { display: block; overflow: hidden; border-radius: 22px; background: #e3eded; }
+.creator-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4/4.3; object-fit: cover; object-position: 55% center; }
+.creator-photo figcaption { padding-top: 14px; color: #607c87; font-size: 11px; letter-spacing: 1px; }
+.creator-copy > p { font-size: 17px; line-height: 1.9; margin: 0 0 28px; }
+.creator-anecdote { padding: 26px; border-radius: 18px; background: #e6f0f3; }
+.creator-anecdote > span { display: block; font-size: 24px; margin-bottom: 12px; }
+.creator-anecdote p { margin: 0; font-size: 16px; line-height: 1.8; }
+.creator-signature { display: flex; align-items: center; gap: 14px; margin-top: 28px; }
+.creator-monogram { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #d3e8f2; font-size: 15px; letter-spacing: 1px; }
+.creator-signature p { display: grid; gap: 4px; margin: 0; font-size: 13px; }
+.creator-signature p > span { color: #607c87; font-size: 12px; }
+.creator-community { background: #eaf1f2; padding-block: 60px; }
+.creator-community > .container { max-width: 850px; }
+.creator-feedback { font-size: 20px; line-height: 1.8; margin: 0 0 24px; }
+.creator-closing { font-size: 16px; line-height: 1.8; margin: 0 0 28px; }
+.creator-closing strong { font-weight: 500; }
+.creator-community .btn { gap: 16px; }
+@media (max-width:760px) {
+  .creator-intro { padding-block: 36px 30px; }
+  .creator-intro h1 { font-size: 38px; letter-spacing: -1.3px; }
+  .creator-opening { font-size: 17px; }
+  .creator-story { grid-template-columns: 1fr; gap: 28px; padding-bottom: 40px; }
+  .creator-photo img { aspect-ratio: 4/3; }
+  .creator-copy > p { font-size: 16px; line-height: 1.8; }
+  .creator-anecdote { padding: 22px; }
+  .creator-community { padding-block: 40px; }
+  .creator-feedback { font-size: 18px; }
+}
