@@ -39,8 +39,9 @@ const structuredData = [organization, {
           <DownloadButtons {lang} placement="hero" />
           <p class="platforms">iPhone · iPad · Android</p>
         </div>
-        <div class="hero-product">
-          <div class="hero-tablet"><Picture src={ipadDashboard} formats={['avif', 'webp']} fallbackFormat="webp" widths={[360, 540, 800]} sizes="(max-width:760px) 220px, (min-width:1500px) 355px, 320px" loading="eager" alt={fr ? 'PyNav sur iPad : dashboard avec vent, navigation, pilote, profondeur, pression et moteur' : 'PyNav on iPad: dashboard with wind, navigation, pilot, depth, pressure and engine data'} /></div>
+        <div class="hero-product hero-device-pair">
+          <div class="hero-tablet"><Picture src={ipadDashboard} formats={['avif', 'webp']} fallbackFormat="webp" widths={[360, 540, 800]} sizes="(max-width:760px) 57vw, (max-width:1100px) 24vw, 285px" loading="eager" alt={fr ? 'PyNav sur iPad : dashboard avec vent, navigation, pilote, profondeur, pression et moteur' : 'PyNav on iPad: dashboard with wind, navigation, pilot, depth, pressure and engine data'} /></div>
+          <div class="hero-autopilot-phone"><Picture src={autopilot} formats={['avif', 'webp']} fallbackFormat="webp" widths={[180, 280, 420]} sizes="(max-width:760px) 25vw, (max-width:1100px) 10vw, 125px" loading="eager" alt={fr ? 'PyNav sur iPhone : commande pypilot avec cap, consigne et mise en veille' : 'PyNav on iPhone: pypilot controls with heading, target and standby'} /></div>
         </div>
       </div>
       <div class="hero-bottom"><span>{fr ? 'PENSÉE POUR LA VIE À BORD' : 'DESIGNED FOR LIFE ON BOARD'}</span><a href="#fonctionnalites">{fr ? 'Découvrir l’application' : 'Discover the app'} <span>↓</span></a></div>

@@ -24,4 +24,12 @@ related: ["repeater", "charts"]
 
 </div>
 
+<div class="guide-shot">
+
+![CHART: choose a period to see the average (AVG) and maximum gust (MAX GUST).](../../assets/guides/wind-chart.png)
+
+*CHART: choose a period to see the average (AVG) and maximum gust (MAX GUST).*
+
+</div>
+
 </div>

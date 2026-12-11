@@ -24,4 +24,12 @@ related: ["repeater", "charts"]
 
 </div>
 
+<div class="guide-shot">
+
+![CHART : choisissez la période pour voir la moyenne (AVG) et la rafale maximale (MAX GUST).](../../assets/guides/wind-chart.png)
+
+*CHART : choisissez la période pour voir la moyenne (AVG) et la rafale maximale (MAX GUST).*
+
+</div>
+
 </div>
