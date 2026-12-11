@@ -463,3 +463,10 @@ main > .section h1 { font-family: var(--display); font-weight: 500; font-size: c
 
 .creator-corsica-photo img { aspect-ratio: 4/3; object-fit: contain; }
 .creator-corsica-photo figcaption { line-height: 1.7; letter-spacing: 0; }
+
+/* L’iPad présente le dashboard dès le premier écran. */
+.maritime-home .hero-tablet { width: min(320px, 100%); overflow: hidden; border: 8px solid #24404a; border-radius: 27px; background: #24404a; transform: rotate(4deg); box-shadow: 20px 25px 55px #102e4755; }
+.maritime-home .hero-tablet picture { display: contents; }
+.maritime-home .hero-tablet img { display: block; width: 100%; height: auto; }
+@media (min-width:1500px) { .maritime-home .hero-tablet { width: min(355px, 100%); } }
+@media (max-width:760px) { .maritime-home .hero-tablet { width: 220px; max-width: 100%; border-width: 6px; border-radius: 22px; box-shadow: 10px 18px 35px #102e4755; } }
