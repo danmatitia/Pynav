@@ -5,6 +5,8 @@ import sailing from '../assets/marine/sailing.webp';
 import autopilot from '../assets/app-store/autopilot.webp';
 import dashboard from '../assets/app-store/dashboard.webp';
 import wind from '../assets/app-store/wind.webp';
+import navigationScreen from '../assets/guides/navigation-screen.png';
+import engineScreen from '../assets/guides/engine-instruments.webp';
 import ipadDashboard from '../assets/app-store/ipad-dashboard.webp';
 import { site } from '../config/site';
 import { formatProPrice } from '../config/pricing.mjs';
@@ -92,15 +94,23 @@ const structuredData = [organization, {
         <span class="visual-label">{fr ? 'LES INSTRUMENTS, AUTREMENT.' : 'A FRESH VIEW OF YOUR INSTRUMENTS.'}</span>
         <div class="dashboard-devices">
           <figure class="dashboard-device dashboard-device--tablet">
-            <div class="tablet-frame"><Picture src={ipadDashboard} formats={['avif', 'webp']} fallbackFormat="webp" widths={[360, 540, 800]} sizes="(max-width:760px) 57vw, 26vw" loading="lazy" alt={fr ? 'Vraie capture iPad de PyNav : dashboard avec vent, navigation, pilote, profondeur, pression et moteur' : 'Actual PyNav iPad dashboard showing wind, navigation, pilot, depth, pressure and engine data'} /></div>
+            <div class="tablet-frame"><Picture src={ipadDashboard} formats={['avif', 'webp']} fallbackFormat="webp" widths={[360, 540, 800]} sizes="(max-width:760px) 220px, 32vw" loading="lazy" alt={fr ? 'Vraie capture iPad de PyNav : dashboard avec vent, navigation, pilote, profondeur, pression et moteur' : 'Actual PyNav iPad dashboard showing wind, navigation, pilot, depth, pressure and engine data'} /></div>
             <figcaption>{fr ? 'Une vue d’ensemble sur iPad.' : 'The bigger picture on iPad.'}</figcaption>
           </figure>
           <figure class="dashboard-device dashboard-device--phone">
-            <div class="feature-phone"><Picture src={wind} formats={['avif', 'webp']} fallbackFormat="webp" widths={[240, 380, 560]} sizes="(max-width:760px) 25vw, 12vw" loading="lazy" alt={fr ? 'Vraie capture de l’écran Vent de PyNav sur iPhone : rose du vent et graphique' : 'Actual PyNav Wind screen on iPhone: wind rose and chart'} /></div>
-            <figcaption>{fr ? 'À portée de main sur iPhone.' : 'Close at hand on iPhone.'}</figcaption>
+            <div class="feature-phone"><Picture src={wind} formats={['avif', 'webp']} fallbackFormat="webp" widths={[240, 380, 560]} sizes="(max-width:760px) 28vw, 18vw" loading="lazy" alt={fr ? 'Vraie capture de l’écran Vent de PyNav sur iPhone : rose du vent et graphique' : 'Actual PyNav Wind screen on iPhone: wind rose and chart'} /></div>
+            <figcaption><strong>{fr ? 'Vent' : 'Wind'}</strong><span>{fr ? 'Rose et historique' : 'Rose and history'}</span></figcaption>
+          </figure>
+          <figure class="dashboard-device dashboard-device--phone">
+            <div class="feature-phone"><Picture src={navigationScreen} formats={['avif', 'webp']} fallbackFormat="webp" widths={[240, 380, 560]} sizes="(max-width:760px) 28vw, 18vw" loading="lazy" alt={fr ? 'Écran Navigation PyNav : cap, route, vitesses et position' : 'PyNav Navigation screen: heading, course, speeds and position'} /></div>
+            <figcaption><strong>Navigation</strong><span>{fr ? 'Cap, vitesse et position' : 'Heading, speed and position'}</span></figcaption>
+          </figure>
+          <figure class="dashboard-device dashboard-device--phone">
+            <div class="feature-phone"><Picture src={engineScreen} formats={['avif', 'webp']} fallbackFormat="webp" widths={[240, 380, 560]} sizes="(max-width:760px) 28vw, 18vw" loading="lazy" alt={fr ? 'Écran Instruments PyNav : cadrans moteur, températures, pressions et réservoirs' : 'PyNav Instruments screen: engine, temperature, pressure and tank gauges'} /></div>
+            <figcaption><strong>{fr ? 'Moteur' : 'Engine'}</strong><span>{fr ? 'Selon vos capteurs' : 'Depends on your sensors'}</span></figcaption>
           </figure>
         </div>
-        <span class="visual-caption">{fr ? 'VENT · VITESSE · PROFONDEUR' : 'WIND · SPEED · DEPTH'}</span>
+        <span class="visual-caption">{fr ? 'Les données affichées dépendent des capteurs et des données reçues.' : 'Available readings depend on your sensors and incoming data.'}</span>
       </div>
     </section>
 

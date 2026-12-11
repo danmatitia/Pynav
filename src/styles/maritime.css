@@ -483,3 +483,23 @@ main > .section h1 { font-family: var(--display); font-weight: 500; font-size: c
   .maritime-home .hero-device-pair { max-width: 350px; margin-inline: auto; justify-self: center; gap: 12px; }
   .maritime-home .hero-autopilot-phone { border-width: 4px; border-radius: 18px; }
 }
+
+/* Une vue d’ensemble et trois vues dédiées, toutes visibles. */
+.maritime-home .feature-dashboard { grid-template-columns: minmax(0, 1fr); }
+.maritime-home .feature-dashboard > .feature-copy { max-width: 1000px; width: 100%; justify-self: center; padding: 64px 40px 42px; }
+.maritime-home .dashboard-visual { padding: 44px 5% 48px; }
+.maritime-home .dashboard-devices { grid-template-columns: minmax(0, 1.8fr) repeat(3, minmax(0, 1fr)); max-width: 1100px; gap: clamp(14px, 2vw, 28px); }
+.maritime-home .dashboard-device--phone figcaption { display: grid; gap: 4px; min-height: 45px; }
+.maritime-home .dashboard-device--phone figcaption strong { font-size: 13px; font-weight: 600; }
+.maritime-home .dashboard-device--phone figcaption span { font-size: 11px; color: #607c87; }
+.maritime-home .dashboard-devices .feature-phone { border-width: 5px; }
+.maritime-home .dashboard-visual .visual-caption { text-align: center; font-size: 10px; letter-spacing: .3px; line-height: 1.6; }
+@media (max-width:760px) {
+  .maritime-home .feature-dashboard > .feature-copy { padding: 42px 8% 32px; }
+  .maritime-home .dashboard-devices { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 10px; max-width: 520px; }
+  .maritime-home .dashboard-device--tablet { grid-column: 1/-1; width: min(220px, 70%); justify-self: center; }
+  .maritime-home .dashboard-devices .feature-phone { border-width: 3px; border-radius: 14px; }
+  .maritime-home .dashboard-device--phone figcaption { gap: 3px; margin-top: 12px; }
+  .maritime-home .dashboard-device--phone figcaption strong { font-size: 11px; }
+  .maritime-home .dashboard-device--phone figcaption span { font-size: 10px; }
+}
