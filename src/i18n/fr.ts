@@ -32,7 +32,7 @@ const fr = {
   faq: {
     title: 'Questions fréquentes',
     items: [
-      { q: 'PyNav est-il gratuit ?', a: `Oui, l’application se télécharge gratuitement. La version Pro coûte ${formatProPrice('fr')} en achat intégré unique pour un accès à vie, sans abonnement.` },
+      { q: 'PyNav est-il gratuit ?', a: `Le téléchargement est gratuit, tout comme la commande d’un pilote pypilot déjà installé et configuré sur votre bateau. Pour connecter le dashboard aux instruments du bateau et afficher le vent, la vitesse, la profondeur ou les données moteur, il faut la version Pro et une passerelle NMEA compatible. Pro coûte ${formatProPrice('fr')} en achat unique à vie, sans abonnement. Les données affichées dépendent de vos capteurs.` },
       { q: 'Faut-il pypilot pour utiliser PyNav ?', a: 'Non. Vous pouvez utiliser PyNav comme tableau de bord NMEA sans pypilot, ou comme télécommande pypilot.' },
       { q: 'Faut-il Internet à bord ?', a: 'Les échanges avec pypilot et les instruments se font sur le réseau local du bateau. Internet sert notamment à télécharger l’application et à vérifier l’achat Pro.' },
       { q: 'Comment passer à Pro ?', a: 'Installez PyNav depuis votre store, puis activez Pro dans l’application. L’offre est un achat unique à vie, sans abonnement. Vérifiez d’abord les prérequis de votre passerelle NMEA.' },
