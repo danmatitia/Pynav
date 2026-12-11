@@ -35,7 +35,7 @@ const en: typeof fr = {
     items: [
       { q: 'Is PyNav free?', a: `Downloading PyNav is free, as is controlling a pypilot autopilot already installed and configured on your boat. Connecting the dashboard to your boat’s instruments to display wind, speed, depth or engine data requires Pro and a compatible NMEA gateway. Pro costs ${formatProPrice('en')} as a one-time lifetime purchase, with no subscription. Available readings depend on your sensors.` },
       { q: 'Do I need pypilot to use PyNav?', a: 'No. You can use PyNav as an NMEA dashboard without pypilot, or as a pypilot remote.' },
-      { q: 'Do I need internet on board?', a: 'Connections to pypilot and your instruments use the boat’s local network. Internet is needed for tasks such as downloading the app and verifying a Pro purchase.' },
+      { q: 'Do I need internet on board?', a: 'No. On board, PyNav connects to pypilot and your instruments over the boat’s local Wi-Fi network, without an Internet connection. Internet is used for tasks such as downloading the app and verifying a Pro purchase.' },
       { q: 'How do I upgrade to Pro?', a: 'Install PyNav from your store, then unlock Pro in the app. It is a one-time lifetime purchase with no subscription. Check your NMEA gateway requirements first.' },
       { q: 'Which devices does PyNav run on?', a: 'PyNav is available for iPhone, iPad and Android on the App Store and Google Play.' },
       { q: 'Does PyNav replace my navigation instruments?', a: 'No. PyNav does not replace mandatory navigation equipment. The skipper remains responsible for the safety of the boat and for keeping a proper lookout.' },
