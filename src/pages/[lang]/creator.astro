@@ -2,8 +2,6 @@
 import { Picture } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import corsicaSailboat from '../../assets/marine/pynav-mouillage.jpg';
-import coast from '../../assets/marine/pynav-cote.jpg';
-import cove from '../../assets/marine/pynav-crique.jpg';
 import { pathFor } from '../../config/paths';
 
 export function getStaticPaths() {
@@ -42,11 +40,6 @@ const structuredData = [{
           : 'As someone who loves sailing and cooking, I wanted to enjoy both without going back and forth between the galley and the boat’s instruments. That’s how PyNav was born: an app to keep an eye on the boat’s readings from my phone while dinner simmers and drinks are being prepared. 🍳⛵'}</p>
 
       </div>
-    </section>
-
-    <section class="creator-sailing-gallery container" aria-label={fr ? 'La vie à bord en images' : 'Life on board in pictures'}>
-      <figure><Picture src={coast} formats={['avif', 'webp']} fallbackFormat="webp" widths={[480, 720, 960]} sizes="(max-width:760px) 100vw, 45vw" loading="lazy" alt={fr ? 'Le voilier au mouillage près de la côte' : 'The sailboat at anchor by the coast'} /></figure>
-      <figure><Picture src={cove} formats={['avif', 'webp']} fallbackFormat="webp" widths={[480, 720, 960]} sizes="(max-width:760px) 100vw, 45vw" loading="lazy" alt={fr ? 'Le voilier dans une crique à l’eau claire' : 'The sailboat in a clear-water cove'} /></figure>
     </section>
 
     <section class="creator-community">
