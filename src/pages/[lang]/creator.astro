@@ -1,7 +1,9 @@
 ---
 import { Picture } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import corsicaSailboat from '../../assets/marine/bonifacio-voilier.jpg';
+import corsicaSailboat from '../../assets/marine/pynav-mouillage.jpg';
+import coast from '../../assets/marine/pynav-cote.jpg';
+import cove from '../../assets/marine/pynav-crique.jpg';
 import { pathFor } from '../../config/paths';
 
 export function getStaticPaths() {
@@ -31,8 +33,8 @@ const structuredData = [{
 
     <section class="creator-story container" aria-label={fr ? 'L’histoire de PyNav' : 'The story of PyNav'}>
       <figure class="creator-photo creator-corsica-photo">
-        <Picture src={corsicaSailboat} formats={['avif', 'webp']} fallbackFormat="webp" widths={[480, 720, 1024]} sizes="(max-width:760px) 100vw, 45vw" loading="eager" alt={fr ? 'Voilier rouge au mouillage devant les falaises de Bonifacio, en Corse-du-Sud' : 'A red sailboat at anchor beneath the cliffs of Bonifacio, Corsica'} />
-        <figcaption>{fr ? 'Bonifacio, Corse-du-Sud.' : 'Bonifacio, Corsica.'} {fr ? 'Photo' : 'Photo'} : <a href="https://commons.wikimedia.org/wiki/File:Bonifacio_falaises_et_voiliers.jpg">tiarescott</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></figcaption>
+        <Picture src={corsicaSailboat} formats={['avif', 'webp']} fallbackFormat="webp" widths={[480, 720, 1024]} sizes="(max-width:760px) 100vw, 45vw" loading="eager" alt={fr ? 'Voilier au mouillage dans une baie aux eaux turquoise' : 'A sailboat at anchor in a turquoise bay'} />
+
       </figure>
       <div class="creator-copy">
         <p>{fr
@@ -40,6 +42,11 @@ const structuredData = [{
           : 'As someone who loves sailing and cooking, I wanted to enjoy both without going back and forth between the galley and the boat’s instruments. That’s how PyNav was born: an app to keep an eye on the boat’s readings from my phone while dinner simmers and drinks are being prepared. 🍳⛵'}</p>
 
       </div>
+    </section>
+
+    <section class="creator-sailing-gallery container" aria-label={fr ? 'La vie à bord en images' : 'Life on board in pictures'}>
+      <figure><Picture src={coast} formats={['avif', 'webp']} fallbackFormat="webp" widths={[480, 720, 960]} sizes="(max-width:760px) 100vw, 45vw" loading="lazy" alt={fr ? 'Le voilier au mouillage près de la côte' : 'The sailboat at anchor by the coast'} /></figure>
+      <figure><Picture src={cove} formats={['avif', 'webp']} fallbackFormat="webp" widths={[480, 720, 960]} sizes="(max-width:760px) 100vw, 45vw" loading="lazy" alt={fr ? 'Le voilier dans une crique à l’eau claire' : 'The sailboat in a clear-water cove'} /></figure>
     </section>
 
     <section class="creator-community">
